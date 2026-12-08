@@ -57,7 +57,8 @@ class StaticSiteExporterTests {
                 "https://openjdk.org/jeps/444", "\"@type\":\"TechArticle\"",
                 "Codename", "J2EE / Java EE", "J2ME", "Tiger", "Pradeep certified in 2006",
                 "Verification note:")
-            .doesNotContain("\"@type\":\"Book\"", "Verify against a primary source before relying on this detail.");
+            .doesNotContain("\"@type\":\"Book\"", "Verify against a primary source before relying on this detail.",
+                "For long-lived software:");
 
         String sitemap = Files.readString(Path.of("dist/sitemap.xml"));
         assertThat(sitemap)

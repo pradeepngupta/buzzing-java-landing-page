@@ -108,6 +108,7 @@ legend span,summary span{margin-left:.3rem;color:var(--muted);font-weight:400}
 .timeline-version{margin-bottom:.35rem;color:var(--muted);font-size:.78rem;font-weight:800;text-transform:uppercase}
 .timeline-entry h3{font-family:var(--serif);font-size:2rem;font-weight:400;margin:.35rem 0 .75rem}
 .timeline-entry p{margin-bottom:.65rem}
+.major-feature{max-width:68ch;padding:.75rem 0;border-top:1px solid var(--line);font-weight:700}
 .verify-disclaimer{max-width:68ch;margin:1.25rem 0;color:var(--muted);font-size:.78rem}
 .release-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.75rem 0 1rem;padding:.75rem 0;border-block:1px solid var(--line)}
 .release-meta div{min-width:0}
