@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+<header th:fragment="header" class="masthead">
+    <a class="wordmark" href="./" th:href="${assetBasePath}" aria-label="BuzzingJava home">
+        <svg class="hummingbird-mark" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M5 24C10 15 15 12 21 10c-2 4-1 8 4 11-5-1-8 1-10 5-3-1-6-2-10-2Z"/>
+            <circle cx="24" cy="10" r="2"/>
+        </svg>
+        <span>BuzzingJava</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="java-in-30-years/">Java in 30 Years</a>
+        <a href="buzzwords/">Buzzwords</a>
+        <a href="answers/">Answers</a>
+        <a href="book/">Book</a>
+        <a href="notes/">Notes</a>
+        <a th:if="${site.flags.quizEnabled}" href="quiz/">Quiz</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+        <span data-theme-label>Theme</span>
+    </button>
+</header>
+
+<footer th:fragment="footer" class="footer wrap">
+    <div>
+        <a class="wordmark" href="./" th:href="${assetBasePath}">BuzzingJava</a>
+        <p>Java and trusted, long-lived software.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+        <a href="privacypolicy/">Privacy Policy</a>
+        <a href="termsofservice/">Terms of Service</a>
+        <a th:href="${site.author.social.linkedin}" rel="noopener">LinkedIn</a>
+    </nav>
+</footer>
+</body>
+</html>

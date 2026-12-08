@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <base th:href="${assetBasePath ?: '/'}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Privacy Policy | Buzzing Java</title>
+    <title th:text="${pageTitle}">Privacy Policy | BuzzingJava</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" th:href="${canonicalUrl}">
     <meta name="description" content="Learn what information the Buzzing Java waitlist collects, how it is used and shared, how long it is retained, and how to request correction or deletion.">
     <meta property="og:title" content="Privacy Policy | Buzzing Java">
     <meta property="og:description" content="Learn what information the Buzzing Java waitlist collects, how it is used and shared, how long it is retained, and how to request correction or deletion.">
@@ -23,11 +25,14 @@
     <meta name="twitter:image" th:content="${site.seo.ogImage}">
     <meta name="twitter:image:alt" th:content="${site.seo.ogImageAlt}">
     <meta name="twitter:site" th:content="${site.seo.xName}">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="css/site.css">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("buzzingjava-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(_){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="1+NMOO+HtVnXQVzOKPPS5g" async></script>
 </head>
 <body>
-<header class="masthead"><a class="wordmark" href="./" aria-label="Buzzing Java home"><span>BUZZING</span> JAVA</a><span class="edition">A book about durable software</span></header>
+<header th:replace="~{fragments :: header}" class="masthead"></header>
 <main class="legal-page wrap" aria-labelledby="legal-title">
     <p class="section-index">PRIVACY POLICY</p>
     <h1 id="legal-title">How we handle your information.</h1>
@@ -49,6 +54,7 @@
     </section>
     <p><a class="button button-primary" href="./#waitlist">Back to Buzzing Java</a></p>
 </main>
-<footer class="footer wrap"><span class="wordmark"><span>BUZZING</span> JAVA</span><span>Coming Soon</span></footer>
+<footer th:replace="~{fragments :: footer}" class="footer wrap"></footer>
+<script src="js/site.js" defer></script>
 </body>
 </html>

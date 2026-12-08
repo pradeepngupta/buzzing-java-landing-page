@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><base th:href="${assetBasePath ?: '/'}"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title th:text="${pageTitle}">Notes | BuzzingJava</title><meta name="description" th:content="${pageDescription}"><meta name="robots" content="index, follow"><link rel="canonical" th:href="${canonicalUrl}">
+<meta property="og:title" th:content="${pageTitle}"><meta property="og:description" th:content="${pageDescription}"><meta property="og:url" th:content="${canonicalUrl}"><meta property="og:image" th:content="${site.seo.ogImage}"><meta property="og:type" content="website"><meta property="og:site_name" th:content="${site.seo.ogSiteName}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" th:content="${pageTitle}"><meta name="twitter:description" th:content="${pageDescription}"><meta name="twitter:image" th:content="${site.seo.ogImage}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="css/site.css"><link rel="alternate" type="application/rss+xml" title="BuzzingJava Notes" href="feed.xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("buzzingjava-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(_){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<script type="application/ld+json" th:utext="${personJson}"></script><script type="application/ld+json" th:utext="${websiteJson}"></script><script type="application/ld+json" th:utext="${breadcrumbJson}"></script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
+<main id="main" class="wrap page-shell"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Notes</span></nav>
+<p class="section-index">Beyond the Stack Now</p><h1>Notes</h1><p class="page-lede">Updates and longer-form writing from Beyond the Stack Now.</p>
+<p><a class="button" th:href="${site.author.social.substack}" target="_blank" rel="noopener" data-umami-event="notes_subscribe">Subscribe on Substack</a></p>
+<section class="notes-list" aria-label="Recent notes"><article th:each="note : ${site.notes}"><h2><a th:href="${note.url}" target="_blank" rel="noopener" th:text="${note.title}">Post title</a></h2><p th:text="${note.summary}">Post summary.</p></article></section>
+<p class="last-updated">Last updated: <time datetime="2026-12-08">December 8, 2026</time></p></main>
+<footer th:replace="~{fragments :: footer}" class="footer wrap"></footer><script src="js/site.js" defer></script></body></html>

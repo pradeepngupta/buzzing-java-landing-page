@@ -30,54 +30,80 @@ public class StaticSiteExporter implements CommandLineRunner {
     @Override
     public void run(String... args) throws IOException {
         Path output = Path.of("dist");
+        if (Files.exists(output)) {
+            try (var paths = Files.walk(output)) {
+                paths.sorted(java.util.Comparator.reverseOrder()).forEach(path -> {
+                    try {
+                        Files.deleteIfExists(path);
+                    } catch (IOException exception) {
+                        throw new IllegalStateException("Unable to clean static export directory", exception);
+                    }
+                });
+            }
+        }
         Files.createDirectories(output);
         var model = new org.springframework.ui.ExtendedModelMap();
         PageModel.addTo(model, site);
         model.addAttribute("assetBasePath", "./");
         Files.writeString(output.resolve("index.html"), process("index", model));
         model.addAttribute("assetBasePath", "../");
-        String headline = "Java’s Enduring Buzz";
-        String description = "Read the free sample chapter of Buzzing Java: why Java's 11 buzzwords are engineering contracts that make software last. Coming Soon.";
-        String canonicalUrl = "https://buzzingjava.com/book-preview/";
-        model.addAttribute("previewPages", bookPreviewContent.pages());
-        model.addAttribute("previewLabel", "SAMPLE CHAPTER / 01");
-        model.addAttribute("previewTitle", headline);
-        model.addAttribute("previewDescription", "A two-page preview from <em>Buzzing Java</em>. Turn through the opening pages of the chapter.");
-        model.addAttribute("previewRobots", "index, follow");
-        model.addAttribute("previewSeoTitle", "Buzzing Java: Free Sample Chapter on Why Java Endures");
-        model.addAttribute("previewSeoDescription", description);
-        model.addAttribute("previewCanonicalUrl", canonicalUrl);
-        model.addAttribute("previewOgUrl", canonicalUrl);
-        model.addAttribute("articleJson", PageModel.articleJson(site, canonicalUrl, headline, description));
-        Files.createDirectories(output.resolve("book-preview"));
-        Files.writeString(output.resolve("book-preview/index.html"), process("book-preview", model));
-        model.addAttribute("assetBasePath", "../../");
-        model.addAttribute("articleJson", "");
-        model.addAttribute("previewPages", bookPreviewContent.pages("content/change-is-the-only-constant.md", 22, Integer.MAX_VALUE));
-        model.addAttribute("previewLabel", "SAMPLE CHAPTER / 02");
-        model.addAttribute("previewTitle", "Change Is the Only Constant");
-        model.addAttribute("previewRobots", "noindex, nofollow");
-        model.addAttribute("previewSeoTitle", "Change Is the Only Constant | Buzzing Java");
-        model.addAttribute("previewSeoDescription", "Read a sample chapter from Buzzing Java in an interactive book preview.");
-        model.addAttribute("previewCanonicalUrl", "");
-        model.addAttribute("previewOgUrl", "https://buzzingjava.com/book-preview/change-is-the-only-constant");
-        Files.createDirectories(output.resolve("book-preview/change-is-the-only-constant"));
-        Files.writeString(output.resolve("book-preview/change-is-the-only-constant/index.html"), process("book-preview", model));
-        model.addAttribute("redirectTarget", "/book-preview/change-is-the-only-constant");
-        Files.createDirectories(output.resolve("sample-chapter-2"));
-        Files.writeString(output.resolve("sample-chapter-2/index.html"), process("sample-chapter-2-redirect", model));
-        model.addAttribute("assetBasePath", "../");
         Files.createDirectories(output.resolve("privacypolicy"));
+        model.addAttribute("pageTitle", "Privacy Policy | BuzzingJava");
+        model.addAttribute("pageDescription", "Learn what information the BuzzingJava waitlist collects and how it is used.");
+        model.addAttribute("canonicalUrl", "https://buzzingjava.com/privacypolicy/");
         Files.writeString(output.resolve("privacypolicy/index.html"), process("privacy-policy", model));
         Files.createDirectories(output.resolve("termsofservice"));
+        model.addAttribute("pageTitle", "Terms of Service | BuzzingJava");
+        model.addAttribute("pageDescription", "Review the terms for the BuzzingJava website and waitlist.");
+        model.addAttribute("canonicalUrl", "https://buzzingjava.com/termsofservice/");
         Files.writeString(output.resolve("termsofservice/index.html"), process("terms-of-service", model));
+        exportPage(output, model, "java-in-30-years", "java-in-30-years",
+                "Java in 30 Years | BuzzingJava",
+                "A concise timeline of Java inflection points and why they matter for long-lived software.",
+                "https://buzzingjava.com/java-in-30-years/");
+        model.addAttribute("techArticleJson", PageModel.techArticleJson(site,
+                "https://buzzingjava.com/java-in-30-years/", "Java in 30 Years",
+                "A timeline of Java inflection points and their significance for long-lived software.", "2026-12-08"));
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/java-in-30-years/", "Home", "Java in 30 Years"));
+        // Re-export after article attributes were set.
+        Files.writeString(output.resolve("java-in-30-years/index.html"), process("java-in-30-years", model));
+        exportPage(output, model, "buzzwords", "buzzwords",
+                "Java Buzzwords | BuzzingJava",
+                "Short explanations of Java buzzwords and their role in durable software.",
+                "https://buzzingjava.com/buzzwords/");
+        model.addAttribute("techArticleJson", PageModel.techArticleJson(site,
+                "https://buzzingjava.com/buzzwords/", "Java Buzzwords",
+                "Short explanations of Java buzzwords and durable software.", "2026-12-08"));
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/buzzwords/", "Home", "Buzzwords"));
+        Files.writeString(output.resolve("buzzwords/index.html"), process("buzzwords", model));
+        exportPage(output, model, "answers", "answers",
+                "Java Answers | BuzzingJava",
+                "Direct answers about Java, backward compatibility, upgrading safely, and long-lived software.",
+                "https://buzzingjava.com/answers/");
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/answers/", "Home", "Answers"));
+        Files.writeString(output.resolve("answers/index.html"), process("answers", model));
+        exportPage(output, model, "book", "book",
+                "The Book | BuzzingJava",
+                "A book in progress about Java and trusted, long-lived software.",
+                "https://buzzingjava.com/book/");
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/book/", "Home", "Book"));
+        Files.writeString(output.resolve("book/index.html"), process("book", model));
+        exportPage(output, model, "notes", "notes",
+                "Notes | BuzzingJava",
+                "Notes and updates from Beyond the Stack Now.",
+                "https://buzzingjava.com/notes/");
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/notes/", "Home", "Notes"));
+        Files.writeString(output.resolve("notes/index.html"), process("notes", model));
         copyResource("static/css/site.css", output.resolve("css/site.css"));
         copyResource("static/js/site.js", output.resolve("js/site.js"));
         copyResource("static/images/og-image.jpg", output.resolve("images/og-image.jpg"));
         copyResource("static/images/author-photo.jpg", output.resolve("images/author-photo.jpg"));
         copyResource("static/images/author-photo-192.webp", output.resolve("images/author-photo-192.webp"));
-        copyResource("static/images/book-cover-hero.webp", output.resolve("images/book-cover-hero.webp"));
-        copyResource("static/images/book-cover-hero-700.webp", output.resolve("images/book-cover-hero-700.webp"));
         copyResource("static/assets/apple-touch-icon.png", output.resolve("assets/apple-touch-icon.png"));
         copyResource("static/assets/favicon-96x96.png", output.resolve("assets/favicon-96x96.png"));
         copyResource("static/assets/favicon.svg", output.resolve("assets/favicon.svg"));
@@ -89,8 +115,19 @@ public class StaticSiteExporter implements CommandLineRunner {
         copyResource("static/robots.txt", output.resolve("robots.txt"));
         copyResource("static/sitemap.xml", output.resolve("sitemap.xml"));
         copyResource("static/llms.txt", output.resolve("llms.txt"));
+        copyResource("static/feed.xml", output.resolve("feed.xml"));
 
         Files.createDirectories(output.resolve("fonts"));
+    }
+
+    private void exportPage(Path output, org.springframework.ui.ExtendedModelMap model,
+                            String directory, String template, String title,
+                            String description, String canonicalUrl) throws IOException {
+        model.addAttribute("pageTitle", title);
+        model.addAttribute("pageDescription", description);
+        model.addAttribute("canonicalUrl", canonicalUrl);
+        Files.createDirectories(output.resolve(directory));
+        Files.writeString(output.resolve(directory).resolve("index.html"), process(template, model));
     }
 
     private String process(String template, org.springframework.ui.ExtendedModelMap model) {

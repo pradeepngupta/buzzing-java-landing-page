@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><base th:href="${assetBasePath ?: '/'}"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title th:text="${pageTitle}">Java Quiz | BuzzingJava</title><meta name="description" th:content="${pageDescription}"><meta name="robots" th:content="${pageRobots}"><link rel="canonical" th:href="${canonicalUrl}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="css/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("buzzingjava-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(_){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
+<main id="main" class="wrap page-shell"><p class="section-index">Feature placeholder</p><h1>Java quiz</h1><p class="page-lede" th:if="${site.flags.quizEnabled}">The quiz is being prepared.</p><p class="page-lede" th:unless="${site.flags.quizEnabled}">This feature is planned after the book is live.</p></main>
+<footer th:replace="~{fragments :: footer}" class="footer wrap"></footer><script src="js/site.js" defer></script></body></html>

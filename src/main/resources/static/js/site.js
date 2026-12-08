@@ -1,4 +1,21 @@
 (() => {
+  const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+  const setTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('buzzingjava-theme', theme); } catch (_) {}
+    themeToggles.forEach((toggle) => {
+      const label = toggle.querySelector('[data-theme-label]');
+      if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+  };
+  const initialTheme = document.documentElement.dataset.theme
+    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  setTheme(initialTheme);
+  themeToggles.forEach((toggle) => toggle.addEventListener('click', () => {
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  }));
+
   const configuredApiBase = document.body.dataset.apiBase || '';
   const hostname = window.location.hostname.toLowerCase();
   const apiBase = resolveApiBase(hostname, configuredApiBase);
