@@ -64,21 +64,22 @@ public class StaticSiteExporter implements CommandLineRunner {
         Files.writeString(output.resolve("book-preview/index.html"), process("book-preview", model));
         Files.createDirectories(output.resolve("privacypolicy"));
         model.addAttribute("pageTitle", "Privacy Policy | BuzzingJava");
-        model.addAttribute("pageDescription", "Learn what information the BuzzingJava waitlist collects and how it is used.");
+        model.addAttribute("pageDescription", "Learn what information the Buzzing Java waitlist collects, how it is used and shared, how long it is retained, and how to request correction or deletion.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/privacypolicy/");
         Files.writeString(output.resolve("privacypolicy/index.html"), process("privacy-policy", model));
         Files.createDirectories(output.resolve("termsofservice"));
         model.addAttribute("pageTitle", "Terms of Service | BuzzingJava");
-        model.addAttribute("pageDescription", "Review the terms for the BuzzingJava website and waitlist.");
+        model.addAttribute("pageDescription", "Review the terms for the Buzzing Java website and waitlist, including email consent, early access, site content, and how terms may change before joining.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/termsofservice/");
         Files.writeString(output.resolve("termsofservice/index.html"), process("terms-of-service", model));
+        PageModel.addTimelineMetadata(model, site);
         exportPage(output, model, "java-in-30-years", "java-in-30-years",
                 "Java in 30 Years | BuzzingJava",
-                "A concise timeline of Java inflection points and why they matter for long-lived software.",
+                PageModel.timelineDescription(site),
                 "https://buzzingjava.com/java-in-30-years/");
         model.addAttribute("techArticleJson", PageModel.techArticleJson(site,
                 "https://buzzingjava.com/java-in-30-years/", "Java in 30 Years",
-                "A timeline of Java inflection points and their significance for long-lived software.", "2026-12-08"));
+                PageModel.JAVA_TIMELINE_ARTICLE_DESCRIPTION, site.timelineLastVerified()));
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
                 "https://buzzingjava.com/java-in-30-years/", "Home", "Java in 30 Years"));
         // Re-export after article attributes were set.

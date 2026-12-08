@@ -19,9 +19,12 @@ public record SiteProperties(
         LaunchEvent launchEvent,
         String apiBase,
         Author author,
+        String timelineLastVerified,
         List<TimelineItem> timeline,
         List<TimelineSection> timelineSections,
         List<LtsRelease> ltsReleases,
+        List<JavaEeRelease> javaEeReleases,
+        List<JavaMeRelease> javaMeReleases,
         List<TimelineSource> timelineSources,
         List<Buzzword> buzzwords,
         List<Answer> answers,
@@ -67,16 +70,21 @@ public record SiteProperties(
 
     public record TimelineEntry(String anchor, String year, String version, String lts,
                                 String happened, String impact, String verification,
-                                String dividerBefore, String codename, String j2me,
-                                String j2ee, String marker, String markerLink) {}
+                                String dividerBefore, String codename,
+                                String marker, String markerLink, String title) {}
 
     public record LtsRelease(String version, String releaseDate, String notable) {}
+
+    public record JavaEeRelease(String version, String releaseDate, String minimumJavaSe, String notable) {}
+
+    public record JavaMeRelease(String specification, String finalDate, String notable) {}
 
     public record TimelineSource(String label, String url) {}
 
     public record Buzzword(String slug, String title, String shortAnswer, String answerSlug) {}
 
-    public record Answer(String slug, String question, String answer, String expansion) {}
+    public record Answer(String slug, String buzzwordSlug, String buzzwordTitle,
+                         String question, String answer, String expansion) {}
 
     public record Chapter(String title, String part) {}
 

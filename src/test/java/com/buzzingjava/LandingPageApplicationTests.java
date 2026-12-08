@@ -3,6 +3,7 @@ package com.buzzingjava;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -38,7 +39,8 @@ class LandingPageApplicationTests {
     @Test
     void rendersPublicPages() throws Exception {
         for (String path : List.of("/", "/java-in-30-years/", "/buzzwords/",
-                "/answers/", "/book/", "/notes/", "/privacy-policy", "/terms-of-service")) {
+                "/answers/", "/book/", "/notes/", "/quiz/", "/sample-chapter-2/",
+                "/privacy-policy", "/terms-of-service")) {
             mockMvc.perform(get(path)).andExpect(status().isOk());
         }
     }
@@ -66,6 +68,30 @@ class LandingPageApplicationTests {
         String html = mockMvc.perform(get("/book-preview/")).andExpect(status().isOk())
             .andReturn().getResponse().getContentAsString();
         assertThat(html).contains("index, follow", "rel=\"canonical\" href=\"https://buzzingjava.com/book-preview/\"");
+    }
+
+    @Test
+    void answersPageDoesNotSuppressReferrers() throws Exception {
+        mockMvc.perform(get("/answers/"))
+            .andExpect(status().isOk())
+            .andExpect(header().doesNotExist("Referrer-Policy"));
+    }
+
+    @Test
+    void sharedHeadPreservesNoindexAndRedirectMetadata() throws Exception {
+        String quiz = mockMvc.perform(get("/quiz/")).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(quiz)
+            .contains("name=\"robots\" content=\"noindex, nofollow\"",
+                "rel=\"canonical\" href=\"https://buzzingjava.com/quiz/\"",
+                "https://analytics.buzzingjava.com/script.js");
+
+        String redirect = mockMvc.perform(get("/sample-chapter-2/")).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(redirect)
+            .contains("name=\"robots\" content=\"noindex, nofollow\"",
+                "rel=\"canonical\" href=\"https://buzzingjava.com/sample-chapter-2/\"",
+                "https://analytics.buzzingjava.com/script.js");
     }
 
     @Test

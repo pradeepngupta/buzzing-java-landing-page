@@ -1,6 +1,45 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head></head>
+<head>
+    <th:block th:fragment="commonHead(title, description, canonicalUrl, ogUrl, robots, ogType)">
+        <meta charset="UTF-8">
+        <base th:href="${assetBasePath ?: '/'}">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title th:text="${title}">BuzzingJava | Java and Long-Lived Software</title>
+        <meta name="description" th:content="${description}">
+        <meta name="robots" th:content="${robots}">
+        <link rel="canonical" th:if="${canonicalUrl != null and !#strings.isEmpty(canonicalUrl)}" th:href="${canonicalUrl}">
+        <meta property="og:title" th:content="${title}">
+        <meta property="og:description" th:content="${description}">
+        <meta property="og:url" th:content="${ogUrl}">
+        <meta property="og:image" th:content="${site.seo.ogImage}">
+        <meta property="og:image:alt" th:content="${site.seo.ogImageAlt}">
+        <meta property="og:image:width" th:content="${site.seo.ogImageWidth}">
+        <meta property="og:image:height" th:content="${site.seo.ogImageHeight}">
+        <meta property="og:image:type" th:content="${site.seo.ogImageType}">
+        <meta property="og:type" th:content="${ogType}">
+        <meta property="og:site_name" th:content="${site.seo.ogSiteName}">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" th:content="${title}">
+        <meta name="twitter:description" th:content="${description}">
+        <meta name="twitter:image" th:content="${site.seo.ogImage}">
+        <meta name="twitter:image:alt" th:content="${site.seo.ogImageAlt}">
+        <meta name="twitter:site" th:content="${site.seo.xName}">
+        <meta name="author" th:content="${site.author.name}">
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+        <link rel="icon" type="image/png" href="assets/favicon-96x96.png" sizes="96x96">
+        <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+        <link rel="shortcut icon" href="assets/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+        <link rel="manifest" href="assets/site.webmanifest">
+        <link rel="stylesheet" href="css/site.css">
+        <script>try{document.documentElement.dataset.theme=localStorage.getItem("buzzingjava-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(_){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+        <script src="https://analytics.ahrefs.com/analytics.js" data-key="1+NMOO+HtVnXQVzOKPPS5g" async></script>
+        <script defer src="https://analytics.buzzingjava.com/script.js" data-website-id="504a1e08-2ddc-4d34-b7e7-f2ae6ef1af82"></script>
+    </th:block>
+</head>
 <body>
 <header th:fragment="header" class="masthead">
     <a class="wordmark" href="./" th:href="${assetBasePath}" aria-label="BuzzingJava home">

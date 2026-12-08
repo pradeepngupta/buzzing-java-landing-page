@@ -56,6 +56,10 @@ public class LandingPageController {
     @GetMapping({"/sample-chapter-2", "/sample-chapter-2/"})
     public String sampleChapterTwoRedirect(Model model) {
         PageModel.addTo(model, properties);
+        model.addAttribute("pageTitle", "Opening Sample Chapter 2 | Buzzing Java");
+        model.addAttribute("pageDescription", "Open the second free sample chapter from Buzzing Java, a book about durable software and Java engineering principles.");
+        model.addAttribute("pageRobots", "noindex, nofollow");
+        model.addAttribute("canonicalUrl", "https://buzzingjava.com/sample-chapter-2/");
         model.addAttribute("redirectTarget", "/book-preview/change-is-the-only-constant");
         return "sample-chapter-2-redirect";
     }
@@ -64,7 +68,7 @@ public class LandingPageController {
     public String privacyPolicy(Model model) {
         PageModel.addTo(model, properties);
         model.addAttribute("pageTitle", "Privacy Policy | BuzzingJava");
-        model.addAttribute("pageDescription", "Learn what information the BuzzingJava waitlist collects and how it is used.");
+        model.addAttribute("pageDescription", "Learn what information the Buzzing Java waitlist collects, how it is used and shared, how long it is retained, and how to request correction or deletion.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/privacypolicy/");
         return "privacy-policy";
     }
@@ -73,7 +77,7 @@ public class LandingPageController {
     public String termsOfService(Model model) {
         PageModel.addTo(model, properties);
         model.addAttribute("pageTitle", "Terms of Service | BuzzingJava");
-        model.addAttribute("pageDescription", "Review the terms for the BuzzingJava website and waitlist.");
+        model.addAttribute("pageDescription", "Review the terms for the Buzzing Java website and waitlist, including email consent, early access, site content, and how terms may change before joining.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/termsofservice/");
         return "terms-of-service";
     }
@@ -81,14 +85,15 @@ public class LandingPageController {
     @GetMapping({"/java-in-30-years", "/java-in-30-years/"})
     public String timeline(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addTimelineMetadata(model, properties);
         model.addAttribute("pageTitle", "Java in 30 Years | BuzzingJava");
-        model.addAttribute("pageDescription", "Which Java versions are LTS and how did Java evolve? A dated timeline of Java releases and upgrade impacts.");
+        model.addAttribute("pageDescription", PageModel.timelineDescription(properties));
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/java-in-30-years/");
         model.addAttribute("techArticleJson", PageModel.techArticleJson(properties,
                 "https://buzzingjava.com/java-in-30-years/",
                 "Java in 30 Years",
-                "A timeline of Java inflection points and their significance for long-lived software.",
-                "2026-12-08"));
+                PageModel.JAVA_TIMELINE_ARTICLE_DESCRIPTION,
+                properties.timelineLastVerified()));
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
                 "https://buzzingjava.com/java-in-30-years/", "Home", "Java in 30 Years"));
         return "java-in-30-years";

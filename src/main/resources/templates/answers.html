@@ -1,18 +1,12 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="UTF-8"><base th:href="${assetBasePath ?: '/'}"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title th:text="${pageTitle}">Java Answers | BuzzingJava</title><meta name="description" th:content="${pageDescription}"><meta name="robots" content="index, follow"><link rel="canonical" th:href="${canonicalUrl}">
-<meta property="og:title" th:content="${pageTitle}"><meta property="og:description" th:content="${pageDescription}"><meta property="og:url" th:content="${canonicalUrl}"><meta property="og:image" th:content="${site.seo.ogImage}"><meta property="og:type" content="website"><meta property="og:site_name" th:content="${site.seo.ogSiteName}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" th:content="${pageTitle}"><meta name="twitter:description" th:content="${pageDescription}"><meta name="twitter:image" th:content="${site.seo.ogImage}">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="css/site.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("buzzingjava-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(_){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<th:block th:replace="~{fragments :: commonHead(${pageTitle}, ${pageDescription}, ${canonicalUrl}, ${canonicalUrl}, 'index, follow', 'website')}"></th:block>
 <script type="application/ld+json" th:utext="${personJson}"></script><script type="application/ld+json" th:utext="${websiteJson}"></script><script type="application/ld+json" th:utext="${breadcrumbJson}"></script><script type="application/ld+json" th:utext="${faqJson}"></script>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
 <main id="main" class="wrap page-shell"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Answers</span></nav>
 <p class="section-index">Answers</p><h1>Java questions, answered directly</h1><p class="page-lede">Short, self-contained answers first, with a little context after them.</p>
-<section class="answer-list" aria-label="Java answers"><article th:each="item : ${site.answers}" th:id="${item.slug}"><h2 th:text="${item.question}">Question</h2><p class="answer-first" th:text="${item.answer}">40–60 word answer.</p><p th:text="${item.expansion}">Expansion.</p></article></section>
+<section class="answer-list" aria-label="Java answers"><article th:each="item : ${site.answers}" th:id="${item.slug}" th:attr="data-buzzword=${item.buzzwordSlug != null ? item.buzzwordSlug : null}"><h2 th:text="${item.question}">Question</h2><p class="answer-first" th:text="${item.answer}">Answer.</p><p th:text="${item.expansion}">Expansion.</p><a th:if="${item.buzzwordSlug != null}" class="buzzword-back-link" data-buzzword-backlink hidden><span aria-hidden="true">←</span> Back to <span th:text="${item.buzzwordTitle}">Buzzword</span></a></article></section>
 <p class="last-updated">Last updated: <time datetime="2026-12-08">December 8, 2026</time></p></main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer><script src="js/site.js" defer></script></body></html>

@@ -3,14 +3,22 @@ package com.buzzingjava.web;
 import com.buzzingjava.config.SiteProperties;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 import org.springframework.ui.Model;
 
 public final class PageModel {
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
     private static final String ORGANIZATION_ID = "https://buzzingjava.com/#organization";
     private static final String ORGANIZATION_LOGO = "https://buzzingjava.com/assets/web-app-manifest-512x512.png";
+    public static final String JAVA_TIMELINE_LEDE =
+            "Java has lasted three decades by adding features without breaking most existing programs, and by removing things slowly and on notice.";
+    public static final String JAVA_TIMELINE_ARTICLE_DESCRIPTION =
+            "A timeline of Java LTS releases and the language and platform milestones that shaped Java's evolution.";
 
     private PageModel() {}
 
@@ -23,6 +31,30 @@ public final class PageModel {
         model.addAttribute("faqJson", faqJson(site));
         model.addAttribute("personJson", personJson(site));
         model.addAttribute("websiteJson", websiteJson(site));
+    }
+
+    public static void addTimelineMetadata(Model model, SiteProperties site) {
+        String ltsVersionsSummary = timelineLtsVersionsSummary(site);
+        LocalDate lastVerified = LocalDate.parse(site.timelineLastVerified());
+        model.addAttribute("ltsVersionsSummary", ltsVersionsSummary);
+        model.addAttribute("lastVerifiedDisplay",
+                lastVerified.format(DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.ENGLISH)));
+    }
+
+    public static String timelineDescription(SiteProperties site) {
+        return "Java LTS releases are " + timelineLtsVersionsSummary(site)
+                + ". Follow Java's evolution across three decades.";
+    }
+
+    private static String timelineLtsVersionsSummary(SiteProperties site) {
+        String summary = site.ltsReleases().stream()
+                .map(release -> release.version() + (release.releaseDate().startsWith("Expected") ? " (planned)" : ""))
+                .collect(Collectors.joining(", "));
+        int lastComma = summary.lastIndexOf(", ");
+        if (lastComma >= 0) {
+            summary = summary.substring(0, lastComma) + ", and" + summary.substring(lastComma + 1);
+        }
+        return summary;
     }
 
     private static String organizationJson(SiteProperties site) {

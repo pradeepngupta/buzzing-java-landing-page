@@ -1,26 +1,30 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="UTF-8"><base th:href="${assetBasePath ?: '/'}"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title th:text="${pageTitle}">Java in 30 Years | BuzzingJava</title><meta name="description" th:content="${pageDescription}"><meta name="robots" content="index, follow"><link rel="canonical" th:href="${canonicalUrl}">
-<meta property="og:title" th:content="${pageTitle}"><meta property="og:description" th:content="${pageDescription}"><meta property="og:url" th:content="${canonicalUrl}"><meta property="og:image" th:content="${site.seo.ogImage}"><meta property="og:type" content="article"><meta property="og:site_name" th:content="${site.seo.ogSiteName}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" th:content="${pageTitle}"><meta name="twitter:description" th:content="${pageDescription}"><meta name="twitter:image" th:content="${site.seo.ogImage}">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="css/site.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("buzzingjava-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(_){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<th:block th:replace="~{fragments :: commonHead(${pageTitle}, ${pageDescription}, ${canonicalUrl}, ${canonicalUrl}, 'index, follow', 'article')}"></th:block>
 <script type="application/ld+json" th:utext="${personJson}"></script><script type="application/ld+json" th:utext="${websiteJson}"></script><script type="application/ld+json" th:utext="${techArticleJson}"></script><script type="application/ld+json" th:utext="${breadcrumbJson}"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
-<main id="main" class="wrap page-shell">
+<main id="main" class="wrap page-shell timeline-page">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Java in 30 Years</span></nav>
 <p class="section-index">Release timeline</p>
 <h1>Java in 30 Years</h1>
-<p class="page-lede">Java's evolution is one of cumulative compatibility: each release adds language, library or runtime contracts that teams must retain or intentionally remove. Which Java versions are LTS? Oracle designates 8, 11, 17, 21, 25 and the planned 29; see the roadmap below for support details.</p>
+<p class="page-lede">Java has lasted three decades by adding features without breaking most existing programs, and by removing things slowly and on notice. Oracle's LTS releases are <span th:text="${ltsVersionsSummary}">8, 11, 17, 21, 25, and 29 (planned)</span>. See Oracle's roadmap for support details.</p>
+<nav class="timeline-jump" aria-label="Jump to sections">
+  <strong>Jump to:</strong>
+  <a href="/java-in-30-years/#lts-table-title">LTS releases</a>
+  <a href="/java-in-30-years/#timeline-history">Java timeline</a>
+  <a href="/java-in-30-years/#java-ee-history">Java EE and Jakarta EE</a>
+  <a href="/java-in-30-years/#java-me-history">Java ME</a>
+  <a href="/java-in-30-years/#sources-title">Sources</a>
+</nav>
 
 <section class="lts-section" aria-labelledby="lts-table-title">
   <h2 id="lts-table-title">Oracle Java LTS releases</h2>
+  <div class="table-overflow">
   <table class="lts-table">
+    <caption>Oracle Java LTS releases and one notable platform change</caption>
     <thead><tr><th scope="col">Version</th><th scope="col">Release date</th><th scope="col">One notable thing</th></tr></thead>
     <tbody>
       <tr th:each="release : ${site.ltsReleases}">
@@ -30,38 +34,83 @@
       </tr>
     </tbody>
   </table>
-  <p class="table-note">Oracle's two-year LTS rhythm plans Java 29 for September 2027. <a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html" target="_blank" rel="noopener">Open the Oracle Java SE Support Roadmap</a> for commercial support information. <span th:if="${site.ltsReleases[5].releaseDate.contains('Expected')}" title="Expected schedule"><!-- VERIFY --></span></p>
+  </div>
+  <p class="table-note"><a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html" target="_blank" rel="noopener">Open the Oracle Java SE Support Roadmap</a> for support information.</p>
 </section>
 
-<aside class="lts-box" aria-labelledby="lts-means-title">
+<section class="timeline-cta" aria-label="Project updates">
+  <p>Want occasional updates on Java and long-lived software?</p>
+  <a class="button button-primary" data-umami-event="timeline_waitlist_after_lts" th:href="${assetBasePath + '#waitlist-form'}">Join the project update list</a>
+  <small>Occasional project updates only; no launch bonus is promised.</small>
+</section>
+
+<section class="lts-box" aria-labelledby="lts-means-title">
   <h2 id="lts-means-title">What LTS means</h2>
   <p>LTS is a vendor support designation, not part of the Java language specification. Oracle designates LTS releases; other OpenJDK vendors generally align, but distribution and support policies remain vendor-specific.</p>
   <p>The six-month feature cadence began in 2018 after the 2017 proposal. Feature releases arrive in March and September.</p>
   <p><a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html" target="_blank" rel="noopener">Check Oracle's Java SE Support Roadmap</a> instead of assuming a support date from this page.</p>
-</aside>
+</section>
 
-<section class="era-timeline" aria-label="Java release eras">
-  <p class="verify-disclaimer"><strong>Verification note:</strong> Historical and future-dated entries may need re-checking against primary sources as release plans evolve.</p>
-  <!-- VERIFY items are recorded in source data, not repeated beside each timeline entry. -->
+<section class="era-timeline" id="timeline-history" aria-label="Java release eras">
+  <p class="verify-disclaimer">A small number of historical and planned details are less certain; linked primary sources are provided for checking.</p>
   <th:block th:each="section : ${site.timelineSections}">
     <h2 class="era-divider" th:text="${section.title}">Era</h2>
-    <article class="timeline-entry" th:each="item : ${section.entries}" th:id="${item.anchor}">
-      <p th:if="${item.dividerBefore}" class="era-divider acquisition-divider" th:text="${item.dividerBefore}">Acquisition divider</p>
-      <p class="timeline-version"><time th:text="${item.year}">Year</time> · <span th:text="${item.version}">Version</span></p>
+    <th:block th:each="item : ${section.entries}">
+      <p th:if="${item.dividerBefore != null and !#strings.isEmpty(item.dividerBefore)}" class="era-divider acquisition-divider" th:text="${item.dividerBefore}">Acquisition divider</p>
+      <article class="timeline-entry" th:if="${item.version != null and !#strings.isEmpty(item.version)}" th:id="${item.anchor}">
+      <p class="timeline-version" th:text="${item.year}">Year</p>
       <span class="lts-badge" th:if="${item.lts == 'LTS'}">LTS</span>
-      <h3 th:text="${item.version != '' ? item.version : item.year}">Release</h3>
-      <dl class="release-meta" th:if="${item.codename != null or item.j2me != null or item.j2ee != null}">
-        <div th:if="${item.codename != null and !#strings.isEmpty(item.codename)}"><dt>Codename</dt><dd th:text="${item.codename}">Codename</dd></div>
-        <div th:if="${item.j2ee != null and !#strings.isEmpty(item.j2ee)}"><dt>J2EE / Java EE</dt><dd th:text="${item.j2ee}">Edition</dd></div>
-        <div th:if="${item.j2me != null and !#strings.isEmpty(item.j2me)}"><dt>J2ME</dt><dd th:text="${item.j2me}">Edition</dd></div>
+      <h3 th:text="${item.title}">Release title</h3>
+      <dl class="release-meta" th:if="${item.codename != null and !#strings.isEmpty(item.codename)}">
+        <div><dt>Codename</dt><dd th:text="${item.codename}">Codename</dd></div>
       </dl>
       <p class="certification-marker" th:if="${item.marker != null and !#strings.isEmpty(item.marker)}">
         <a th:href="${item.markerLink}" th:text="${item.marker}">Pradeep certified in 2006</a>
       </p>
       <p th:text="${item.happened}">What happened.</p>
       <p class="major-feature" th:text="${item.impact}">Major feature and foundation.</p>
-    </article>
+      </article>
+    </th:block>
   </th:block>
+</section>
+
+<section class="edition-history" aria-labelledby="edition-history-title">
+  <h2 id="edition-history-title">Java enterprise and mobile editions</h2>
+  <h3 id="java-ee-history">Java EE and Jakarta EE</h3>
+  <p class="edition-transition">
+    <a href="https://blogs.eclipse.org/post/mike-milinkovich/java-ee-moves-eclipse-foundation" target="_blank" rel="noopener">In 2017, Oracle announced that Java EE would move to the Eclipse Foundation</a>; that announcement was not the completed transfer.
+    <a href="https://projects.eclipse.org/projects/ee4j" target="_blank" rel="noopener">Eclipse's EE4J project used Java EE 8 as its baseline</a>.
+    <a href="https://projects.eclipse.org/projects/ee4j.jakartaee-platform/releases/9" target="_blank" rel="noopener">Jakarta EE 9 was released in November 2020</a> and replaced the platform's <code>javax.*</code> APIs with <code>jakarta.*</code>.
+    For Spring Boot applications, this is a migration boundary: check framework and dependency compatibility before changing imports.
+  </p>
+  <div class="table-overflow">
+    <table class="lts-table edition-table">
+      <caption>Java EE and Jakarta EE releases, their Java SE baseline, and notable changes</caption>
+      <thead><tr><th scope="col">Platform version</th><th scope="col">Release date</th><th scope="col">Minimum Java SE</th><th scope="col">Key changes and features</th></tr></thead>
+      <tbody>
+        <tr th:each="release : ${site.javaEeReleases}">
+          <th scope="row" th:text="${release.version}">Java EE</th>
+          <td th:text="${release.releaseDate}">Release date</td>
+          <td th:text="${release.minimumJavaSe}">Java SE</td>
+          <td th:text="${release.notable}">Notable changes</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="java-me-history">Java ME</h3>
+  <div class="table-overflow">
+    <table class="lts-table edition-table">
+      <caption>Java ME specification milestones and notable changes</caption>
+      <thead><tr><th scope="col">Specification</th><th scope="col">JCP final date</th><th scope="col">Notable change</th></tr></thead>
+      <tbody>
+        <tr th:each="release : ${site.javaMeReleases}">
+          <th scope="row" th:text="${release.specification}">Java ME specification</th>
+          <td th:text="${release.finalDate}">Final date</td>
+          <td th:text="${release.notable}">Notable change</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section class="sources-block" aria-labelledby="sources-title">
@@ -69,15 +118,20 @@
   <ul>
     <li th:each="source : ${site.timelineSources}"><a th:href="${source.url}" target="_blank" rel="noopener" th:text="${source.label}">Primary source</a></li>
   </ul>
-  <p>Cross-check: <a href="https://en.wikipedia.org/wiki/Java_version_history" target="_blank" rel="noopener">Wikipedia, Java version history</a>. This page was written in original prose and uses primary OpenJDK and Oracle sources for release facts.</p>
+  <p>Cross-check reference: <a href="https://en.wikipedia.org/wiki/Java_version_history" target="_blank" rel="noopener">Wikipedia, Java version history</a>.</p>
 </section>
 
 <nav class="page-related" aria-label="Related references">
-  <a href="../buzzwords/">Java buzzword definitions</a>
-  <a href="../answers/#backward-compatibility">Java backward compatibility answer</a>
-  <a href="../answers/#upgrading-safely">How to upgrade Java safely</a>
+  <a href="buzzwords/">Java buzzword definitions</a>
+  <a href="answers/#backward-compatibility">Java backward compatibility answer</a>
+  <a href="answers/#upgrading-safely">How to upgrade Java safely</a>
 </nav>
-<p class="last-updated">Updates every March and September. Last verified: <time datetime="2026-12-08">December 8, 2026</time>.</p>
+<p class="last-updated">Updates every March and September. Last verified: <time th:datetime="${site.timelineLastVerified}" th:text="${lastVerifiedDisplay}">December 8, 2026</time>.</p>
+<section class="timeline-cta timeline-cta-end" aria-label="Project updates">
+  <p>Get occasional updates as the Java reference library and book develop.</p>
+  <a class="button button-primary" data-umami-event="timeline_waitlist_end" th:href="${assetBasePath + '#waitlist-form'}">Join the project update list</a>
+  <small>Just project updates; joining does not guarantee a free chapter or other launch offer.</small>
+</section>
 </main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer><script src="js/site.js" defer></script>
 </body></html>

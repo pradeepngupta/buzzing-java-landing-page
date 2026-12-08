@@ -16,6 +16,21 @@
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   }));
 
+  const referrer = document.referrer ? new URL(document.referrer) : null;
+  const answerId = window.location.hash.slice(1);
+  if (referrer
+    && referrer.origin === window.location.origin
+    && referrer.pathname === '/buzzwords/'
+    && answerId) {
+    const answer = [...document.querySelectorAll('.answer-list article[data-buzzword]')]
+      .find((item) => item.id === answerId);
+    const backLink = answer?.querySelector('[data-buzzword-backlink]');
+    if (answer && backLink) {
+      backLink.href = `/buzzwords/#${encodeURIComponent(answer.dataset.buzzword)}`;
+      backLink.hidden = false;
+    }
+  }
+
   const configuredApiBase = document.body.dataset.apiBase || '';
   const hostname = window.location.hostname.toLowerCase();
   const apiBase = resolveApiBase(hostname, configuredApiBase);
