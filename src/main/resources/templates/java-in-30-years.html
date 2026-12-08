@@ -41,6 +41,8 @@
 </aside>
 
 <section class="era-timeline" aria-label="Java release eras">
+  <p class="verify-disclaimer"><strong>Verification note:</strong> Historical and future-dated entries may need re-checking against primary sources as release plans evolve.</p>
+  <!-- VERIFY items are recorded in source data, not repeated beside each timeline entry. -->
   <th:block th:each="section : ${site.timelineSections}">
     <h2 class="era-divider" th:text="${section.title}">Era</h2>
     <article class="timeline-entry" th:each="item : ${section.entries}" th:id="${item.anchor}">
@@ -48,9 +50,16 @@
       <p class="timeline-version"><time th:text="${item.year}">Year</time> · <span th:text="${item.version}">Version</span></p>
       <span class="lts-badge" th:if="${item.lts == 'LTS'}">LTS</span>
       <h3 th:text="${item.version != '' ? item.version : item.year}">Release</h3>
+      <dl class="release-meta" th:if="${item.codename != null or item.j2me != null or item.j2ee != null}">
+        <div th:if="${item.codename != null and !#strings.isEmpty(item.codename)}"><dt>Codename</dt><dd th:text="${item.codename}">Codename</dd></div>
+        <div th:if="${item.j2ee != null and !#strings.isEmpty(item.j2ee)}"><dt>J2EE / Java EE</dt><dd th:text="${item.j2ee}">Edition</dd></div>
+        <div th:if="${item.j2me != null and !#strings.isEmpty(item.j2me)}"><dt>J2ME</dt><dd th:text="${item.j2me}">Edition</dd></div>
+      </dl>
+      <p class="certification-marker" th:if="${item.marker != null and !#strings.isEmpty(item.marker)}">
+        <a th:href="${item.markerLink}" th:text="${item.marker}">Pradeep certified in 2006</a>
+      </p>
       <p th:text="${item.happened}">What happened.</p>
       <p><strong>For long-lived software:</strong> <span th:text="${item.impact}">Upgrade impact.</span></p>
-      <p th:if="${item.verification == 'VERIFY'}" class="verify-note"><!-- VERIFY --> Verify against a primary source before relying on this detail.</p>
     </article>
   </th:block>
 </section>

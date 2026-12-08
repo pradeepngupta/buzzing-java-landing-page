@@ -50,12 +50,14 @@ class StaticSiteExporterTests {
         String timeline = Files.readString(Path.of("dist/java-in-30-years/index.html"));
         assertThat(timeline)
             .contains("<table", "Oracle Java LTS releases", "March 2014", "Expected September 2027",
-                "What LTS means", "Before Java (early 1990s)", "The Sun era", "The Oracle era",
+                "What LTS means", "Before Java (1990-95)", "The Sun era", "The Oracle era",
                 "Oracle completes its acquisition of Sun", "Last verified:",
                 "December 8, 2026", "Updates every March and September",
                 "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-                "https://openjdk.org/jeps/444", "\"@type\":\"TechArticle\"")
-            .doesNotContain("\"@type\":\"Book\"");
+                "https://openjdk.org/jeps/444", "\"@type\":\"TechArticle\"",
+                "Codename", "J2EE / Java EE", "J2ME", "Tiger", "Pradeep certified in 2006",
+                "Verification note:")
+            .doesNotContain("\"@type\":\"Book\"", "Verify against a primary source before relying on this detail.");
 
         String sitemap = Files.readString(Path.of("dist/sitemap.xml"));
         assertThat(sitemap)

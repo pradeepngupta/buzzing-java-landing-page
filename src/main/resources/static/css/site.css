@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .reference-grid span,.reference-grid small{color:var(--muted)}
 .reference-grid strong{font-family:var(--serif);font-size:1.7rem;font-weight:400}
 .credibility-section{margin-top:clamp(4rem,8vw,7rem);padding-block:3.5rem;border-block:1px solid var(--line);background:var(--soft)}
-.credibility-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.credibility-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
 .credential{border-top:1px solid var(--line);padding-top:.75rem;min-width:0}
 .credential strong{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.15;overflow-wrap:anywhere}
 .credential a{text-decoration:none}
@@ -108,6 +108,13 @@ legend span,summary span{margin-left:.3rem;color:var(--muted);font-weight:400}
 .timeline-version{margin-bottom:.35rem;color:var(--muted);font-size:.78rem;font-weight:800;text-transform:uppercase}
 .timeline-entry h3{font-family:var(--serif);font-size:2rem;font-weight:400;margin:.35rem 0 .75rem}
 .timeline-entry p{margin-bottom:.65rem}
+.verify-disclaimer{max-width:68ch;margin:1.25rem 0;color:var(--muted);font-size:.78rem}
+.release-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.75rem 0 1rem;padding:.75rem 0;border-block:1px solid var(--line)}
+.release-meta div{min-width:0}
+.release-meta dt{color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.release-meta dd{margin:.15rem 0 0;font-size:.78rem}
+.certification-marker{padding:.5rem 0;border-left:2px solid var(--text)}
+.certification-marker a{margin-left:.65rem;font-weight:800;text-underline-offset:.25em}
 .lts-badge{display:inline-block;margin:.25rem 0 .65rem;padding:.15rem .45rem;border:2px solid var(--text);font-size:.68rem;font-weight:900;text-transform:uppercase}
 .acquisition-divider{width:100%;max-width:none;margin:0 0 1.25rem;padding:.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.72rem;font-weight:800}
 .sources-block{margin-top:3.5rem;padding-top:1.5rem;border-top:2px solid var(--text)}
@@ -136,6 +143,7 @@ legend span,summary span{margin-left:.3rem;color:var(--muted);font-weight:400}
 .lts-table{display:block;overflow-x:auto}
 .lts-table th,.lts-table td{min-width:8rem}
 .sources-block ul{columns:1}
+.release-meta{grid-template-columns:minmax(0,1fr)}
 body{padding-bottom:4.5rem}
 .wrap{width:min(100% - 2rem,1120px)}
 .masthead{width:calc(100% - 2rem);grid-template-columns:auto auto;gap:.5rem}

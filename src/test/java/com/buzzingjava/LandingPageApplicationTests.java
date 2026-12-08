@@ -54,7 +54,9 @@ class LandingPageApplicationTests {
         assertThat(entities).noneMatch(node -> node.path("@type").asText().equals("Book"));
         assertThat(entities).noneMatch(node -> node.path("@type").asText().equals("Event"));
         assertThat(html)
-            .contains("BuzzingJava", "data-theme-toggle", "Stay on the list.")
+            .contains("BuzzingJava", "data-theme-toggle", "Stay on the list.",
+                "Sun Certified Java Programmer", "credential-java-5",
+                "/java-in-30-years/#java-2004")
             .doesNotContain("40M Events/Day", "350+ Members", "Until launch",
                 "book-cover-hero", "The Hidden Reason Java");
     }

@@ -98,9 +98,9 @@
         <div class="wrap">
             <p class="section-index">03 / Credentials</p>
             <div class="credibility-grid">
-                <article class="credential" th:each="item : ${site.credibility}" th:if="${item.show}">
+                <article class="credential" th:each="item : ${site.credibility}" th:if="${item.show}" th:id="${item.anchor}">
                     <strong th:if="${item.url == null}" th:text="${item.value}">Credential</strong>
-                    <a th:if="${item.url != null}" th:href="${item.url}" target="_blank" rel="noopener"><strong th:text="${item.value}">Credential</strong></a>
+                    <a th:if="${item.url != null}" th:href="${item.url}" th:target="${item.url.startsWith('http') ? '_blank' : '_self'}" th:rel="${item.url.startsWith('http') ? 'noopener' : null}"><strong th:text="${item.value}">Credential</strong></a>
                     <span th:text="${item.label}">Label</span>
                 </article>
             </div>

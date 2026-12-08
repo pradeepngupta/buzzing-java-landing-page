@@ -45,7 +45,7 @@ public record SiteProperties(
     public record Freebie(boolean enabled, int quantity, String title, String description) {}
 
     public record Credibility(String value, String label, boolean show, String date,
-                              String url, String linkedinFollowers) {}
+                              String url, String linkedinFollowers, String anchor) {}
 
     public record Teaser(String number, String title, String description) {}
 
@@ -67,7 +67,8 @@ public record SiteProperties(
 
     public record TimelineEntry(String anchor, String year, String version, String lts,
                                 String happened, String impact, String verification,
-                                String dividerBefore) {}
+                                String dividerBefore, String codename, String j2me,
+                                String j2ee, String marker, String markerLink) {}
 
     public record LtsRelease(String version, String releaseDate, String notable) {}
 
