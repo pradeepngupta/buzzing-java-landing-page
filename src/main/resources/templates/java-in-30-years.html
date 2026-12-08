@@ -14,11 +14,61 @@
 <a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
 <main id="main" class="wrap page-shell">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Java in 30 Years</span></nav>
-<p class="section-index">Timeline</p><h1>Java in 30 Years</h1>
-<p class="page-lede">One-line explanations of inflection points that matter for software that lasts.</p>
-<p class="verified-note">Widely known Java history. Historical interpretation: reviewed against platform records.</p>
-<ol class="timeline"><li th:each="item : ${site.timeline}"><time th:text="${item.year}">Year</time><div><h2 th:text="${item.title}">Title</h2><p th:text="${item.description}">Why it matters.</p></div></li></ol>
-<p class="last-updated">Last updated: <time datetime="2026-12-08">December 8, 2026</time></p>
+<p class="section-index">Release timeline</p>
+<h1>Java in 30 Years</h1>
+<p class="page-lede">Java's evolution is one of cumulative compatibility: each release adds language, library or runtime contracts that teams must retain or intentionally remove. Which Java versions are LTS? Oracle designates 8, 11, 17, 21, 25 and the planned 29; see the roadmap below for support details.</p>
+
+<section class="lts-section" aria-labelledby="lts-table-title">
+  <h2 id="lts-table-title">Oracle Java LTS releases</h2>
+  <table class="lts-table">
+    <thead><tr><th scope="col">Version</th><th scope="col">Release date</th><th scope="col">One notable thing</th></tr></thead>
+    <tbody>
+      <tr th:each="release : ${site.ltsReleases}">
+        <th scope="row" th:text="${release.version}">25</th>
+        <td th:text="${release.releaseDate}">September 2025</td>
+        <td th:text="${release.notable}">Notable feature.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="table-note">Oracle's two-year LTS rhythm plans Java 29 for September 2027. <a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html" target="_blank" rel="noopener">Open the Oracle Java SE Support Roadmap</a> for commercial support information. <span th:if="${site.ltsReleases[5].releaseDate.contains('Expected')}" title="Expected schedule"><!-- VERIFY --></span></p>
+</section>
+
+<aside class="lts-box" aria-labelledby="lts-means-title">
+  <h2 id="lts-means-title">What LTS means</h2>
+  <p>LTS is a vendor support designation, not part of the Java language specification. Oracle designates LTS releases; other OpenJDK vendors generally align, but distribution and support policies remain vendor-specific.</p>
+  <p>The six-month feature cadence began in 2018 after the 2017 proposal. Feature releases arrive in March and September.</p>
+  <p><a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html" target="_blank" rel="noopener">Check Oracle's Java SE Support Roadmap</a> instead of assuming a support date from this page.</p>
+</aside>
+
+<section class="era-timeline" aria-label="Java release eras">
+  <th:block th:each="section : ${site.timelineSections}">
+    <h2 class="era-divider" th:text="${section.title}">Era</h2>
+    <article class="timeline-entry" th:each="item : ${section.entries}" th:id="${item.anchor}">
+      <p th:if="${item.dividerBefore}" class="era-divider acquisition-divider" th:text="${item.dividerBefore}">Acquisition divider</p>
+      <p class="timeline-version"><time th:text="${item.year}">Year</time> · <span th:text="${item.version}">Version</span></p>
+      <span class="lts-badge" th:if="${item.lts == 'LTS'}">LTS</span>
+      <h3 th:text="${item.version != '' ? item.version : item.year}">Release</h3>
+      <p th:text="${item.happened}">What happened.</p>
+      <p><strong>For long-lived software:</strong> <span th:text="${item.impact}">Upgrade impact.</span></p>
+      <p th:if="${item.verification == 'VERIFY'}" class="verify-note"><!-- VERIFY --> Verify against a primary source before relying on this detail.</p>
+    </article>
+  </th:block>
+</section>
+
+<section class="sources-block" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li th:each="source : ${site.timelineSources}"><a th:href="${source.url}" target="_blank" rel="noopener" th:text="${source.label}">Primary source</a></li>
+  </ul>
+  <p>Cross-check: <a href="https://en.wikipedia.org/wiki/Java_version_history" target="_blank" rel="noopener">Wikipedia, Java version history</a>. This page was written in original prose and uses primary OpenJDK and Oracle sources for release facts.</p>
+</section>
+
+<nav class="page-related" aria-label="Related references">
+  <a href="../buzzwords/">Java buzzword definitions</a>
+  <a href="../answers/#backward-compatibility">Java backward compatibility answer</a>
+  <a href="../answers/#upgrading-safely">How to upgrade Java safely</a>
+</nav>
+<p class="last-updated">Updates every March and September. Last verified: <time datetime="2026-12-08">December 8, 2026</time>.</p>
 </main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer><script src="js/site.js" defer></script>
 </body></html>

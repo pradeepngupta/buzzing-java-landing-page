@@ -47,6 +47,16 @@ class StaticSiteExporterTests {
         String answers = Files.readString(Path.of("dist/answers/index.html"));
         assertThat(answers).contains("FAQPage", "<h1>Java questions, answered directly</h1>");
 
+        String timeline = Files.readString(Path.of("dist/java-in-30-years/index.html"));
+        assertThat(timeline)
+            .contains("<table", "Oracle Java LTS releases", "March 2014", "Expected September 2027",
+                "What LTS means", "Before Java (early 1990s)", "The Sun era", "The Oracle era",
+                "Oracle completes its acquisition of Sun", "Last verified:",
+                "December 8, 2026", "Updates every March and September",
+                "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+                "https://openjdk.org/jeps/444", "\"@type\":\"TechArticle\"")
+            .doesNotContain("\"@type\":\"Book\"");
+
         String sitemap = Files.readString(Path.of("dist/sitemap.xml"));
         assertThat(sitemap)
             .contains("https://buzzingjava.com/java-in-30-years/",

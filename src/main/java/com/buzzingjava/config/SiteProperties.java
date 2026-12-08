@@ -20,6 +20,9 @@ public record SiteProperties(
         String apiBase,
         Author author,
         List<TimelineItem> timeline,
+        List<TimelineSection> timelineSections,
+        List<LtsRelease> ltsReleases,
+        List<TimelineSource> timelineSources,
         List<Buzzword> buzzwords,
         List<Answer> answers,
         List<Chapter> chapters,
@@ -59,6 +62,16 @@ public record SiteProperties(
     }
 
     public record TimelineItem(String year, String title, String description, String verification) {}
+
+    public record TimelineSection(String title, List<TimelineEntry> entries) {}
+
+    public record TimelineEntry(String anchor, String year, String version, String lts,
+                                String happened, String impact, String verification,
+                                String dividerBefore) {}
+
+    public record LtsRelease(String version, String releaseDate, String notable) {}
+
+    public record TimelineSource(String label, String url) {}
 
     public record Buzzword(String slug, String title, String shortAnswer, String answerSlug) {}
 

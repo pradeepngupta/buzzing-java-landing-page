@@ -82,7 +82,7 @@ public class LandingPageController {
     public String timeline(Model model) {
         PageModel.addTo(model, properties);
         model.addAttribute("pageTitle", "Java in 30 Years | BuzzingJava");
-        model.addAttribute("pageDescription", "A concise timeline of Java inflection points and why they matter for long-lived software.");
+        model.addAttribute("pageDescription", "Which Java versions are LTS and how did Java evolve? A dated timeline of Java releases and upgrade impacts.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/java-in-30-years/");
         model.addAttribute("techArticleJson", PageModel.techArticleJson(properties,
                 "https://buzzingjava.com/java-in-30-years/",
