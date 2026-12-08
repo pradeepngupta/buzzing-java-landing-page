@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <base th:href="${assetBasePath ?: '/'}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" th:content="${previewRobots ?: 'noindex, nofollow'}">
+    <meta name="robots" th:content="${previewRobots ?: 'index, follow'}">
     <meta name="description" th:content="${previewSeoDescription ?: 'Read a sample chapter from Buzzing Java in an interactive book preview.'}">
     <title th:text="${previewSeoTitle ?: previewTitle + ' | Buzzing Java'}">Read a Sample Chapter | Buzzing Java</title>
     <link rel="canonical" th:if="${!#strings.isEmpty(previewCanonicalUrl)}" th:href="${previewCanonicalUrl}">
@@ -20,7 +20,8 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" th:content="${site.seo.ogSiteName}">
     <meta property="og:locale" content="en_US">
-    <meta name="theme-color" content="#10251f">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" th:content="${previewSeoTitle ?: previewTitle + ' | Buzzing Java'}">
     <meta name="twitter:description" th:content="${previewSeoDescription ?: 'Read a sample chapter from Buzzing Java in an interactive book preview.'}">
@@ -40,7 +41,7 @@
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="1+NMOO+HtVnXQVzOKPPS5g" async></script>
 </head>
 <body>
-<header class="masthead"><a class="wordmark" href="./" aria-label="Buzzing Java home"><span>BUZZING</span> JAVA</a><span class="edition">A book about durable software</span></header>
+<header class="masthead"><a class="wordmark" href="./" aria-label="BuzzingJava home"><span>BuzzingJava</span></a><span class="edition">Java and trusted, long-lived software</span></header>
 <main class="preview-page wrap" aria-labelledby="preview-title">
     <div class="preview-intro">
         <a class="button preview-back" th:href="${(assetBasePath ?: '/') + '#waitlist'}"><span aria-hidden="true">←</span> Back to Buzzing Java</a>
@@ -63,7 +64,7 @@
         </div>
     </section>
 </main>
-<footer class="footer wrap"><span class="wordmark"><span>BUZZING</span> JAVA</span><span>Coming Soon</span></footer>
+<footer class="footer wrap"><span class="wordmark">BuzzingJava</span><span>Java and trusted, long-lived software</span></footer>
 <script src="js/site.js" defer></script>
 </body>
 </html>

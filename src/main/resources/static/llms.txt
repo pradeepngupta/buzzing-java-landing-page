@@ -10,6 +10,7 @@
 - [Answers](https://buzzingjava.com/answers/)
 - [The Book](https://buzzingjava.com/book/)
 - [Notes](https://buzzingjava.com/notes/)
+- [Java Enduring Buzz preview](https://buzzingjava.com/book-preview/)
 - [Privacy Policy](https://buzzingjava.com/privacypolicy/)
 - [Terms of Service](https://buzzingjava.com/termsofservice/)
 

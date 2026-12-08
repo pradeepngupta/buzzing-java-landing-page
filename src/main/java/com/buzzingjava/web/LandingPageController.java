@@ -26,13 +26,13 @@ public class LandingPageController {
     public String bookPreview(Model model) throws IOException {
         PageModel.addTo(model, properties);
         String headline = "Java’s Enduring Buzz";
-        String description = "Read the free sample chapter of Buzzing Java: why Java's 11 buzzwords are engineering contracts that make software last. Coming Soon.";
+        String description = "Read a chapter preview about why Java buzzwords are engineering contracts that help software last.";
         String canonicalUrl = "https://buzzingjava.com/book-preview/";
         model.addAttribute("previewPages", bookPreviewContent.pages());
         model.addAttribute("previewLabel", "SAMPLE CHAPTER / 01");
         model.addAttribute("previewTitle", headline);
         model.addAttribute("previewDescription", "A two-page preview from <em>Buzzing Java</em>. Turn through the opening pages of the chapter.");
-        model.addAttribute("previewRobots", "noindex, nofollow");
+        model.addAttribute("previewRobots", "index, follow");
         model.addAttribute("previewSeoTitle", "Buzzing Java: Free Sample Chapter on Why Java Endures");
         model.addAttribute("previewSeoDescription", description);
         model.addAttribute("previewCanonicalUrl", canonicalUrl);

@@ -60,10 +60,10 @@ class LandingPageApplicationTests {
     }
 
     @Test
-    void oldSampleRouteIsNoindexAndNotLinkedFromContent() throws Exception {
+    void samplePreviewRouteIsIndexable() throws Exception {
         String html = mockMvc.perform(get("/book-preview/")).andExpect(status().isOk())
             .andReturn().getResponse().getContentAsString();
-        assertThat(html).contains("noindex", "nofollow");
+        assertThat(html).contains("index, follow", "rel=\"canonical\" href=\"https://buzzingjava.com/book-preview/\"");
     }
 
     @Test

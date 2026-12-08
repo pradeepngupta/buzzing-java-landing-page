@@ -60,6 +60,7 @@ All page content is in `src/main/resources/application.yml`, bound to the typed 
 
 - Shared Thymeleaf header, footer, theme toggle, waitlist include, and page-shell styles live under `src/main/resources/templates/fragments.html`.
 - Reference pages: `/java-in-30-years/`, `/buzzwords/`, `/answers/`, `/book/`, `/notes/`, plus the existing privacy and terms URLs.
+- `/book-preview/` is a public indexable sample page and is included in the sitemap and `llms.txt`.
 - The quiz route is present as a noindex placeholder and is omitted from static export while `flags.quizEnabled` is false.
 - Content is configured in `buzzing-java` sections in `application.yml` or can be added as resource data following the same typed model pattern.
 

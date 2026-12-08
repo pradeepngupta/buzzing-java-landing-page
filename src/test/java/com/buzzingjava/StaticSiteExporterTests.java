@@ -25,6 +25,7 @@ class StaticSiteExporterTests {
         assertThat(Files.exists(Path.of("dist/answers/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/book/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/notes/index.html"))).isTrue();
+        assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/privacypolicy/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/termsofservice/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/feed.xml"))).isTrue();
@@ -52,13 +53,16 @@ class StaticSiteExporterTests {
                 "https://buzzingjava.com/buzzwords/",
                 "https://buzzingjava.com/answers/",
                 "https://buzzingjava.com/book/",
-                "https://buzzingjava.com/notes/")
-            .doesNotContain("book-preview", "sample-chapter");
-        assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isFalse();
+                "https://buzzingjava.com/notes/",
+                "https://buzzingjava.com/book-preview/")
+            .doesNotContain("change-is-the-only-constant", "sample-chapter");
+        assertThat(Files.readString(Path.of("dist/book-preview/index.html")))
+            .contains("name=\"robots\" content=\"index, follow\"", "rel=\"canonical\" href=\"https://buzzingjava.com/book-preview/\"");
         assertThat(Files.exists(Path.of("dist/sample-chapter-2/index.html"))).isFalse();
 
         String llms = Files.readString(Path.of("dist/llms.txt"));
-        assertThat(llms).contains("# BuzzingJava").doesNotContain("The Hidden Reason");
+        assertThat(llms).contains("# BuzzingJava", "https://buzzingjava.com/book-preview/")
+            .doesNotContain("The Hidden Reason");
     }
 
     private List<JsonNode> structuredData(String html) throws Exception {

@@ -8,7 +8,7 @@
 - `src/main/java/com/buzzingjava/web/LandingPageController.java`
 - `src/main/java/com/buzzingjava/export/StaticSiteExporter.java`
 - `src/main/resources/templates/index.html`
-- `src/main/resources/templates/book-preview.html` (remove public sample reachability and mark noindex)
+- `src/main/resources/templates/book-preview.html` (primary `/book-preview/` page is indexable; later/secondary previews may remain noindex)
 - `src/main/resources/templates/sample-chapter-2-redirect.html` (unlink/remove from generated output)
 - `src/main/resources/templates/privacy-policy.html`
 - `src/main/resources/templates/terms-of-service.html`

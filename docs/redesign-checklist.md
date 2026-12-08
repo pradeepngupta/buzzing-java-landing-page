@@ -8,7 +8,8 @@
 - Flagged countdown, buy, reveal, sample, and quiz behavior.
 - Neutral Open Graph image and updated sitemap, robots, llms, and RSS resources.
 - Existing waitlist form markup and API/service code left unchanged.
-- Old sample routes unlinked and no longer exported; public sample output removed.
+- Primary `/book-preview/` route is indexable and included in sitemap and llms.txt.
+- Secondary old sample routes remain unlinked and noindex; they are not exported.
 
 ## Dormant until flags flip
 
