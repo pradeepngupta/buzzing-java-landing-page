@@ -1,6 +1,6 @@
-# Buzzing Java landing page
+# BuzzingJava website
 
-A static-first book launch page for **Buzzing Java: The Hidden Reason Java Remains the Foundation of Trusted Systems in the Age of AI**. It is authored with Java 21, Spring Boot 3, Thymeleaf, semantic HTML, modern CSS, and minimal vanilla JavaScript.
+BuzzingJava is a static-first Java engineering hub and book-in-progress site. It is authored with Java 21, Spring Boot 3, Thymeleaf, semantic HTML, vanilla CSS, and minimal vanilla JavaScript.
 
 ## Run locally
 
@@ -55,6 +55,55 @@ All page content is in `src/main/resources/application.yml`, bound to the typed 
 - Local Spring Boot pages use the same-origin API by default. The static export calls the API custom domain when `WAITLIST_API_BASE` is set (the GitHub Actions workflow sets it to `https://api.buzzingjava.com`; Render hosts the service behind that domain).
 - Configure Render's `WAITLIST_ALLOWED_ORIGINS` environment variable with a comma-separated list of allowed site origins. The default allows `https://pradeepngupta.github.io`, `https://buzzingjava.com`, and `https://www.buzzingjava.com`.
 - Actuator exposes only the health endpoint, with component details hidden. Render's free web service can still spin down after inactivity; an in-process scheduled ping cannot prevent that because the process is suspended. Use an external uptime monitor or Render's always-on instance option when continuous availability is required.
+
+## Redesign structure
+
+- Shared Thymeleaf header, footer, theme toggle, waitlist include, and page-shell styles live under `src/main/resources/templates/fragments.html`.
+- Reference pages: `/java-in-30-years/`, `/buzzwords/`, `/answers/`, `/book/`, `/notes/`, plus the existing privacy and terms URLs.
+- The quiz route is present as a noindex placeholder and is omitted from static export while `flags.quizEnabled` is false.
+- Content is configured in `buzzing-java` sections in `application.yml` or can be added as resource data following the same typed model pattern.
+
+### Adding a page
+
+1. Add a controller mapping in `LandingPageController`.
+2. Add a Thymeleaf template under `src/main/resources/templates/`.
+3. Add content to `application.yml`, or add a simple JSON/Markdown resource and bind or read it through a small content class.
+4. In `StaticSiteExporter`, call `exportPage(...)` and set the page title, description, canonical URL, and page-specific JSON-LD.
+5. Add the canonical URL to `static/sitemap.xml`, a short entry to `static/llms.txt`, and a test that proves export output.
+
+### Adding an Answer
+
+Add an entry to `buzzing-java.answers` in `application.yml` with `slug`, `question`, `answer`, and `expansion`. The `/answers/` template renders the entry, and FAQPage JSON-LD is generated from the same list.
+
+### Feature flags
+
+All flags default to false in `application.yml`:
+
+- `publisherNamed`
+- `publicationDateShown`
+- `buyLinksShown`
+- `bookTitleRevealed`
+- `sampleChapterLive`
+- `extraSampleChaptersShown`
+- `quizEnabled`
+
+The reveal is a flag change plus approved copy. Public title reveal content must not be added until `bookTitleRevealed` is true.
+
+### Landing-slot UTM convention
+
+The existing manuscript landing slot should use `utm_source`, `utm_medium`, and `utm_campaign`:
+
+- `source`: the referring surface, such as `qr`, `linkedin`, `substack`, or `email`
+- `medium`: the placement type, such as `qr`, `post`, `newsletter`, or `bio`
+- `campaign`: the stable named campaign, such as `book-launch`
+
+Example: `https://buzzingjava.com/book/?utm_source=qr&utm_medium=manuscript&utm_campaign=book-launch`
+
+The waitlist JavaScript already captures these parameters and includes them in the separate waitlist API payload. No redirects or short-link hosts are created in this repository.
+
+## Static export
+
+`StaticSiteExporter` is active under the `export` profile. It creates `dist/`, renders each named Thymeleaf template, and copies CSS, JavaScript, images, sitemap, robots, llms, and RSS resources. Add a clean URL directory and `index.html` export for every new public page. The existing waitlist form markup and API/service code are intentionally outside the redesign boundary.
 
 ## Architecture and future work
 
