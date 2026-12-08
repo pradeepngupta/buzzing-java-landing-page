@@ -7,6 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record SiteProperties(
         Book book,
         Cta cta,
+        Flags flags,
         Waitlist waitlist,
         Freebie freebie,
         List<Credibility> credibility,
@@ -17,12 +18,22 @@ public record SiteProperties(
         List<Faq> faq,
         LaunchEvent launchEvent,
         String apiBase,
-        Author author) {
+        Author author,
+        List<TimelineItem> timeline,
+        List<Buzzword> buzzwords,
+        List<Answer> answers,
+        List<Chapter> chapters,
+        List<Note> notes,
+        LandingSlots landingSlots) {
 
     public record Book(String title, String subtitle, String author, String launchDate,
                        String launchDateIso, String description, String genre, String language) {}
 
-    public record Cta(String label, String mode, String link) {}
+    public record Cta(String label, String nonFormLabel, String mode, String link) {}
+
+    public record Flags(boolean publisherNamed, boolean publicationDateShown, boolean buyLinksShown,
+                        boolean bookTitleRevealed, boolean sampleChapterLive,
+                        boolean extraSampleChaptersShown, boolean quizEnabled) {}
 
     public record Waitlist(Counter counter, List<String> partyOptions, List<String> expectations) {
         public record Counter(boolean enabled, int threshold) {}
@@ -30,7 +41,8 @@ public record SiteProperties(
 
     public record Freebie(boolean enabled, int quantity, String title, String description) {}
 
-    public record Credibility(String value, String label) {}
+    public record Credibility(String value, String label, boolean show, String date,
+                              String url, String linkedinFollowers) {}
 
     public record Teaser(String number, String title, String description) {}
 
@@ -45,6 +57,18 @@ public record SiteProperties(
     public record Author(String name, String bio, String photo, Social social) {
         public record Social(String linkedin, String x, String github, String substack) {}
     }
+
+    public record TimelineItem(String year, String title, String description, String verification) {}
+
+    public record Buzzword(String slug, String title, String shortAnswer, String answerSlug) {}
+
+    public record Answer(String slug, String question, String answer, String expansion) {}
+
+    public record Chapter(String title, String part) {}
+
+    public record Note(String title, String url, String published, String summary) {}
+
+    public record LandingSlots(boolean shortLinksEnabled, boolean quizPlaceholderEnabled) {}
     
     public record LaunchEvent(boolean enabled, String name, String startDate, String endDate,
                               String eventStatus, String eventAttendanceMode, String location) {}

@@ -21,22 +21,45 @@ public final class PageModel {
         model.addAttribute("bookJson", bookJson(site));
         model.addAttribute("eventJson", eventJson(site));
         model.addAttribute("faqJson", faqJson(site));
+        model.addAttribute("personJson", personJson(site));
+        model.addAttribute("websiteJson", websiteJson(site));
     }
 
     private static String organizationJson(SiteProperties site) {
-        var logo = Map.of("@type", "ImageObject", "url", ORGANIZATION_LOGO);
-        var organization = new HashMap<String, Object>();
-        organization.put("@context", "https://schema.org");
-        organization.put("@type", "Organization");
-        organization.put("@id", ORGANIZATION_ID);
-        organization.put("name", "Buzzing Java");
-        organization.put("url", "https://buzzingjava.com/");
-        organization.put("logo", logo);
-        organization.put("sameAs", site.organization().sameAs());
-        return writeJson(organization);
+        return "";
+    }
+
+    private static String personJson(SiteProperties site) {
+        var person = new HashMap<String, Object>();
+        person.put("@context", "https://schema.org");
+        person.put("@type", "Person");
+        person.put("@id", "https://buzzingjava.com/#author");
+        person.put("name", site.author().name());
+        person.put("description", site.author().bio());
+        person.put("url", "https://buzzingjava.com/");
+        person.put("sameAs", java.util.Arrays.asList(
+                site.author().social().linkedin(),
+                site.author().social().x(),
+                site.author().social().github(),
+                site.author().social().substack()));
+        person.put("knowsAbout", java.util.List.of("Java", "JVM", "long-lived software", "system design"));
+        return writeJson(person);
+    }
+
+    private static String websiteJson(SiteProperties site) {
+        var website = new HashMap<String, Object>();
+        website.put("@context", "https://schema.org");
+        website.put("@type", "WebSite");
+        website.put("@id", "https://buzzingjava.com/#website");
+        website.put("name", "BuzzingJava");
+        website.put("url", "https://buzzingjava.com/");
+        website.put("inLanguage", "en");
+        website.put("publisher", Map.of("@type", "Person", "@id", "https://buzzingjava.com/#author", "name", site.author().name()));
+        return writeJson(website);
     }
 
     private static String bookJson(SiteProperties site) {
+        if (!site.flags().bookTitleRevealed()) return "";
         var book = new java.util.HashMap<String, Object>();
         book.put("@context", "https://schema.org");
         book.put("@type", "Book");
@@ -58,9 +81,34 @@ public final class PageModel {
         article.put("mainEntityOfPage", canonicalUrl);
         article.put("headline", headline);
         article.put("description", description);
-        article.put("image", "https://buzzingjava.com/images/book-cover-hero.webp");
+        article.put("image", "https://buzzingjava.com/images/og-image.jpg");
         article.put("author", Map.of("@type", "Person", "name", site.book().author()));
         return writeJson(article);
+    }
+
+    public static String techArticleJson(SiteProperties site, String canonicalUrl, String headline, String description,
+                                         String dateModified) {
+        var article = new HashMap<String, Object>();
+        article.put("@context", "https://schema.org");
+        article.put("@type", "TechArticle");
+        article.put("@id", canonicalUrl + "#article");
+        article.put("mainEntityOfPage", canonicalUrl);
+        article.put("headline", headline);
+        article.put("description", description);
+        article.put("author", Map.of("@type", "Person", "@id", "https://buzzingjava.com/#author", "name", site.author().name()));
+        if (!dateModified.isBlank()) article.put("dateModified", dateModified);
+        return writeJson(article);
+    }
+
+    public static String breadcrumbJson(String canonicalUrl, String... labels) {
+        var itemList = new java.util.ArrayList<Object>();
+        for (int i = 0; i < labels.length; i++) {
+            itemList.add(Map.of("@type", "ListItem", "position", i + 1,
+                    "name", labels[i],
+                    "item", i == labels.length - 1 ? canonicalUrl : "https://buzzingjava.com/"));
+        }
+        return writeJson(Map.of("@context", "https://schema.org",
+                "@type", "BreadcrumbList", "itemListElement", itemList));
     }
 
     private static String eventJson(SiteProperties site) {
