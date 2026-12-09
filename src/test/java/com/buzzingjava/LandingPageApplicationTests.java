@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
@@ -135,10 +136,44 @@ class LandingPageApplicationTests {
         assertThat(site.launchEvent().enabled()).isFalse();
         assertThat(site.credibility().showEmployers()).isFalse();
         assertThat(site.credibility().employers()).isEmpty();
-        assertThat(site.answers()).hasSizeGreaterThanOrEqualTo(15);
+        assertThat(site.answers()).hasSize(14);
         assertThat(site.buzzwords()).hasSize(10);
+        assertThat(site.answers().stream()
+                .filter(answer -> answer.buzzwordSlug() != null)
+                .map(SiteProperties.Answer::buzzwordSlug).toList())
+            .containsExactlyInAnyOrderElementsOf(site.buzzwords().stream()
+                .map(SiteProperties.Buzzword::slug).toList());
+        assertThat(site.answers().stream()
+                .filter(answer -> answer.buzzwordSlug() == null)
+                .map(SiteProperties.Answer::slug).toList())
+            .containsExactly("why-java", "software-long-lived",
+                "backward-compatibility", "upgrading-safely");
+        assertThat(site.buzzwords().stream().map(SiteProperties.Buzzword::title).toList())
+            .containsExactly("Simple Is Hard", "Objects and Responsibility",
+                "Write Once, Run Anywhere", "Security by Default", "Failure Is the Baseline",
+                "Concurrency Is Coordination", "The Myth of Interpreted vs. Compiled",
+                "Performance Is a Moving Target", "Distributed Systems by Default",
+                "Change Is the Only Constant");
         assertThat(site.perks()).hasSize(2);
         assertThat(site.organization().sameAs()).hasSize(4);
+    }
+
+    @Test
+    void buzzwordShortAnswersNameTheirJavaMechanisms() {
+        Map<String, String> explanations = site.buzzwords().stream()
+            .collect(java.util.stream.Collectors.toMap(
+                SiteProperties.Buzzword::slug, SiteProperties.Buzzword::shortAnswer));
+        assertThat(explanations.get("simple")).contains("C++");
+        assertThat(explanations.get("objects")).contains("encapsulation");
+        assertThat(explanations.get("wora")).contains("class files", "JVM specification");
+        assertThat(explanations.get("security"))
+            .contains("Bytecode verification", "class loading", "JEP 403", "JDK 17");
+        assertThat(explanations.get("failure")).contains("exceptions", "timeouts");
+        assertThat(explanations.get("concurrency")).contains("Java 5", "JEP 444", "JDK 21");
+        assertThat(explanations.get("compiled")).contains("bytecode", "JIT");
+        assertThat(explanations.get("performance")).contains("garbage-collector", "JIT", "JDK releases");
+        assertThat(explanations.get("distributed")).contains("latency", "duplicate", "partial success");
+        assertThat(explanations.get("change")).contains("compatibility", "deprecation for removal");
     }
 
     @Test

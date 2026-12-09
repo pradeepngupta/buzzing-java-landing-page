@@ -80,7 +80,9 @@ class StaticSiteExporterTests {
             .satisfies(node -> assertThat(node.has("worksFor")).isFalse());
 
         String answers = Files.readString(Path.of("dist/answers/index.html"));
-        assertThat(answers).contains("FAQPage", "<h1>Java questions, answered directly</h1>");
+        assertThat(answers)
+            .contains("<h1>Java questions, answered directly</h1>")
+            .doesNotContain("FAQPage");
         String buzzwords = Files.readString(Path.of("dist/buzzwords/index.html"));
         Set<String> buzzwordAnswerSlugs = new HashSet<>();
         Set<String> answerIds = ids(answers);
@@ -225,6 +227,7 @@ class StaticSiteExporterTests {
             }
         }
         for (Map.Entry<String, String> page : pages.entrySet()) {
+            assertUniqueIds(page.getKey(), page.getValue());
             assertInternalAnchorTargetsResolve(page.getKey(), page.getValue(), pages);
         }
     }
@@ -247,6 +250,16 @@ class StaticSiteExporterTests {
         Set<String> result = new HashSet<>();
         while (matcher.find()) result.add(matcher.group(1));
         return result;
+    }
+
+    private void assertUniqueIds(String route, String html) {
+        Matcher matcher = Pattern.compile("\\bid=\"([^\"]+)\"").matcher(html);
+        Set<String> seen = new HashSet<>();
+        while (matcher.find()) {
+            assertThat(seen.add(matcher.group(1)))
+                .as("id %s is unique on %s", matcher.group(1), route)
+                .isTrue();
+        }
     }
 
     private void assertInternalAnchorTargetsResolve(String route, String html, Map<String, String> pages) {
