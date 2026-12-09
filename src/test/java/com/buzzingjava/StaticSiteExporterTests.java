@@ -9,10 +9,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.net.URI;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -78,6 +80,25 @@ class StaticSiteExporterTests {
                     "Back to <span>" + item.title() + "</span>");
             assertThat(answerIds).contains(item.answerSlug());
         }
+
+        @Test
+        void everyInternalAnchorInExportedPagesResolves() throws Exception {
+            Map<String, String> pages = new HashMap<>();
+            Path output = Path.of("dist");
+            try (Stream<Path> paths = Files.walk(output)) {
+                for (Path htmlPath : paths.filter(path -> path.toString().endsWith(".html")).toList()) {
+                    Path relative = output.relativize(htmlPath);
+                    Path parent = relative.getParent();
+                    String route = parent == null
+                        ? "/"
+                        : "/" + parent.toString().replace('\\', '/') + "/";
+                    pages.put(route, Files.readString(htmlPath));
+                }
+            }
+            for (Map.Entry<String, String> page : pages.entrySet()) {
+                assertInternalAnchorTargetsResolve(page.getKey(), page.getValue(), pages);
+            }
+        }
         assertThat(buzzwordAnswerSlugs).hasSize(10);
         assertThat(answerIds)
             .contains("why-java", "software-long-lived", "backward-compatibility", "upgrading-safely");
@@ -94,12 +115,13 @@ class StaticSiteExporterTests {
         String timeline = Files.readString(Path.of("dist/java-in-30-years/index.html"));
         assertThat(timeline)
             .contains("<table", "<caption>Oracle Java LTS releases and one notable platform change</caption>",
-                "class=\"table-overflow\"", "Oracle Java LTS releases", "March 2014", "Expected September 2027",
-                "href=\"/java-in-30-years/#lts-table-title\"",
-                "href=\"/java-in-30-years/#timeline-history\"",
-                "href=\"/java-in-30-years/#java-ee-history\"",
-                "href=\"/java-in-30-years/#java-me-history\"",
-                "href=\"/java-in-30-years/#sources-title\"",
+                "class=\"table-overflow\"", "Oracle Java LTS releases", "March 2014", "September 2027",
+                "Status", "<td>Expected</td>",
+                "href=\"java-in-30-years/#lts-table-title\"",
+                "href=\"java-in-30-years/#timeline-history\"",
+                "href=\"java-in-30-years/#java-ee-history\"",
+                "href=\"java-in-30-years/#java-me-history\"",
+                "href=\"java-in-30-years/#sources-title\"",
                 "name=\"description\" content=\"Java LTS releases are 8, 11, 17, 21, 25, and 29 (planned).",
                 "What LTS means", "Before Java (1990-95)", "The Sun era", "The Oracle era",
                 "Oracle completes its acquisition of Sun", "Last verified:",
@@ -124,7 +146,7 @@ class StaticSiteExporterTests {
                 "class=\"wrap page-shell timeline-page\"",
                 "Java 21 (LTS): virtual threads become standard",
                 "timeline_waitlist_after_lts", "timeline_waitlist_end",
-                "href=\"../#waitlist-form\"",
+                "href=\"./#waitlist-form\"",
                 "Occasional project updates only; no launch bonus is promised.",
                 "Java EE and Jakarta EE releases",
                 "Jakarta EE 11",

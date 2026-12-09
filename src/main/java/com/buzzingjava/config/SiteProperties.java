@@ -73,7 +73,7 @@ public record SiteProperties(
                                 String dividerBefore, String codename,
                                 String marker, String markerLink, String title) {}
 
-    public record LtsRelease(String version, String releaseDate, String notable) {}
+    public record LtsRelease(String version, String releaseDate, String notable, String status) {}
 
     public record JavaEeRelease(String version, String releaseDate, String minimumJavaSe, String notable) {}
 

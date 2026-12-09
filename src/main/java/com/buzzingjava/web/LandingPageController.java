@@ -86,16 +86,16 @@ public class LandingPageController {
     public String timeline(Model model) {
         PageModel.addTo(model, properties);
         PageModel.addTimelineMetadata(model, properties);
-        model.addAttribute("pageTitle", "Java in 30 Years | BuzzingJava");
+        model.addAttribute("pageTitle", "Java Timeline: 30 Years of Releases and LTS Versions");
         model.addAttribute("pageDescription", PageModel.timelineDescription(properties));
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/java-in-30-years/");
         model.addAttribute("techArticleJson", PageModel.techArticleJson(properties,
                 "https://buzzingjava.com/java-in-30-years/",
-                "Java in 30 Years",
+                "Java Timeline: 30 Years of Releases and LTS Versions",
                 PageModel.JAVA_TIMELINE_ARTICLE_DESCRIPTION,
                 properties.timelineLastVerified()));
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
-                "https://buzzingjava.com/java-in-30-years/", "Home", "Java in 30 Years"));
+                "https://buzzingjava.com/java-in-30-years/", "Home", "Timeline"));
         return "java-in-30-years";
     }
 

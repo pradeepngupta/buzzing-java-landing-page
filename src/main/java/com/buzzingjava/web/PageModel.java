@@ -48,7 +48,7 @@ public final class PageModel {
 
     private static String timelineLtsVersionsSummary(SiteProperties site) {
         String summary = site.ltsReleases().stream()
-                .map(release -> release.version() + (release.releaseDate().startsWith("Expected") ? " (planned)" : ""))
+                .map(release -> release.version() + ("Expected".equals(release.status()) ? " (planned)" : ""))
                 .collect(Collectors.joining(", "));
         int lastComma = summary.lastIndexOf(", ");
         if (lastComma >= 0) {

@@ -74,14 +74,14 @@ public class StaticSiteExporter implements CommandLineRunner {
         Files.writeString(output.resolve("termsofservice/index.html"), process("terms-of-service", model));
         PageModel.addTimelineMetadata(model, site);
         exportPage(output, model, "java-in-30-years", "java-in-30-years",
-                "Java in 30 Years | BuzzingJava",
+                "Java Timeline: 30 Years of Releases and LTS Versions",
                 PageModel.timelineDescription(site),
                 "https://buzzingjava.com/java-in-30-years/");
         model.addAttribute("techArticleJson", PageModel.techArticleJson(site,
-                "https://buzzingjava.com/java-in-30-years/", "Java in 30 Years",
+                "https://buzzingjava.com/java-in-30-years/", "Java Timeline: 30 Years of Releases and LTS Versions",
                 PageModel.JAVA_TIMELINE_ARTICLE_DESCRIPTION, site.timelineLastVerified()));
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
-                "https://buzzingjava.com/java-in-30-years/", "Home", "Java in 30 Years"));
+                "https://buzzingjava.com/java-in-30-years/", "Home", "Timeline"));
         // Re-export after article attributes were set.
         Files.writeString(output.resolve("java-in-30-years/index.html"), process("java-in-30-years", model));
         exportPage(output, model, "buzzwords", "buzzwords",
