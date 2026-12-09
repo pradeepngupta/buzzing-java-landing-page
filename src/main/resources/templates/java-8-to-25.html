@@ -27,6 +27,7 @@
     <p><strong>What can break:</strong> <a href="https://openjdk.org/jeps/320" target="_blank" rel="noopener">JEP 320</a> removed the Java EE and CORBA modules that shipped with earlier JDKs from JDK 11. Applications that used JAXB, JAX-WS, or related APIs may need explicit dependencies.</p>
     <p><strong>Check:</strong> Inspect runtime and build images, libraries that expect JDK-bundled modules, reflective access, and any multi-release JAR selection. Confirm the application starts with only its declared dependencies.</p>
     <p><strong>JDK tools:</strong> Use <code>jdeps --jdk-internals</code> to find dependencies on JDK internals, <code>jdeprscan --release 11</code> to scan for deprecated APIs, and <code>javac --release 11</code> to compile against the target platform API.</p>
+    <p><a href="https://docs.openrewrite.org/recipes/java/migrate/java8tojava11" target="_blank" rel="noopener">OpenRewrite recipe: Java 8 to 11</a></p>
     <!--/* VERIFY: Confirm the exact removed Java EE and CORBA modules relevant to the project's dependency set before publication. */-->
   </section>
 
@@ -36,6 +37,7 @@
     <p><strong>Check:</strong> Run tests without broad <code>--add-opens</code> workarounds first. Find the dependency that needs access, update it, and keep only narrowly justified runtime options.</p>
     <p><strong>JDK tools:</strong> Run <code>jdeps --jdk-internals</code> on application and dependency artifacts, then use <code>jdeprscan --release 17</code> and <code>javac --release 17</code> as part of the target-JDK build.</p>
     <p><strong>Frameworks:</strong> Check the framework's supported JDK range and migration notes before changing its major version alongside the JDK.</p>
+    <p><a href="https://docs.openrewrite.org/recipes/java/migrate/upgradetojava17" target="_blank" rel="noopener">OpenRewrite recipe: migration to Java 17</a></p>
   </section>
 
   <section class="upgrade-jump" id="java-17-to-21">
@@ -43,6 +45,7 @@
     <p><strong>What can break:</strong> The JDK adds final platform features, but existing platform threads remain supported. <a href="https://openjdk.org/jeps/451" target="_blank" rel="noopener">JEP 451</a> warns when agents are loaded dynamically into a running JVM and prepares for a future default restriction, so attach workflows need attention.</p>
     <p><strong>Check:</strong> Separate JDK compatibility from optional feature adoption. Exercise monitoring, profilers, test agents, thread-local state, cancellation, and downstream connection limits with the exact JDK build.</p>
     <p><strong>JDK tools:</strong> Use <code>jdeps --jdk-internals</code> and <code>jdeprscan --release 21</code>; compile with <code>javac --release 21</code>. Run the test and packaging tools with JDK 21 as well as compiling for it.</p>
+    <p><a href="https://docs.openrewrite.org/recipes/java/migrate/upgradetojava21" target="_blank" rel="noopener">OpenRewrite recipe: migration to Java 21</a></p>
     <!--/* VERIFY: Confirm the current framework release's Java baseline and migration requirements before publication. */-->
   </section>
 
@@ -54,6 +57,7 @@
     <!--/* VERIFY: Confirm Spring Boot 3's Java 17 baseline against the supported system requirements for the specific Boot release line. */-->
     <!--/* VERIFY: Confirm the Jakarta EE javax-to-jakarta namespace migration and framework compatibility for the versions in use. */-->
     <p><strong>Frameworks:</strong> Spring Boot 3 uses a Java 17 baseline. Jakarta EE 9 changed platform API packages from <code>javax.*</code> to <code>jakarta.*</code>; check framework and dependency compatibility before changing imports or major versions.</p>
+    <p><a href="https://docs.openrewrite.org/recipes/java/migrate/upgradetojava25" target="_blank" rel="noopener">OpenRewrite recipe: migration to Java 25</a></p>
   </section>
 
   <nav class="page-related" aria-label="Related references">

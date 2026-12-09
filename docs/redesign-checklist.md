@@ -10,6 +10,10 @@
 - Existing waitlist form markup and API/service code left unchanged.
 - `/book-preview/` and secondary sample routes return 404 and are not exported or indexed while `sampleChapterLive` is false.
 - Newsletter further-reading data is an empty structure until verified article titles, URLs, and reasons are supplied.
+- Header navigation uses a right-aligned hamburger; desktop page content scrolls between the header and footer, while mobile keeps only the header sticky.
+- Footer links are grouped into four table columns; the homepage hero image slot has been removed.
+- Author speaking details now identify the November 28, 2026 meetup talk and link to its YouTube recording; Substack points to the author profile.
+- Privacy and terms pages show the December 10, 2026 revision date.
 
 ## Dormant until flags flip
 
@@ -43,7 +47,6 @@
 
 - Provide verified Substack article titles, URLs, one-line reasons, and the pages where each is relevant; `further-reading.yml` is empty until then.
 - Resolve the old “eleven vs ten” discrepancy. The current config and Q&A set contain ten buzzwords; no claim of eleven is published.
-- Confirm the Bengaluru Java User Group speaking date and exact event/topic wording.
 - Old `site.cta.label` remains `"Get the Free Chapter + Launch Price"` because it is also the in-form submit label. Confirm whether you want to replace this old in-form copy, and confirm new copy first.
 - The existing in-form "Launch party interest" field and consent wording remain unchanged. Decide whether they should stay or be changed through a separate approved form change.
 - Confirm whether the Breakpoints of a Career link should remain `https://breakpoints-of-a-career.vercel.app`.
@@ -51,7 +54,6 @@
 
 # VERIFY
 
-- `Spoke at Bengaluru Java User Group — Java compact object headers` — past event details and date.
 - Confirm the author credential's Java release range (`1.3 → 25`).
 - Confirm JDK 28/29 forecast details and the flagged timeline milestones before publication.
 - Confirm Jakarta EE 11's release date and Java SE baseline against the platform specification.
@@ -61,7 +63,7 @@
 # Assumptions
 
 - Java 30-year timeline dates and descriptions use widely known platform milestones.
-- `2026-12-08` is used only as a review/update date; no publication or launch date is inferred.
+- `2026-12-08` remains the Java timeline verification date; no publication or launch date is inferred.
 - Employer names remain hidden unless `credibility.showEmployers` is enabled and approved.
 - The existing privacy and terms URLs/content remain at `/privacypolicy/` and `/termsofservice/`.
 - FAQ structured data is emitted only on a page displaying the corresponding FAQ content.

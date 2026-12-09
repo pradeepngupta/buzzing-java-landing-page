@@ -79,7 +79,11 @@ class LandingPageApplicationTests {
                 "jdeps --jdk-internals", "jdeprscan --release 11",
                 "jdeprscan --release 17", "jdeprscan --release 21",
                 "jdeprscan --release 25", "JEP 403", "JEP 451",
-                "javax.*", "jakarta.*", "Spring Boot 3")
+                "javax.*", "jakarta.*", "Spring Boot 3",
+                "docs.openrewrite.org/recipes/java/migrate/java8tojava11",
+                "docs.openrewrite.org/recipes/java/migrate/upgradetojava17",
+                "docs.openrewrite.org/recipes/java/migrate/upgradetojava21",
+                "docs.openrewrite.org/recipes/java/migrate/upgradetojava25")
             .doesNotContain("href=\"java-17/\"", "href=\"java-21/\"", "VERIFY:");
     }
 
@@ -120,11 +124,13 @@ class LandingPageApplicationTests {
         assertThat(entities).noneMatch(node -> node.path("@type").asText().equals("Event"));
         assertThat(html)
             .contains("BuzzingJava", "data-theme-toggle", "Stay on the list.",
+                "Toggle navigation", "footer-link-table", "The Book",
+                "FAQs", "Java Timeline", "Upgrades &amp; Rollout",
                 "The plan changed:", "book/#what-changed", "href=\"author/\"",
                 "Get the Free Chapter + Launch Price")
             .doesNotContain("40M Events/Day", "350+ Members", "Until launch",
                 "book-cover-hero", "The Hidden Reason Java",
-                "Sun Certified Java Programmer");
+                "Sun Certified Java Programmer", "hero-art");
         assertThat(html.indexOf("id=\"waitlist-form\""))
             .isLessThan(html.indexOf("Three places to start"));
         assertThat(html.indexOf("What to expect"))
@@ -137,14 +143,23 @@ class LandingPageApplicationTests {
             .andExpect(status().isOk())
             .andExpect(header().doesNotExist("Location"))
             .andReturn().getResponse().getContentAsString();
-        assertThat(book).contains("id=\"what-changed\"", "id=\"waitlist-form\"");
+        assertThat(book).contains("id=\"what-changed\"", "id=\"waitlist-form\"",
+            "Appendix A: Major Inflection Points in Java&#39;s Evolution",
+            "Appendix B: The Buzzwords as a Decision Framework",
+            "Appendix C: Production Readiness Checklist for Java Systems",
+            "Appendix D: Upgrade Strategy Without Panic");
         String author = mockMvc.perform(get("/author/")).andExpect(status().isOk())
             .andReturn().getResponse().getContentAsString();
         assertThat(author)
             .contains("financial services", "Sun Certified Java Programmer",
-                "Bengaluru Java User Group", "Java compact object headers",
-                "Breakpoints of a Career", "Views are my own.")
-            .doesNotContain("VERIFY:", "worksFor");
+                "Other technology certifications", "Beyond the Code: Performance, Quality",
+                "Every Java Object Pays a Tax", "Andersen IT Community with Bangalore Java User Group",
+                "2026-11-28", "Godrej Capital, Bengaluru",
+                "Watch the talk on YouTube", "Breakpoints of a Career", "Views are my own.",
+                "Beyond the Stack Now on Substack", "aria-label=\"Social contacts\"",
+                "https://substack.com/@pradgupt")
+            .doesNotContain("VERIFY:", "worksFor", "Elsewhere");
+        assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
             .filteredOn(node -> node.path("@type").asText().equals("Person"))
             .singleElement()

@@ -48,6 +48,7 @@ class StaticSiteExporterTests {
         assertThat(homepage)
             .contains("BuzzingJava", "<base href=\"./\">", "data-theme-toggle",
                 "Java and trusted, long-lived software", "id=\"waitlist-form\"",
+                "footer-link-table", "The Book", "FAQs", "Java Timeline", "Upgrades &amp; Rollout",
                 "https://buzzingjava.com/images/og-image.jpg",
                 "https://analytics.ahrefs.com/analytics.js",
                 "https://analytics.buzzingjava.com/script.js")
@@ -59,9 +60,22 @@ class StaticSiteExporterTests {
         assertThat(homepage)
             .contains("The plan changed:", "book/#what-changed", "href=\"author/\"")
             .doesNotContain("IBM →", "Cisco", "JPMorgan Chase",
-                "Sun Certified Java Programmer", "Spoke at Bengaluru Java User Group",
+                "Sun Certified Java Programmer",
                 "3,800+ LinkedIn followers", "countdown", "FAQPage",
-                "Java’s Enduring Buzz", "Free Sample Chapter");
+                "Java’s Enduring Buzz", "Free Sample Chapter", "hero-art");
+        String footer = homepage.substring(homepage.indexOf("<footer"));
+        assertThat(footer)
+            .contains("The Book", "FAQs", "Author", "Notes", "LinkedIn",
+                "Java Timeline", "Buzzwords", "JEPs", "Upgrades &amp; Rollout",
+                "Terms of Service", "Privacy Policy", "https://beyondthestacknow.substack.com")
+            .doesNotContain("<th");
+        String primaryNav = homepage.substring(homepage.indexOf("<nav class=\"primary-nav\""),
+            homepage.indexOf("</nav>", homepage.indexOf("<nav class=\"primary-nav\"")));
+        assertThat(primaryNav.indexOf(">Book</a>"))
+            .isLessThan(primaryNav.indexOf(">FAQs</a>"))
+            .isLessThan(primaryNav.indexOf(">Reference</summary>"));
+        String referenceNav = primaryNav.substring(primaryNav.indexOf("<details class=\"reference-menu\""));
+        assertThat(referenceNav).contains(">Java Timeline</a>").doesNotContain("answers/");
         assertThat(structuredData(homepage))
             .anyMatch(node -> node.path("@type").asText().equals("Person"))
             .anyMatch(node -> node.path("@type").asText().equals("WebSite"))
@@ -71,10 +85,15 @@ class StaticSiteExporterTests {
         String author = Files.readString(Path.of("dist/author/index.html"));
         assertThat(author)
             .contains("financial services", "Sun Certified Java Programmer",
-                "Bengaluru Java User Group", "Java compact object headers",
-                "Breakpoints of a Career", "Views are my own.")
+                "Other technology certifications", "Beyond the Code: Performance, Quality",
+                "Every Java Object Pays a Tax", "Andersen IT Community with Bangalore Java User Group",
+                "2026-11-28", "Godrej Capital, Bengaluru",
+                "Watch the talk on YouTube", "Breakpoints of a Career", "Views are my own.",
+                "Beyond the Stack Now on Substack", "aria-label=\"Social contacts\"",
+                "https://substack.com/@pradgupt")
             .doesNotContain("VERIFY:", "worksFor", "JPMorgan Chase", "IBM", "Cisco",
-                "<img", "linkedinFollowers");
+                "<img", "linkedinFollowers", "Elsewhere");
+        assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
             .filteredOn(node -> node.path("@type").asText().equals("Person"))
             .singleElement()
@@ -86,6 +105,12 @@ class StaticSiteExporterTests {
         assertThat(answers)
             .contains("<h1>Java questions, answered directly</h1>")
             .doesNotContain("FAQPage");
+        String book = Files.readString(Path.of("dist/book/index.html"));
+        assertThat(book)
+            .contains("Appendix A: Major Inflection Points in Java&#39;s Evolution",
+                "Appendix B: The Buzzwords as a Decision Framework",
+                "Appendix C: Production Readiness Checklist for Java Systems",
+                "Appendix D: Upgrade Strategy Without Panic");
         String buzzwords = Files.readString(Path.of("dist/buzzwords/index.html"));
         String jeps = Files.readString(Path.of("dist/jeps/index.html"));
         String upgradeGuide = Files.readString(Path.of("dist/java-8-to-25/index.html"));
@@ -100,7 +125,11 @@ class StaticSiteExporterTests {
             .contains("id=\"java-8-to-11\"", "id=\"java-11-to-17\"",
                 "id=\"java-17-to-21\"", "id=\"java-21-to-25\"",
                 "jdeps --jdk-internals", "jdeprscan --release 25",
-                "Spring Boot 3", "jakarta.*", "upgrade_guide_waitlist")
+                "Spring Boot 3", "jakarta.*", "upgrade_guide_waitlist",
+                "docs.openrewrite.org/recipes/java/migrate/java8tojava11",
+                "docs.openrewrite.org/recipes/java/migrate/upgradetojava17",
+                "docs.openrewrite.org/recipes/java/migrate/upgradetojava21",
+                "docs.openrewrite.org/recipes/java/migrate/upgradetojava25")
             .doesNotContain("VERIFY:", "href=\"java-17/\"", "href=\"java-21/\"");
         Set<String> buzzwordAnswerSlugs = new HashSet<>();
         Set<String> answerIds = ids(answers);
@@ -158,7 +187,7 @@ class StaticSiteExporterTests {
                 "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
                 "https://openjdk.org/jeps/444", "\"@type\":\"TechArticle\"",
                 "Codename", "Playground", "Kestrel", "Merlin", "Tiger",
-                "Mustang", "Dolphin", "Spider",
+                "Mustang", "Dolphin",
                 "Java 5 certification · earned in 2006",
                 "J2EE 1.2 deployment descriptor DTDs (Oracle archive)",
                 "EJB 2.0 specification (JSR 19)",
@@ -166,6 +195,8 @@ class StaticSiteExporterTests {
                 "Jakarta EE FAQ: javax namespace",
                 "class=\"wrap page-shell timeline-page\"",
                 "Java 21 (LTS): virtual threads become standard",
+                "Sun Microsystems—and later Oracle—stopped assigning animal or thematic codenames",
+                "Spider” was an unofficial community nickname for Java 8",
                 "timeline_waitlist_after_lts", "timeline_waitlist_end",
                 "href=\"./#waitlist-form\"",
                 "Occasional project updates only; no launch bonus is promised.",
@@ -180,6 +211,7 @@ class StaticSiteExporterTests {
                 "href=\"buzzwords/\"", "href=\"answers/#backward-compatibility\"")
             .doesNotContain("\"@type\":\"Book\"", "<!-- VERIFY -->", "may need re-checking",
                 "written in original prose", "Pradeep certified in 2006",
+                "<dt>Codename</dt><dd>Spider</dd>",
                 "href=\"https://jcp.org/en/jsr/detail?id=5\"",
                 "J2EE / Java EE", "<dt>J2ME</dt>",
                 "For long-lived software:", "<h3></h3>", "<time>Early 1990s</time>");
@@ -218,12 +250,20 @@ class StaticSiteExporterTests {
         String terms = Files.readString(Path.of("dist/termsofservice/index.html"));
         assertThat(privacy)
             .contains("how it is used and shared, how long it is retained",
-                "https://analytics.buzzingjava.com/script.js");
+                "https://analytics.buzzingjava.com/script.js",
+                "Last updated: <time datetime=\"2026-12-10\">December 10, 2026</time>");
         assertThat(terms)
             .contains("including email consent, site content",
-                "https://analytics.buzzingjava.com/script.js");
+                "https://analytics.buzzingjava.com/script.js",
+                "Last updated: <time datetime=\"2026-12-10\">December 10, 2026</time>");
         assertThat(Files.readString(Path.of("dist/css/site.css")))
             .contains(".timeline-page{width:min(1440px,calc(100% - 2.5rem))}")
+            .contains("h1{margin:.8rem 0 1.25rem;font-size:clamp(3rem,7vw,6.5rem)}",
+                ".author-experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))")
+            .doesNotContain("max-width:12ch", ".author-page h1{max-width:")
+            .contains("grid-template-rows:auto minmax(0,1fr) auto",
+                "body>main{min-height:0;overflow-y:auto;overscroll-behavior:contain}",
+                ".masthead{position:sticky;top:0;width:100%")
             .contains(".timeline-entry{position:relative;padding:1.5rem 0 1.75rem;border-bottom:1px solid var(--line)}")
             .doesNotContain(".timeline-entry{position:relative;padding:1.5rem 0 1.75rem;border-bottom:1px solid var(--line);max-width:68ch}");
         assertThat(Files.exists(Path.of("dist/sample-chapter-2/index.html"))).isFalse();

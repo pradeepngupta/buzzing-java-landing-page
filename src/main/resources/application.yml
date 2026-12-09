@@ -86,6 +86,10 @@ buzzing-java:
         label: "Writing about engineering judgment and growth."
         show: true
         url: "https://breakpoints-of-a-career.vercel.app"
+      - value: "Other technology certifications"
+        label: "See certifications on LinkedIn."
+        show: true
+        url: "https://linkedin.com/in/pradgupt"
   teasers:
     - number: "01"
       title: "Longevity is a signal"
@@ -122,7 +126,7 @@ buzzing-java:
       - "https://linkedin.com/in/pradgupt"
       - "https://x.com/pradeepxgupta"
       - "https://github.com/pradeepngupta"
-      - "https://beyondthestacknow.substack.com"
+      - "https://substack.com/@pradgupt"
   faq:
     - question: "What is the book about?"
       answer: "It is a book in progress about Java and trusted, long-lived software. It explains the engineering choices that help systems remain understandable, maintainable, and dependable."
@@ -156,11 +160,14 @@ buzzing-java:
       linkedin: "https://linkedin.com/in/pradgupt"
       x: "https://x.com/pradeepxgupta"
       github: "https://github.com/pradeepngupta"
-      substack: "https://beyondthestacknow.substack.com"
+      substack: "https://substack.com/@pradgupt"
     speaking:
-      - group: "Bengaluru Java User Group"
-        topic: "Java compact object headers"
-        date: ""
+      - group: "Beyond the Code: Performance, Quality & Smarter Solutions"
+        topic: "Every Java Object Pays a Tax"
+        host: "Andersen IT Community with Bangalore Java User Group"
+        date: "2026-11-28"
+        date-label: "November 28, 2026"
+        venue: "Godrej Capital, Bengaluru"
   landing-slots:
     short-links-enabled: false
     quiz-placeholder-enabled: false
@@ -445,7 +452,6 @@ buzzing-java:
           version: "Java 8"
           lts: "LTS"
           title: "Java 8 (LTS): lambdas and the Stream API"
-          codename: "Spider"
           happened: "Java 8 finalized lambda expressions and the Stream API, and introduced java.time."
           impact: "Lambdas, Stream, java.time and a broad JVM ecosystem established functional data processing and modern date/time as Java enterprise foundations."
           verification: ""
@@ -812,11 +818,11 @@ buzzing-java:
       title: "Thinking With Java in the Age of AI"
     - part: "Part 3"
       title: "Java's Timeless Core"
-    - part: "Appendix"
-      title: "Major Inflection Points in Java's Evolution"
-    - part: "Appendix"
-      title: "The Buzzwords as a Decision Framework"
-    - part: "Appendix"
-      title: "Production Readiness Checklist for Java Systems"
-    - part: "Appendix"
-      title: "Upgrade Strategy Without Panic"
+    - part: "Appendix A"
+      title: "Appendix A: Major Inflection Points in Java's Evolution"
+    - part: "Appendix B"
+      title: "Appendix B: The Buzzwords as a Decision Framework"
+    - part: "Appendix C"
+      title: "Appendix C: Production Readiness Checklist for Java Systems"
+    - part: "Appendix D"
+      title: "Appendix D: Upgrade Strategy Without Panic"

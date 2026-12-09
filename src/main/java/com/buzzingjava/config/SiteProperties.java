@@ -67,7 +67,8 @@ public record SiteProperties(
         public record Social(String linkedin, String x, String github, String substack) {}
     }
 
-    public record Speaking(String group, String topic, String date) {}
+    public record Speaking(String group, String topic, String host, String date,
+                           String dateLabel, String venue) {}
 
     public record TimelineItem(String year, String title, String description, String verification) {}
 
