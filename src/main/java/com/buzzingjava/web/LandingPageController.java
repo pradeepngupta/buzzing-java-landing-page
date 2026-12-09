@@ -148,6 +148,28 @@ public class LandingPageController {
         return "author";
     }
 
+    @GetMapping({"/jeps", "/jeps/"})
+    public String jeps(Model model) {
+        PageModel.addTo(model, properties);
+        model.addAttribute("pageTitle", "Recent Java JEPs, Explained by Buzzword | BuzzingJava");
+        model.addAttribute("pageDescription", "Selected delivered JEPs from JDK 21 to 27, grouped by the Java engineering contracts they affect.");
+        model.addAttribute("canonicalUrl", "https://buzzingjava.com/jeps/");
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/jeps/", "Home", "JEPs"));
+        return "jeps";
+    }
+
+    @GetMapping({"/java-8-to-25", "/java-8-to-25/"})
+    public String java8To25(Model model) {
+        PageModel.addTo(model, properties);
+        model.addAttribute("pageTitle", "Java 8 to 25 Upgrade Guide | BuzzingJava");
+        model.addAttribute("pageDescription", "A four-step LTS upgrade guide covering Java 8 to 11, 11 to 17, 17 to 21, and 21 to 25.");
+        model.addAttribute("canonicalUrl", "https://buzzingjava.com/java-8-to-25/");
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/java-8-to-25/", "Home", "Java 8 to 25"));
+        return "java-8-to-25";
+    }
+
     @GetMapping({"/notes", "/notes/"})
     public String notes(Model model) {
         PageModel.addTo(model, properties);

@@ -155,6 +155,13 @@ legend span,summary span{margin-left:.3rem;color:var(--muted);font-weight:400}
 .edition-transition{max-width:90ch;padding:1rem 0;border-bottom:1px solid var(--line)}
 .edition-table{margin-top:0}
 .page-related{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin:2.5rem 0}
+.jep-group,.upgrade-jump{margin-top:3rem;padding-top:1.5rem;border-top:2px solid var(--text)}
+.jep-group>h2,.upgrade-jump>h2{font-size:2rem}
+.jep-entry{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.jep-entry h3{margin-bottom:.25rem;font-family:var(--serif);font-size:1.45rem;font-weight:400}
+.jep-entry p{max-width:78ch;margin:.4rem 0}
+.jep-meta{color:var(--muted);font-size:.78rem}
+.upgrade-jump p{max-width:78ch}
 .timeline time{color:var(--muted);font-size:.78rem;font-weight:800}
 .timeline h2{margin-bottom:.35rem;font-size:1.7rem}
 .timeline p{max-width:68ch;margin:0}

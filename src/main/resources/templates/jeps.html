@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:replace="~{fragments :: commonHead(${pageTitle}, ${pageDescription}, ${canonicalUrl}, ${canonicalUrl}, 'index, follow', 'website')}"></th:block>
+<script type="application/ld+json" th:utext="${websiteJson}"></script><script type="application/ld+json" th:utext="${breadcrumbJson}"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: header}" class="masthead"></header>
+<main id="main" class="wrap page-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">JEPs</span></nav>
+  <p class="section-index">JDK changes</p>
+  <h1>Recent JEPs, read through the buzzwords</h1>
+  <p class="page-lede">Selected delivered JDK 21–27 changes, grouped by the engineering contract they touch. Each note asks what stayed stable, what changed, and what a team should verify.</p>
+  <p>JEP status and release assignment are shown as listed by OpenJDK. This is a selection, not a catalog of every JEP in these releases.</p>
+
+  <nav class="timeline-jump" aria-label="Jump to buzzword groups">
+    <strong>Jump to:</strong>
+    <a th:each="group : ${site.jepGroups}" th:href="|jeps/#buzzword-${group.slug}|" th:text="${group.buzzword}">Buzzword</a>
+  </nav>
+
+  <section th:each="group : ${site.jepGroups}" class="jep-group" th:id="|buzzword-${group.slug}|">
+    <h2 th:text="${group.buzzword}">Buzzword</h2>
+    <article th:each="jep : ${group.entries}" class="jep-entry">
+      <h3><a th:href="|https://openjdk.org/jeps/${jep.number}|" target="_blank" rel="noopener" th:text="|JEP ${jep.number}: ${jep.name}|">JEP title</a></h3>
+      <p class="jep-meta" th:text="|JDK ${jep.jdkVersion} · ${jep.status}|">JDK version · status</p>
+      <p><strong>Stable:</strong> <span th:text="${jep.stable}">What stays stable.</span></p>
+      <p><strong>Change:</strong> <span th:text="${jep.change}">What changes.</span></p>
+      <p><strong>Verify:</strong> <span th:text="${jep.verify}">What to verify.</span></p>
+    </article>
+  </section>
+
+  <section class="sources-block" aria-labelledby="jep-sources-title">
+    <h2 id="jep-sources-title">OpenJDK release pages</h2>
+    <ul>
+      <li><a href="https://openjdk.org/projects/jdk/21/" target="_blank" rel="noopener">JDK 21</a></li>
+      <li><a href="https://openjdk.org/projects/jdk/22/" target="_blank" rel="noopener">JDK 22</a></li>
+      <li><a href="https://openjdk.org/projects/jdk/23/" target="_blank" rel="noopener">JDK 23</a></li>
+      <li><a href="https://openjdk.org/projects/jdk/24/" target="_blank" rel="noopener">JDK 24</a></li>
+      <li><a href="https://openjdk.org/projects/jdk/25/" target="_blank" rel="noopener">JDK 25</a></li>
+      <li><a href="https://openjdk.org/projects/jdk/26/" target="_blank" rel="noopener">JDK 26</a></li>
+      <li><a href="https://openjdk.org/projects/jdk/27/" target="_blank" rel="noopener">JDK 27</a></li>
+    </ul>
+  </section>
+
+  <nav class="page-related" aria-label="Related references">
+    <a href="java-in-30-years/">The release timeline: Java history</a>
+    <a href="java-8-to-25/">The upgrade guide: what teams should change</a>
+    <a href="buzzwords/">All ten Java buzzwords</a>
+  </nav>
+  <section class="timeline-cta" aria-label="Project updates">
+    <p>Want occasional updates on Java and long-lived software?</p>
+    <a class="button button-primary" data-umami-event="jeps_waitlist" href="./#waitlist-form">Join the project update list</a>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}" class="footer wrap"></footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

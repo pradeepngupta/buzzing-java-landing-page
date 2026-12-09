@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:replace="~{fragments :: commonHead(${pageTitle}, ${pageDescription}, ${canonicalUrl}, ${canonicalUrl}, 'index, follow', 'website')}"></th:block>
+<script type="application/ld+json" th:utext="${websiteJson}"></script><script type="application/ld+json" th:utext="${breadcrumbJson}"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: header}" class="masthead"></header>
+<main id="main" class="wrap page-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Java 8 to 25</span></nav>
+  <p class="section-index">Upgrade guide</p>
+  <h1>Java 8 to 25: a practical upgrade guide</h1>
+  <p class="page-lede">Plan each LTS jump around APIs removed from the JDK, runtime access rules, dependencies, and the behavior your own workloads rely on.</p>
+  <p>This is general guidance, not a compatibility guarantee. Record the current runtime and dependency set, compile against each target, run tests on that target, and compare production-like behavior before rollout.</p>
+
+  <nav class="timeline-jump" aria-label="Jump to LTS upgrades">
+    <strong>Jump to:</strong>
+    <a href="java-8-to-25/#java-8-to-11">Java 8 to 11</a>
+    <a href="java-8-to-25/#java-11-to-17">Java 11 to 17</a>
+    <a href="java-8-to-25/#java-17-to-21">Java 17 to 21</a>
+    <a href="java-8-to-25/#java-21-to-25">Java 21 to 25</a>
+  </nav>
+
+  <section class="upgrade-jump" id="java-8-to-11">
+    <h2>Java 8 to 11</h2>
+    <p><strong>What can break:</strong> <a href="https://openjdk.org/jeps/320" target="_blank" rel="noopener">JEP 320</a> removed the Java EE and CORBA modules that shipped with earlier JDKs from JDK 11. Applications that used JAXB, JAX-WS, or related APIs may need explicit dependencies.</p>
+    <p><strong>Check:</strong> Inspect runtime and build images, libraries that expect JDK-bundled modules, reflective access, and any multi-release JAR selection. Confirm the application starts with only its declared dependencies.</p>
+    <p><strong>JDK tools:</strong> Use <code>jdeps --jdk-internals</code> to find dependencies on JDK internals, <code>jdeprscan --release 11</code> to scan for deprecated APIs, and <code>javac --release 11</code> to compile against the target platform API.</p>
+    <!--/* VERIFY: Confirm the exact removed Java EE and CORBA modules relevant to the project's dependency set before publication. */-->
+  </section>
+
+  <section class="upgrade-jump" id="java-11-to-17">
+    <h2>Java 11 to 17</h2>
+    <p><strong>What can break:</strong> <a href="https://openjdk.org/jeps/403" target="_blank" rel="noopener">JEP 403</a> strongly encapsulates JDK internals. Code and libraries that relied on deep reflection into JDK classes can fail where earlier releases emitted warnings.</p>
+    <p><strong>Check:</strong> Run tests without broad <code>--add-opens</code> workarounds first. Find the dependency that needs access, update it, and keep only narrowly justified runtime options.</p>
+    <p><strong>JDK tools:</strong> Run <code>jdeps --jdk-internals</code> on application and dependency artifacts, then use <code>jdeprscan --release 17</code> and <code>javac --release 17</code> as part of the target-JDK build.</p>
+    <p><strong>Frameworks:</strong> Check the framework's supported JDK range and migration notes before changing its major version alongside the JDK.</p>
+  </section>
+
+  <section class="upgrade-jump" id="java-17-to-21">
+    <h2>Java 17 to 21</h2>
+    <p><strong>What can break:</strong> The JDK adds final platform features, but existing platform threads remain supported. <a href="https://openjdk.org/jeps/451" target="_blank" rel="noopener">JEP 451</a> warns when agents are loaded dynamically into a running JVM and prepares for a future default restriction, so attach workflows need attention.</p>
+    <p><strong>Check:</strong> Separate JDK compatibility from optional feature adoption. Exercise monitoring, profilers, test agents, thread-local state, cancellation, and downstream connection limits with the exact JDK build.</p>
+    <p><strong>JDK tools:</strong> Use <code>jdeps --jdk-internals</code> and <code>jdeprscan --release 21</code>; compile with <code>javac --release 21</code>. Run the test and packaging tools with JDK 21 as well as compiling for it.</p>
+    <!--/* VERIFY: Confirm the current framework release's Java baseline and migration requirements before publication. */-->
+  </section>
+
+  <section class="upgrade-jump" id="java-21-to-25">
+    <h2>Java 21 to 25</h2>
+    <p><strong>What can break:</strong> <a href="https://openjdk.org/jeps/486" target="_blank" rel="noopener">JEP 486</a> permanently disables the Security Manager in JDK 24, and <a href="https://openjdk.org/jeps/503" target="_blank" rel="noopener">JEP 503</a> removes the 32-bit x86 port in JDK 25. These affect systems that try to enable or install a Security Manager, or build and run on that architecture.</p>
+    <p><strong>Check:</strong> Search for Security Manager checks, policy files, and startup flags; confirm supported operating systems and architectures. Treat <a href="https://openjdk.org/jeps/519" target="_blank" rel="noopener">JDK 25 compact object headers</a> as an available product feature, not a default, and test any explicit option with your agents and runtime tooling.</p>
+    <p><strong>JDK tools:</strong> Run <code>jdeps --jdk-internals</code>, <code>jdeprscan --release 25</code>, and <code>javac --release 25</code>. Review the JDK 24 and 25 release notes when narrowing a failure to a specific release.</p>
+    <!--/* VERIFY: Confirm Spring Boot 3's Java 17 baseline against the supported system requirements for the specific Boot release line. */-->
+    <!--/* VERIFY: Confirm the Jakarta EE javax-to-jakarta namespace migration and framework compatibility for the versions in use. */-->
+    <p><strong>Frameworks:</strong> Spring Boot 3 uses a Java 17 baseline. Jakarta EE 9 changed platform API packages from <code>javax.*</code> to <code>jakarta.*</code>; check framework and dependency compatibility before changing imports or major versions.</p>
+  </section>
+
+  <nav class="page-related" aria-label="Related references">
+    <a href="java-in-30-years/">The timeline: when Java changes arrived</a>
+    <a href="jeps/">Recent JEPs: what is new in the JDK</a>
+    <a href="answers/#upgrading-safely">Answer: how to upgrade Java safely</a>
+  </nav>
+  <section class="timeline-cta" aria-label="Project updates">
+    <p>Want occasional updates on Java and long-lived software?</p>
+    <a class="button button-primary" data-umami-event="upgrade_guide_waitlist" href="./#waitlist-form">Join the project update list</a>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}" class="footer wrap"></footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

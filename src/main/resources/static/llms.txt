@@ -8,6 +8,8 @@
 - [Java in 30 Years](https://buzzingjava.com/java-in-30-years/)
 - [Buzzwords](https://buzzingjava.com/buzzwords/)
 - [Answers](https://buzzingjava.com/answers/)
+- [Recent JEPs](https://buzzingjava.com/jeps/)
+- [Java 8 to 25 Upgrade Guide](https://buzzingjava.com/java-8-to-25/)
 - [The Book](https://buzzingjava.com/book/)
 - [Notes](https://buzzingjava.com/notes/)
 - [Java Enduring Buzz preview](https://buzzingjava.com/book-preview/)

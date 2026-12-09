@@ -28,6 +28,7 @@ public record SiteProperties(
         List<TimelineSource> timelineSources,
         List<Buzzword> buzzwords,
         List<Answer> answers,
+        List<JepGroup> jepGroups,
         List<Chapter> chapters,
         List<Note> notes,
         LandingSlots landingSlots) {
@@ -89,6 +90,11 @@ public record SiteProperties(
 
     public record Answer(String slug, String buzzwordSlug, String buzzwordTitle,
                          String question, String answer, String expansion) {}
+
+    public record JepGroup(String buzzword, String slug, List<Jep> entries) {}
+
+    public record Jep(String number, String name, String jdkVersion, String status,
+                      String stable, String change, String verify) {}
 
     public record Chapter(String title, String part) {}
 

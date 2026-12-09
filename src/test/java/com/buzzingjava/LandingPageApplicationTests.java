@@ -41,9 +41,44 @@ class LandingPageApplicationTests {
     void rendersPublicPages() throws Exception {
         for (String path : List.of("/", "/java-in-30-years/", "/buzzwords/",
                 "/answers/", "/book/", "/notes/", "/quiz/", "/sample-chapter-2/",
-                "/author/", "/privacy-policy", "/terms-of-service")) {
+                "/author/", "/jeps/", "/java-8-to-25/", "/privacy-policy", "/terms-of-service")) {
             mockMvc.perform(get(path)).andExpect(status().isOk());
         }
+    }
+
+    @Test
+    void jepPageListsOnlyDeliveredEntriesWithAllThreeReviewPrompts() throws Exception {
+        String html = mockMvc.perform(get("/jeps/"))
+            .andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        List<SiteProperties.Jep> entries = site.jepGroups().stream()
+            .flatMap(group -> group.entries().stream()).toList();
+        assertThat(entries).hasSize(15)
+            .allSatisfy(jep -> assertThat(jep.status()).isEqualTo("Closed / Delivered"));
+        assertThat(html.split("class=\"jep-entry\"", -1)).hasSize(16);
+        assertThat(html)
+            .contains("Recent JEPs, read through the buzzwords",
+                "JEP 444: Virtual Threads", "JDK 27 · Closed / Delivered",
+                "<strong>Stable:</strong>", "<strong>Change:</strong>", "<strong>Verify:</strong>",
+                "https://openjdk.org/jeps/534", "href=\"java-8-to-25/\"")
+            .doesNotContain("VERIFY:");
+        assertThat(structuredData(html))
+            .noneMatch(node -> node.path("@type").asText().equals("FAQPage"));
+    }
+
+    @Test
+    void upgradeGuideCoversOnlyTheFourRequestedLtsJumps() throws Exception {
+        String html = mockMvc.perform(get("/java-8-to-25/"))
+            .andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(html)
+            .contains("id=\"java-8-to-11\"", "id=\"java-11-to-17\"",
+                "id=\"java-17-to-21\"", "id=\"java-21-to-25\"",
+                "jdeps --jdk-internals", "jdeprscan --release 11",
+                "jdeprscan --release 17", "jdeprscan --release 21",
+                "jdeprscan --release 25", "JEP 403", "JEP 451",
+                "javax.*", "jakarta.*", "Spring Boot 3")
+            .doesNotContain("href=\"java-17/\"", "href=\"java-21/\"", "VERIFY:");
     }
 
     @Test
@@ -58,10 +93,11 @@ class LandingPageApplicationTests {
         assertThat(entities).noneMatch(node -> node.path("@type").asText().equals("Event"));
         assertThat(html)
             .contains("BuzzingJava", "data-theme-toggle", "Stay on the list.",
-                "The plan changed:", "book/#what-changed", "href=\"author/\"")
+                "The plan changed:", "book/#what-changed", "href=\"author/\"",
+                "Get the Free Chapter + Launch Price")
             .doesNotContain("40M Events/Day", "350+ Members", "Until launch",
                 "book-cover-hero", "The Hidden Reason Java",
-                "Sun Certified Java Programmer", "Get the Free Chapter");
+                "Sun Certified Java Programmer");
         assertThat(html.indexOf("id=\"waitlist-form\""))
             .isLessThan(html.indexOf("Three places to start"));
         assertThat(html.indexOf("What to expect"))
@@ -171,7 +207,7 @@ class LandingPageApplicationTests {
         assertThat(explanations.get("failure")).contains("exceptions", "timeouts");
         assertThat(explanations.get("concurrency")).contains("Java 5", "JEP 444", "JDK 21");
         assertThat(explanations.get("compiled")).contains("bytecode", "JIT");
-        assertThat(explanations.get("performance")).contains("garbage-collector", "JIT", "JDK releases");
+        assertThat(explanations.get("performance")).contains("Garbage-collector", "JIT", "JDK releases");
         assertThat(explanations.get("distributed")).contains("latency", "duplicate", "partial success");
         assertThat(explanations.get("change")).contains("compatibility", "deprecation for removal");
     }

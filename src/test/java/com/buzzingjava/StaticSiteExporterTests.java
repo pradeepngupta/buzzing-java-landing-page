@@ -35,6 +35,8 @@ class StaticSiteExporterTests {
         assertThat(Files.exists(Path.of("dist/answers/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/book/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/author/index.html"))).isTrue();
+        assertThat(Files.exists(Path.of("dist/jeps/index.html"))).isTrue();
+        assertThat(Files.exists(Path.of("dist/java-8-to-25/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/notes/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/privacypolicy/index.html"))).isTrue();
@@ -84,6 +86,21 @@ class StaticSiteExporterTests {
             .contains("<h1>Java questions, answered directly</h1>")
             .doesNotContain("FAQPage");
         String buzzwords = Files.readString(Path.of("dist/buzzwords/index.html"));
+        String jeps = Files.readString(Path.of("dist/jeps/index.html"));
+        String upgradeGuide = Files.readString(Path.of("dist/java-8-to-25/index.html"));
+        assertThat(jeps)
+            .contains("Recent JEPs, read through the buzzwords",
+                "JEP 444: Virtual Threads", "JEP 534: Compact Object Headers by Default",
+                "JDK 27 · Closed / Delivered", "JEP 504: Remove the Applet API",
+                "https://openjdk.org/projects/jdk/27/")
+            .doesNotContain("VERIFY:");
+        assertThat(countOccurrences(jeps, "class=\"jep-entry\"")).isEqualTo(15);
+        assertThat(upgradeGuide)
+            .contains("id=\"java-8-to-11\"", "id=\"java-11-to-17\"",
+                "id=\"java-17-to-21\"", "id=\"java-21-to-25\"",
+                "jdeps --jdk-internals", "jdeprscan --release 25",
+                "Spring Boot 3", "jakarta.*", "upgrade_guide_waitlist")
+            .doesNotContain("VERIFY:", "href=\"java-17/\"", "href=\"java-21/\"");
         Set<String> buzzwordAnswerSlugs = new HashSet<>();
         Set<String> answerIds = ids(answers);
         for (SiteProperties.Buzzword item : site.buzzwords()) {
@@ -108,7 +125,10 @@ class StaticSiteExporterTests {
         Map<String, String> pages = Map.of(
             "/", homepage,
             "/buzzwords/", buzzwords,
-            "/answers/", answers);
+            "/answers/", answers,
+            "/author/", author,
+            "/jeps/", jeps,
+            "/java-8-to-25/", upgradeGuide);
         assertInternalAnchorTargetsResolve("/buzzwords/", buzzwords, pages);
         assertInternalAnchorTargetsResolve("/answers/", answers, pages);
 
@@ -177,6 +197,8 @@ class StaticSiteExporterTests {
             .isLessThan(timeline.indexOf("<h3>Java 7: safer resource handling and NIO.2</h3>"));
         assertInternalAnchorTargetsResolve("/java-in-30-years/", timeline,
             Map.of("/", homepage, "/buzzwords/", buzzwords, "/answers/", answers,
+                "/author/", author,
+                "/jeps/", jeps, "/java-8-to-25/", upgradeGuide,
                 "/java-in-30-years/", timeline));
 
         String sitemap = Files.readString(Path.of("dist/sitemap.xml"));
@@ -184,7 +206,11 @@ class StaticSiteExporterTests {
             .contains("https://buzzingjava.com/java-in-30-years/",
                 "https://buzzingjava.com/buzzwords/",
                 "https://buzzingjava.com/answers/",
+                "https://buzzingjava.com/jeps/",
+                "https://buzzingjava.com/java-8-to-25/",
                 "https://buzzingjava.com/book/",
+                "https://buzzingjava.com/jeps/",
+                "https://buzzingjava.com/java-8-to-25/",
                 "https://buzzingjava.com/notes/",
                 "https://buzzingjava.com/book-preview/")
             .doesNotContain("change-is-the-only-constant", "sample-chapter");
@@ -208,7 +234,10 @@ class StaticSiteExporterTests {
         assertThat(Files.exists(Path.of("dist/sample-chapter-2/index.html"))).isFalse();
 
         String llms = Files.readString(Path.of("dist/llms.txt"));
-        assertThat(llms).contains("# BuzzingJava", "https://buzzingjava.com/book-preview/")
+        assertThat(llms).contains("# BuzzingJava",
+                "https://buzzingjava.com/jeps/",
+                "https://buzzingjava.com/java-8-to-25/",
+                "https://buzzingjava.com/book-preview/")
             .doesNotContain("The Hidden Reason");
     }
 
