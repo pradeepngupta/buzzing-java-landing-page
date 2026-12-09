@@ -108,6 +108,13 @@ public class StaticSiteExporter implements CommandLineRunner {
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
                 "https://buzzingjava.com/book/", "Home", "Book"));
         Files.writeString(output.resolve("book/index.html"), process("book", model));
+        exportPage(output, model, "author", "author",
+                "Author | BuzzingJava",
+                "Pradeep Gupta writes about Java, financial services software, and engineering judgment.",
+                "https://buzzingjava.com/author/");
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/author/", "Home", "Author"));
+        Files.writeString(output.resolve("author/index.html"), process("author", model));
         exportPage(output, model, "notes", "notes",
                 "Notes | BuzzingJava",
                 "Notes and updates from Beyond the Stack Now.",

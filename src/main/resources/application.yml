@@ -68,19 +68,22 @@ buzzing-java:
     title: ""
     description: ""
   credibility:
-    - value: "Java Since 1.3 → 25"
-      label: "Following the platform across 25 years of releases."
-      show: true
-    - value: "Sun Certified Java Programmer"
-      label: "Java 5 certification · earned in 2006."
-      show: true
-      date: "2006"
-      anchor: "credential-java-5"
-      url: "/java-in-30-years/#java-2004"
-    - value: "Author of an engineering ebook"
-      label: "Writing about engineering judgment and growth."
-      show: true
-      url: "https://breakpoints-of-a-career.vercel.app"
+    show-employers: false
+    employers: []
+    items:
+      - value: "Java Since 1.3 → 25"
+        label: "Following the platform across 25 years of releases."
+        show: true
+      - value: "Sun Certified Java Programmer"
+        label: "Java 5 certification · earned in 2006."
+        show: true
+        date: "2006"
+        anchor: "credential-java-5"
+        url: "/java-in-30-years/#java-2004"
+      - value: "Author of an engineering ebook"
+        label: "Writing about engineering judgment and growth."
+        show: true
+        url: "https://breakpoints-of-a-career.vercel.app"
   teasers:
     - number: "01"
       title: "Longevity is a signal"
@@ -145,13 +148,17 @@ buzzing-java:
     location: ""
   author:
     name: "Pradeep Gupta"
-    bio: "A Java architect and author building trusted, high-stakes systems in financial services. Writes about durable software at Beyond the Stack Now."
+    bio: "Pradeep Gupta is a Java architect and author working on high-stakes systems in financial services. He writes about durable software at Beyond the Stack Now."
     photo: "images/author-photo.jpg"
     social:
       linkedin: "https://linkedin.com/in/pradgupt"
       x: "https://x.com/pradeepxgupta"
       github: "https://github.com/pradeepngupta"
       substack: "https://beyondthestacknow.substack.com"
+    speaking:
+      - group: "Bengaluru Java User Group"
+        topic: "Java compact object headers"
+        date: ""
   landing-slots:
     short-links-enabled: false
     quiz-placeholder-enabled: false

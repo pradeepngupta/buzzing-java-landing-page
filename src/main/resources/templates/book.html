@@ -9,8 +9,7 @@
 <p class="section-index">A book in progress</p><h1>Java and trusted, long-lived software</h1><p class="page-lede">A practical book about the engineering judgment behind systems that remain understandable and dependable.</p>
 <section class="book-section"><h2>Who it is for</h2><p>Java builders and technical leaders who work in or study production systems.</p></section>
 <section class="book-section"><h2>Draft chapter outline</h2><p>Subject to change.</p><ol class="outline-list"><li th:each="chapter : ${site.chapters}" th:text="${chapter.title}">Chapter</li></ol></section>
-<section class="book-section"><h2>What changed</h2><p>Signups were collected for a self-published launch. The plan has changed: the book is now going through a traditional publisher. No publication date is announced. Existing signups remain on the list and will hear first.</p></section>
-<section class="book-section"><h2>Author</h2><p th:text="${site.author.bio}">Author bio.</p></section>
+<section class="book-section" id="what-changed"><h2>What changed</h2><p>The plan changed: the book is going through a traditional publisher. No publication date is announced. Existing signups stay on the list and will hear first. The chapter outline may change as the manuscript develops.</p></section>
 <section class="book-section sample-slot" th:if="${site.flags.sampleChapterLive}"><h2>Read a sample chapter</h2><a class="button" data-umami-event="book_sample_chapter_click" href="book-preview/">Read a sample chapter</a></section>
 <section class="book-section sample-slot" th:unless="${site.flags.sampleChapterLive}"><h2>Sample chapter</h2><p>Not live yet.</p></section>
 <section class="waitlist-section" id="waitlist" aria-labelledby="book-waitlist-title"><div class="waitlist-intro"><p class="section-index">Stay in touch</p><h2 id="book-waitlist-title">Stay on the list.</h2><p>You will hear first when a publication date is announced, along with occasional notes as the book takes shape.</p></div>

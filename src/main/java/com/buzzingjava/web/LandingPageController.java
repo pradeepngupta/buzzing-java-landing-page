@@ -137,6 +137,17 @@ public class LandingPageController {
         return "book";
     }
 
+    @GetMapping({"/author", "/author/"})
+    public String author(Model model) {
+        PageModel.addTo(model, properties);
+        model.addAttribute("pageTitle", "Author | BuzzingJava");
+        model.addAttribute("pageDescription", "Pradeep Gupta writes about Java, financial services software, and engineering judgment.");
+        model.addAttribute("canonicalUrl", "https://buzzingjava.com/author/");
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/author/", "Home", "Author"));
+        return "author";
+    }
+
     @GetMapping({"/notes", "/notes/"})
     public String notes(Model model) {
         PageModel.addTo(model, properties);

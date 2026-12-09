@@ -57,7 +57,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .credential a{text-decoration:none}
 .credential span{display:block;margin-top:.5rem;color:var(--muted);font-size:.75rem}
 .author-social{display:flex;flex-wrap:wrap;gap:.65rem}
-.author-social a{padding:.5rem .7rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.78rem;font-weight:700}
+.author-social a{padding:.5rem .7rem;border:1px solid var(--line);text-decoration:none;font-size:.78rem;font-weight:700}
+.author-page h1{max-width:16ch}
+.author-section{max-width:72ch;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.author-section h2{font-size:2.4rem}
+.author-credentials,.author-writing{padding-left:1.2rem}
+.author-credentials li,.author-writing li{margin:.65rem 0}
+.credential-detail{display:block;color:var(--muted);font-size:.85rem}
+.employer-credibility{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.speaking-entry{padding:1rem 0;border-top:1px solid var(--line)}
+.speaking-header{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.speaking-header h3{margin:0;font-family:var(--serif);font-size:1.25rem;font-weight:400}
+.speaking-header time{color:var(--muted);font-size:.8rem}
+.author-cta{margin-top:3rem;padding:1.5rem 0;border-block:1px solid var(--line)}
+.author-cta>p{margin:.5rem 0}
 .content-section{padding-block:clamp(4rem,8vw,7rem)}
 details{border-block:1px solid var(--line);padding:1rem 0}
 summary{cursor:pointer;font-weight:800}

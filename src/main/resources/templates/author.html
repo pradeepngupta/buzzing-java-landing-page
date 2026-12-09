@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:replace="~{fragments :: commonHead(${pageTitle}, ${pageDescription}, ${canonicalUrl}, ${canonicalUrl}, 'index, follow', 'profile')}"></th:block>
+<script type="application/ld+json" th:utext="${personJson}"></script>
+<script type="application/ld+json" th:utext="${websiteJson}"></script>
+<script type="application/ld+json" th:utext="${breadcrumbJson}"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: header}" class="masthead"></header>
+<main id="main" class="wrap page-shell author-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Author</span></nav>
+    <p class="section-index">Author</p>
+    <h1>Pradeep Gupta</h1>
+    <p class="page-lede" th:text="${site.author.bio}">A Java architect and author working on high-stakes systems in financial services.</p>
+
+    <section class="author-section" aria-labelledby="credibility-title">
+        <h2 id="credibility-title">Credibility</h2>
+        <ul class="author-credentials">
+            <li th:each="item : ${site.credibility.items}" th:if="${item.show}" th:id="${item.anchor}">
+                <a th:if="${item.url != null}" th:href="${item.url}" th:target="${item.url.startsWith('http') ? '_blank' : '_self'}" th:rel="${item.url.startsWith('http') ? 'noopener' : null}" th:text="${item.value}">Credential</a>
+                <span th:unless="${item.url != null}" th:text="${item.value}">Credential</span>
+                <span class="credential-detail" th:text="${item.label}">Detail</span>
+            </li>
+        </ul>
+        <section class="employer-credibility" th:if="${site.credibility.showEmployers}" aria-labelledby="employers-title">
+            <h3 id="employers-title">Professional experience</h3>
+            <ul><li th:each="employer : ${site.credibility.employers}" th:text="${employer}">Employer</li></ul>
+        </section>
+        <p>Views are my own.</p>
+    </section>
+
+    <section class="author-section" aria-labelledby="speaking-title">
+        <h2 id="speaking-title">Speaking</h2>
+        <!--/* VERIFY: Confirm the Bengaluru Java User Group event title and date before publication. */-->
+        <article class="speaking-entry" th:each="event : ${site.author.speaking}">
+            <header class="speaking-header">
+                <h3 th:text="${event.group}">Bengaluru Java User Group</h3>
+                <time th:if="${event.date != null and !#strings.isEmpty(event.date)}" th:datetime="${event.date}" th:text="${event.date}">Event date</time>
+            </header>
+            <p><strong>Past event:</strong> <span th:text="${event.topic}">Java compact object headers</span></p>
+        </article>
+    </section>
+
+    <section class="author-section" aria-labelledby="writing-title">
+        <h2 id="writing-title">Writing</h2>
+        <ul class="author-writing">
+            <li><a th:href="${site.author.social.substack}" target="_blank" rel="noopener">Beyond the Stack Now newsletter</a></li>
+            <li><a th:href="${site.author.social.linkedin}" target="_blank" rel="noopener">Writing on LinkedIn</a></li>
+            <li><a th:href="${site.author.social.substack}" target="_blank" rel="noopener">Substack</a></li>
+            <li><a href="https://breakpoints-of-a-career.vercel.app" target="_blank" rel="noopener">Ebook: Breakpoints of a Career</a></li>
+        </ul>
+    </section>
+
+    <section class="author-section" aria-labelledby="social-title">
+        <h2 id="social-title">Elsewhere</h2>
+        <ul class="author-writing">
+            <li><a th:href="${site.author.social.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a th:href="${site.author.social.x}" target="_blank" rel="noopener">X</a></li>
+            <li><a th:href="${site.author.social.github}" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a th:href="${site.author.social.substack}" target="_blank" rel="noopener">Substack</a></li>
+        </ul>
+    </section>
+
+    <section class="author-cta" aria-label="Project updates">
+        <p>Get occasional updates about the book and reference library.</p>
+        <a class="button button-primary" data-umami-event="author_waitlist" href="./#waitlist-form">Join the waitlist</a>
+        <p><a data-umami-event="author_substack_secondary" th:href="${site.author.social.substack}" target="_blank" rel="noopener">Read the newsletter on Substack</a></p>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}" class="footer wrap"></footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

@@ -34,6 +34,7 @@ class StaticSiteExporterTests {
         assertThat(Files.exists(Path.of("dist/buzzwords/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/answers/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/book/index.html"))).isTrue();
+        assertThat(Files.exists(Path.of("dist/author/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/notes/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/privacypolicy/index.html"))).isTrue();
@@ -52,16 +53,31 @@ class StaticSiteExporterTests {
                 "350+ Members", "book-cover-hero", "The Hidden Reason Java");
         assertThat(countOccurrences(homepage, "https://analytics.ahrefs.com/analytics.js")).isEqualTo(1);
         assertThat(countOccurrences(homepage, "https://analytics.buzzingjava.com/script.js")).isEqualTo(1);
-        assertThat(countOccurrences(homepage, "<article class=\"credential\"")).isEqualTo(3);
+        assertThat(countOccurrences(homepage, "<article class=\"credential\"")).isZero();
         assertThat(homepage)
-            .contains("Sun Certified Java Programmer")
+            .contains("The plan changed:", "book/#what-changed", "href=\"author/\"")
             .doesNotContain("IBM →", "Cisco", "JPMorgan Chase",
-                "Spoke at Bengaluru Java User Group", "3,800+ LinkedIn followers");
+                "Sun Certified Java Programmer", "Spoke at Bengaluru Java User Group",
+                "3,800+ LinkedIn followers", "countdown", "FAQPage");
         assertThat(structuredData(homepage))
             .anyMatch(node -> node.path("@type").asText().equals("Person"))
             .anyMatch(node -> node.path("@type").asText().equals("WebSite"))
             .noneMatch(node -> node.path("@type").asText().equals("Book"))
             .noneMatch(node -> node.path("@type").asText().equals("Event"));
+
+        String author = Files.readString(Path.of("dist/author/index.html"));
+        assertThat(author)
+            .contains("financial services", "Sun Certified Java Programmer",
+                "Bengaluru Java User Group", "Java compact object headers",
+                "Breakpoints of a Career", "Views are my own.")
+            .doesNotContain("VERIFY:", "worksFor", "JPMorgan Chase", "IBM", "Cisco",
+                "<img", "linkedinFollowers");
+        assertThat(structuredData(author))
+            .filteredOn(node -> node.path("@type").asText().equals("Person"))
+            .singleElement()
+            .satisfies(node -> assertThat(node.path("sameAs").isArray()).isTrue())
+            .satisfies(node -> assertThat(node.path("knowsAbout").isArray()).isTrue())
+            .satisfies(node -> assertThat(node.has("worksFor")).isFalse());
 
         String answers = Files.readString(Path.of("dist/answers/index.html"));
         assertThat(answers).contains("FAQPage", "<h1>Java questions, answered directly</h1>");
@@ -81,24 +97,6 @@ class StaticSiteExporterTests {
             assertThat(answerIds).contains(item.answerSlug());
         }
 
-        @Test
-        void everyInternalAnchorInExportedPagesResolves() throws Exception {
-            Map<String, String> pages = new HashMap<>();
-            Path output = Path.of("dist");
-            try (Stream<Path> paths = Files.walk(output)) {
-                for (Path htmlPath : paths.filter(path -> path.toString().endsWith(".html")).toList()) {
-                    Path relative = output.relativize(htmlPath);
-                    Path parent = relative.getParent();
-                    String route = parent == null
-                        ? "/"
-                        : "/" + parent.toString().replace('\\', '/') + "/";
-                    pages.put(route, Files.readString(htmlPath));
-                }
-            }
-            for (Map.Entry<String, String> page : pages.entrySet()) {
-                assertInternalAnchorTargetsResolve(page.getKey(), page.getValue(), pages);
-            }
-        }
         assertThat(buzzwordAnswerSlugs).hasSize(10);
         assertThat(answerIds)
             .contains("why-java", "software-long-lived", "backward-compatibility", "upgrading-safely");
@@ -156,7 +154,6 @@ class StaticSiteExporterTests {
                 "J2ME MIDP 2.1",
                 "JCP maintenance release for the MIDP 2.0 specification.",
                 "Push Registry",
-                "A small number of historical and planned details are less certain;",
                 "href=\"buzzwords/\"", "href=\"answers/#backward-compatibility\"")
             .doesNotContain("\"@type\":\"Book\"", "<!-- VERIFY -->", "may need re-checking",
                 "written in original prose", "Pradeep certified in 2006",
@@ -211,6 +208,25 @@ class StaticSiteExporterTests {
         String llms = Files.readString(Path.of("dist/llms.txt"));
         assertThat(llms).contains("# BuzzingJava", "https://buzzingjava.com/book-preview/")
             .doesNotContain("The Hidden Reason");
+    }
+
+    @Test
+    void everyInternalAnchorInExportedPagesResolves() throws Exception {
+        Map<String, String> pages = new HashMap<>();
+        Path output = Path.of("dist");
+        try (Stream<Path> paths = Files.walk(output)) {
+            for (Path htmlPath : paths.filter(path -> path.toString().endsWith(".html")).toList()) {
+                Path relative = output.relativize(htmlPath);
+                Path parent = relative.getParent();
+                String route = parent == null
+                    ? "/"
+                    : "/" + parent.toString().replace('\\', '/') + "/";
+                pages.put(route, Files.readString(htmlPath));
+            }
+        }
+        for (Map.Entry<String, String> page : pages.entrySet()) {
+            assertInternalAnchorTargetsResolve(page.getKey(), page.getValue(), pages);
+        }
     }
 
     private List<JsonNode> structuredData(String html) throws Exception {

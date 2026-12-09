@@ -40,7 +40,7 @@ class LandingPageApplicationTests {
     void rendersPublicPages() throws Exception {
         for (String path : List.of("/", "/java-in-30-years/", "/buzzwords/",
                 "/answers/", "/book/", "/notes/", "/quiz/", "/sample-chapter-2/",
-                "/privacy-policy", "/terms-of-service")) {
+                "/author/", "/privacy-policy", "/terms-of-service")) {
             mockMvc.perform(get(path)).andExpect(status().isOk());
         }
     }
@@ -57,10 +57,36 @@ class LandingPageApplicationTests {
         assertThat(entities).noneMatch(node -> node.path("@type").asText().equals("Event"));
         assertThat(html)
             .contains("BuzzingJava", "data-theme-toggle", "Stay on the list.",
-                "Sun Certified Java Programmer", "credential-java-5",
-                "/java-in-30-years/#java-2004")
+                "The plan changed:", "book/#what-changed", "href=\"author/\"")
             .doesNotContain("40M Events/Day", "350+ Members", "Until launch",
-                "book-cover-hero", "The Hidden Reason Java");
+                "book-cover-hero", "The Hidden Reason Java",
+                "Sun Certified Java Programmer", "Get the Free Chapter");
+        assertThat(html.indexOf("id=\"waitlist-form\""))
+            .isLessThan(html.indexOf("Three places to start"));
+        assertThat(html.indexOf("What to expect"))
+            .isLessThan(html.indexOf("Three places to start"));
+    }
+
+    @Test
+    void bookChangeAnchorAndAuthorCredibilityAreAvailable() throws Exception {
+        String book = mockMvc.perform(get("/book/?utm_source=qr&utm_medium=manuscript&utm_campaign=book-launch"))
+            .andExpect(status().isOk())
+            .andExpect(header().doesNotExist("Location"))
+            .andReturn().getResponse().getContentAsString();
+        assertThat(book).contains("id=\"what-changed\"", "id=\"waitlist-form\"");
+        String author = mockMvc.perform(get("/author/")).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(author)
+            .contains("financial services", "Sun Certified Java Programmer",
+                "Bengaluru Java User Group", "Java compact object headers",
+                "Breakpoints of a Career", "Views are my own.")
+            .doesNotContain("VERIFY:", "worksFor");
+        assertThat(structuredData(author))
+            .filteredOn(node -> node.path("@type").asText().equals("Person"))
+            .singleElement()
+            .satisfies(node -> assertThat(node.path("sameAs").isArray()).isTrue())
+            .satisfies(node -> assertThat(node.path("knowsAbout").isArray()).isTrue())
+            .satisfies(node -> assertThat(node.has("worksFor")).isFalse());
     }
 
     @Test
@@ -107,6 +133,8 @@ class LandingPageApplicationTests {
         assertThat(site.flags().quizEnabled()).isFalse();
         assertThat(site.freebie().enabled()).isFalse();
         assertThat(site.launchEvent().enabled()).isFalse();
+        assertThat(site.credibility().showEmployers()).isFalse();
+        assertThat(site.credibility().employers()).isEmpty();
         assertThat(site.answers()).hasSizeGreaterThanOrEqualTo(15);
         assertThat(site.buzzwords()).hasSize(10);
         assertThat(site.perks()).hasSize(2);

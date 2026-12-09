@@ -68,7 +68,7 @@ public final class PageModel {
         person.put("@id", "https://buzzingjava.com/#author");
         person.put("name", site.author().name());
         person.put("description", site.author().bio());
-        person.put("url", "https://buzzingjava.com/");
+        person.put("url", "https://buzzingjava.com/author/");
         person.put("sameAs", java.util.Arrays.asList(
                 site.author().social().linkedin(),
                 site.author().social().x(),

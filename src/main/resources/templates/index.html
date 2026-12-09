@@ -4,7 +4,6 @@
     <th:block th:replace="~{fragments :: commonHead(${site.seo.title}, ${site.seo.description}, 'https://buzzingjava.com/', ${site.seo.ogUrl}, 'index, follow', 'website')}"></th:block>
     <script type="application/ld+json" th:utext="${personJson}"></script>
     <script type="application/ld+json" th:utext="${websiteJson}"></script>
-    <script type="application/ld+json" th:if="${site.launchEvent.enabled}" th:utext="${eventJson}"></script>
     <script th:if="${site.flags.bookTitleRevealed}" type="application/ld+json" th:utext="${bookJson}"></script>
 </head>
 <body th:attr="data-api-base=${site.apiBase}">
@@ -14,8 +13,8 @@
     <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
             <p class="eyebrow">Java and trusted, long-lived software</p>
-            <h1 id="hero-title">Java is still useful because good engineering contracts endure.</h1>
-            <p class="hero-lede">A reference library and a book in progress about the choices that keep software understandable, maintainable, and dependable.</p>
+            <h1 id="hero-title">Java upgrades preserve many contracts. Removed APIs still need a plan.</h1>
+            <p class="hero-lede">A field guide to Java's release history, behavior changes, and the checks teams need before upgrading.</p>
             <a class="button button-primary" data-umami-event="hero_join_waitlist" th:href="${site.cta.link}" th:text="${site.cta.nonFormLabel}">Join the waitlist</a>
         </div>
         <figure class="hero-art">
@@ -27,96 +26,50 @@
             </svg>
             <figcaption>Artwork slot — to be replaced by a hand-drawn line drawing.</figcaption>
         </figure>
-        <div class="countdown" th:if="${site.flags.publicationDateShown and !#strings.isEmpty(site.book.launchDateIso)}" th:attr="data-launch-date=${site.book.launchDateIso}" aria-live="polite">
-            <p class="countdown-label">Publication date</p>
-            <div class="countdown-grid" aria-label="Countdown to publication">
-                <div><strong data-unit="days">--</strong><span>Days</span></div>
-                <div><strong data-unit="hours">--</strong><span>Hours</span></div>
-                <div><strong data-unit="minutes">--</strong><span>Minutes</span></div>
-                <div><strong data-unit="seconds">--</strong><span>Seconds</span></div>
-            </div>
-            <p class="launch-state" data-launch-state hidden>Publication date reached.</p>
-        </div>
     </section>
 
-    <section class="wrap editorial-grid" aria-labelledby="thesis-title">
+    <section class="wrap editorial-grid home-thesis" aria-labelledby="thesis-title">
         <div>
             <p class="section-index">01 / The thesis</p>
-            <h2 id="thesis-title">Trust is built through constraints that survive change.</h2>
+            <h2 id="thesis-title">Compatibility is an engineering choice.</h2>
         </div>
-        <p class="serif-copy" th:text="${site.book.description}">A book in progress about Java and trusted, long-lived software.</p>
-    </section>
-
-    <section class="wrap" aria-labelledby="reference-title">
-        <p class="section-index">02 / Reference library</p>
-        <h2 id="reference-title">Start with the history, the terms, or a direct answer.</h2>
-        <div class="reference-grid">
-            <a href="java-in-30-years/"><span>Timeline</span><strong>Java in 30 years</strong><small>Inflection points and why they matter</small></a>
-            <a href="buzzwords/"><span>Reference</span><strong>Buzzwords</strong><small>Ten short explanations</small></a>
-            <a href="answers/"><span>Q&amp;A</span><strong>Answers</strong><small>Direct, answer-first guidance</small></a>
-        </div>
-    </section>
-
-    <section class="credibility-section" aria-label="Author credibility">
-        <div class="wrap">
-            <p class="section-index">03 / Credentials</p>
-            <div class="credibility-grid">
-                <article class="credential" th:each="item : ${site.credibility}" th:if="${item.show}" th:id="${item.anchor}">
-                    <strong th:if="${item.url == null}" th:text="${item.value}">Credential</strong>
-                    <a th:if="${item.url != null}" th:href="${item.url}" th:target="${item.url.startsWith('http') ? '_blank' : '_self'}" th:rel="${item.url.startsWith('http') ? 'noopener' : null}"><strong th:text="${item.value}">Credential</strong></a>
-                    <span th:text="${item.label}">Label</span>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="wrap editorial-grid" aria-labelledby="author-title">
-        <div>
-            <p class="section-index">04 / The author</p>
-            <h2 id="author-title">Pradeep Gupta</h2>
-        </div>
-        <div class="author-copy">
-            <p class="serif-copy" th:text="${site.author.bio}">Author bio.</p>
-            <div class="author-social">
-                <a th:href="${site.author.social.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
-                <a th:href="${site.author.social.x}" target="_blank" rel="noopener">X</a>
-                <a th:href="${site.author.social.github}" target="_blank" rel="noopener">GitHub</a>
-                <a th:href="${site.author.social.substack}" target="_blank" rel="noopener">Substack</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="wrap content-section" aria-labelledby="contents-title">
-        <p class="section-index">05 / Draft outline</p>
-        <h2 id="contents-title">A book about durable engineering judgment.</h2>
-        <details>
-            <summary>See the draft chapter outline</summary>
-            <p>Subject to change.</p>
-            <div class="outline-grid">
-                <article><h3>Part 1</h3><ul><li>Java's Enduring Buzz</li></ul></article>
-                <article><h3>Part 2 — Ten buzzwords</h3><ul><li th:each="chapter : ${site.chapters}" th:if="${chapter.part == 'Part 2'}" th:text="${chapter.title}">Buzzword</li></ul></article>
-                <article><h3>Part 3</h3><ul><li th:each="chapter : ${site.chapters}" th:if="${chapter.part == 'Part 3'}" th:text="${chapter.title}">Chapter</li></ul></article>
-                <article><h3>Appendices</h3><ul><li th:each="chapter : ${site.chapters}" th:if="${chapter.part == 'Appendix'}" th:text="${chapter.title}">Appendix</li></ul></article>
-            </div>
-        </details>
-        <a th:if="${site.flags.sampleChapterLive}" class="text-link" data-umami-event="sample_chapter_1_click" href="book-preview/">Read a sample chapter</a>
+        <p class="serif-copy">From Java 8 to 25, supported APIs and class files carry old systems forward. A migration still needs checks for removed modules, dependencies, and runtime defaults.</p>
     </section>
 
     <section class="waitlist-section wrap" id="waitlist" aria-labelledby="waitlist-title">
         <div class="waitlist-intro">
-            <p class="section-index">06 / Stay in touch</p>
+            <p class="section-index">02 / Stay in touch</p>
             <h2 id="waitlist-title">Stay on the list.</h2>
-            <p>Signups were collected for a self-published launch. The plan has changed, and the book is now going through a traditional publisher. No publication date is announced. You stay on the list and will hear first.</p>
+            <p class="waitlist-context">The plan changed: the book is going through a traditional publisher. No date is announced; you stay on the list. <a href="book/#what-changed">Details on what changed</a>.</p>
         </div>
         <form id="waitlist-form" novalidate><div class="form-row"><div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><small class="error" data-error-for="name"></small></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><small class="error" data-error-for="email"></small></div></div><fieldset><legend>Launch party interest <span>Choose one</span></legend><div class="choice-grid"><label th:each="option : ${site.waitlist.partyOptions}"><input type="radio" name="party" th:value="${option}" required><span th:text="${option}">Online</span></label></div><small class="error" data-error-for="party"></small></fieldset><details class="expectations"><summary>What are you hoping to find inside? <span>Optional</span></summary><div class="pill-grid"><label th:each="expectation : ${site.waitlist.expectations}"><input type="checkbox" name="expectations" th:value="${expectation}" data-expectation><span th:text="${expectation}">Java's relevance in the age of AI</span></label></div><input class="other-input" id="other-expectation" name="otherExpectation" placeholder="Tell us what you have in mind" hidden></details><div class="consent-field"><label for="privacy-consent"><input id="privacy-consent" name="privacyConsent" type="checkbox" required><span>I agree to receive updates about Buzzing Java. <a href="privacypolicy/">Privacy Policy</a> and <a href="termsofservice/">Terms of Service</a></span></label><small class="error" data-error-for="privacy-consent"></small></div><button class="button button-primary form-submit" data-umami-event="form-submit" type="submit"><span th:text="${site.cta.label}">Get the Free Chapter + Launch Price</span><span aria-hidden="true">&#8594;</span></button><p class="form-note">Three quick details and one tap. That is it.</p><div class="form-success" role="status" aria-live="polite" hidden><strong>You are on the list.</strong><span>We will keep you posted as launch gets closer.</span></div></form>
     </section>
 
     <section class="wrap perks" aria-labelledby="perks-title">
-        <p class="section-index">07 / Waitlist updates</p>
+        <p class="section-index">03 / Waitlist updates</p>
         <h2 id="perks-title">What to expect</h2>
         <ul class="perk-list"><li th:each="perk : ${site.perks}" th:text="${perk.title}">Waitlist update</li></ul>
     </section>
-    <p class="wrap last-updated">Last updated: <time datetime="2026-12-08">December 8, 2026</time></p>
+    <section class="wrap" aria-labelledby="reference-title">
+        <p class="section-index">04 / Reference</p>
+        <h2 id="reference-title">Three places to start</h2>
+        <div class="reference-grid">
+            <a href="java-in-30-years/"><span>Timeline</span><strong>Java releases</strong><small>Follow the platform's release history.</small></a>
+            <a href="buzzwords/"><span>Reference</span><strong>Buzzwords</strong><small>Connect Java terms to the mechanisms behind them.</small></a>
+            <a href="answers/"><span>Q&amp;A</span><strong>Answers</strong><small>Read direct answers to Java engineering questions.</small></a>
+        </div>
+    </section>
+
+    <section class="wrap editorial-grid home-author" aria-labelledby="author-title">
+        <div>
+            <p class="section-index">05 / The author</p>
+            <h2 id="author-title">Pradeep Gupta</h2>
+        </div>
+        <div>
+            <p class="serif-copy" th:text="${site.author.bio}">Author bio.</p>
+            <a class="text-link" href="author/">Read about the author</a>
+        </div>
+    </section>
 </main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer>
 <a class="sticky-cta button button-primary" data-umami-event="sticky_join_waitlist" th:href="${site.cta.link}" th:text="${site.cta.nonFormLabel}">Join the waitlist</a>

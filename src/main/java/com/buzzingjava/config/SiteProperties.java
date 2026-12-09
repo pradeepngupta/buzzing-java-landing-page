@@ -10,7 +10,7 @@ public record SiteProperties(
         Flags flags,
         Waitlist waitlist,
         Freebie freebie,
-        List<Credibility> credibility,
+        Credibility credibility,
         List<Teaser> teasers,
         List<Perk> perks,
         Seo seo,
@@ -47,8 +47,10 @@ public record SiteProperties(
 
     public record Freebie(boolean enabled, int quantity, String title, String description) {}
 
-    public record Credibility(String value, String label, boolean show, String date,
-                              String url, String linkedinFollowers, String anchor) {}
+    public record Credibility(boolean showEmployers, List<String> employers, List<Credential> items) {}
+
+    public record Credential(String value, String label, boolean show, String date,
+                             String url, String linkedinFollowers, String anchor) {}
 
     public record Teaser(String number, String title, String description) {}
 
@@ -60,9 +62,11 @@ public record SiteProperties(
 
     public record Faq(String question, String answer) {}
 
-    public record Author(String name, String bio, String photo, Social social) {
+    public record Author(String name, String bio, String photo, Social social, List<Speaking> speaking) {
         public record Social(String linkedin, String x, String github, String substack) {}
     }
+
+    public record Speaking(String group, String topic, String date) {}
 
     public record TimelineItem(String year, String title, String description, String verification) {}
 
