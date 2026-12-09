@@ -17,6 +17,7 @@
 
     <section class="author-section" aria-labelledby="credibility-title">
         <h2 id="credibility-title">Credibility</h2>
+        <!--/* VERIFY: Confirm the Java release range in the author credential before publication. */-->
         <ul class="author-credentials">
             <li th:each="item : ${site.credibility.items}" th:if="${item.show}" th:id="${item.anchor}">
                 <a th:if="${item.url != null}" th:href="${item.url}" th:target="${item.url.startsWith('http') ? '_blank' : '_self'}" th:rel="${item.url.startsWith('http') ? 'noopener' : null}" th:text="${item.value}">Credential</a>
@@ -68,6 +69,7 @@
         <a class="button button-primary" data-umami-event="author_waitlist" href="./#waitlist-form">Join the waitlist</a>
         <p><a data-umami-event="author_substack_secondary" th:href="${site.author.social.substack}" target="_blank" rel="noopener">Read the newsletter on Substack</a></p>
     </section>
+    <th:block th:replace="~{fragments :: newsletterReading('author')}"></th:block>
 </main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer>
 <script src="js/site.js" defer></script>

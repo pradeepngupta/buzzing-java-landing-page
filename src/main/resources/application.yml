@@ -3,6 +3,8 @@ spring:
     name: buzzing-java-landing-page
   thymeleaf:
     cache: false
+  config:
+    import: optional:classpath:content/further-reading.yml
 
 server:
   port: ${PORT:8080}
@@ -113,7 +115,7 @@ buzzing-java:
     og-image-alt: "BuzzingJava — Java and trusted, long-lived software"
     og-image-width: 1200
     og-image-height: 630
-    og-site-name: "Buzzing Java"
+    og-site-name: "BuzzingJava"
     x-name: "@pradeepxgupta"
   organization:
     same-as:
@@ -818,16 +820,3 @@ buzzing-java:
       title: "Production Readiness Checklist for Java Systems"
     - part: "Appendix"
       title: "Upgrade Strategy Without Panic"
-  notes:
-    - title: "Designing for change"
-      url: "https://beyondthestacknow.substack.com"
-      published: ""
-      summary: "Placeholder entry; replace with a Beyond the Stack Now post URL and publish date."
-    - title: "The quiet contracts in Java"
-      url: "https://beyondthestacknow.substack.com"
-      published: ""
-      summary: "Placeholder entry; replace with a Beyond the Stack Now post URL and publish date."
-    - title: "What makes systems endure"
-      url: "https://beyondthestacknow.substack.com"
-      published: ""
-      summary: "Placeholder entry; replace with a Beyond the Stack Now post URL and publish date."

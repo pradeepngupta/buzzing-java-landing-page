@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.buzzingjava.config.SiteProperties;
+import com.buzzingjava.web.FurtherReadingHelper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
@@ -28,6 +29,7 @@ import org.springframework.test.web.servlet.MockMvc;
 class LandingPageApplicationTests {
     @Autowired MockMvc mockMvc;
     @Autowired SiteProperties site;
+    private final FurtherReadingHelper furtherReadingHelper = new FurtherReadingHelper();
 
     @Test
     void reportsApplicationHealth() throws Exception {
@@ -40,7 +42,7 @@ class LandingPageApplicationTests {
     @Test
     void rendersPublicPages() throws Exception {
         for (String path : List.of("/", "/java-in-30-years/", "/buzzwords/",
-                "/answers/", "/book/", "/notes/", "/quiz/", "/sample-chapter-2/",
+                "/answers/", "/book/", "/notes/", "/quiz/",
                 "/author/", "/jeps/", "/java-8-to-25/", "/privacy-policy", "/terms-of-service")) {
             mockMvc.perform(get(path)).andExpect(status().isOk());
         }
@@ -79,6 +81,31 @@ class LandingPageApplicationTests {
                 "jdeprscan --release 25", "JEP 403", "JEP 451",
                 "javax.*", "jakarta.*", "Spring Boot 3")
             .doesNotContain("href=\"java-17/\"", "href=\"java-21/\"", "VERIFY:");
+    }
+
+    @Test
+    void furtherReadingStartsEmptyAndTrackingPreservesExistingQueryAndFragment() {
+        assertThat(site.furtherReading()).isEmpty();
+        assertThat(furtherReadingHelper.forPage(site, "notes")).isEmpty();
+        assertThat(furtherReadingHelper.trackedUrl(
+                "https://beyondthestacknow.substack.com/p/verified-post?ref=archive&utm_source=old#java"))
+            .isEqualTo("https://beyondthestacknow.substack.com/p/verified-post?ref=archive"
+                + "&utm_source=buzzingjava&utm_medium=site&utm_campaign=further-reading#java");
+    }
+
+    @Test
+    void configuredNewsletterArticlesAppearOnNoMoreThanThreePages() {
+        assertThat(site.furtherReading()).allSatisfy(article -> {
+            assertThat(article.title()).isNotBlank();
+            assertThat(article.url()).startsWith("https://");
+            assertThat(article.reason()).isNotBlank();
+            assertThat(article.reason()).doesNotContain("\n", "\r");
+            assertThat(article.pages()).isNotEmpty().hasSizeLessThanOrEqualTo(3);
+        });
+        for (String page : List.of("home", "book", "author", "timeline", "buzzwords",
+                "answers", "jeps", "upgrades", "notes")) {
+            assertThat(furtherReadingHelper.forPage(site, page)).hasSizeLessThanOrEqualTo(3);
+        }
     }
 
     @Test
@@ -127,10 +154,10 @@ class LandingPageApplicationTests {
     }
 
     @Test
-    void samplePreviewRouteIsIndexable() throws Exception {
-        String html = mockMvc.perform(get("/book-preview/")).andExpect(status().isOk())
-            .andReturn().getResponse().getContentAsString();
-        assertThat(html).contains("index, follow", "rel=\"canonical\" href=\"https://buzzingjava.com/book-preview/\"");
+    void samplePreviewRoutesAreDormantUntilFlagIsEnabled() throws Exception {
+        mockMvc.perform(get("/book-preview/")).andExpect(status().isNotFound());
+        mockMvc.perform(get("/book-preview/change-is-the-only-constant/")).andExpect(status().isNotFound());
+        mockMvc.perform(get("/sample-chapter-2/")).andExpect(status().isNotFound());
     }
 
     @Test
@@ -149,12 +176,6 @@ class LandingPageApplicationTests {
                 "rel=\"canonical\" href=\"https://buzzingjava.com/quiz/\"",
                 "https://analytics.buzzingjava.com/script.js");
 
-        String redirect = mockMvc.perform(get("/sample-chapter-2/")).andExpect(status().isOk())
-            .andReturn().getResponse().getContentAsString();
-        assertThat(redirect)
-            .contains("name=\"robots\" content=\"noindex, nofollow\"",
-                "rel=\"canonical\" href=\"https://buzzingjava.com/sample-chapter-2/\"",
-                "https://analytics.buzzingjava.com/script.js");
     }
 
     @Test

@@ -8,7 +8,8 @@
 <body><a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
 <main id="main" class="wrap page-shell"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Notes</span></nav>
 <p class="section-index">Beyond the Stack Now</p><h1>Notes</h1><p class="page-lede">Updates and longer-form writing from Beyond the Stack Now.</p>
-<p><a class="button" th:href="${site.author.social.substack}" target="_blank" rel="noopener" data-umami-event="notes_subscribe">Subscribe on Substack</a></p>
-<section class="notes-list" aria-label="Recent notes"><article th:each="note : ${site.notes}"><h2><a th:href="${note.url}" target="_blank" rel="noopener" th:text="${note.title}">Post title</a></h2><p th:text="${note.summary}">Post summary.</p></article></section>
+<p><a class="text-link" th:href="${site.author.social.substack}" target="_blank" rel="noopener" data-umami-event="notes_substack_secondary">Visit the newsletter on Substack</a></p>
+<th:block th:replace="~{fragments :: newsletterReading('notes')}"></th:block>
+<p><a class="button button-primary" data-umami-event="notes_waitlist" href="./#waitlist-form">Join the project update list</a></p>
 <p class="last-updated">Last updated: <time datetime="2026-12-08">December 8, 2026</time></p></main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer><script src="js/site.js" defer></script></body></html>

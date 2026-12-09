@@ -3,13 +3,13 @@
 ## Done now
 
 - Neutral, premium, responsive white/black/gray design.
-- Shared header, footer, theme toggle, and content templates.
-- Java timeline, buzzword reference, answers, book, and notes pages.
-- Flagged countdown, buy, reveal, sample, and quiz behavior.
+- Shared header, footer, mobile menu, theme toggle, and content templates.
+- Java timeline, buzzword reference, answers, JEPs, Java 8-to-25 upgrade guide, book, author, and notes pages.
+- Publisher, publication-date, buy, title-reveal, sample, and quiz behavior remains gated.
 - Neutral Open Graph image and updated sitemap, robots, llms, and RSS resources.
 - Existing waitlist form markup and API/service code left unchanged.
-- Primary `/book-preview/` route is indexable and included in sitemap and llms.txt.
-- Secondary old sample routes remain unlinked and noindex; they are not exported.
+- `/book-preview/` and secondary sample routes return 404 and are not exported or indexed while `sampleChapterLive` is false.
+- Newsletter further-reading data is an empty structure until verified article titles, URLs, and reasons are supplied.
 
 ## Dormant until flags flip
 
@@ -37,25 +37,31 @@
 - Enable buy links only after approved public offers exist
 - Enable and add the Java quiz
 - Add a live sample chapter
-- Replace placeholder notes entries with real posts and publication dates
+- Add verified newsletter posts with relevant page slugs and one-line reasons
 
 # NEEDS YOUR DECISION
 
+- Provide verified Substack article titles, URLs, one-line reasons, and the pages where each is relevant; `further-reading.yml` is empty until then.
+- Resolve the old “eleven vs ten” discrepancy. The current config and Q&A set contain ten buzzwords; no claim of eleven is published.
+- Confirm the Bengaluru Java User Group speaking date and exact event/topic wording.
 - Old `site.cta.label` remains `"Get the Free Chapter + Launch Price"` because it is also the in-form submit label. Confirm whether you want to replace this old in-form copy, and confirm new copy first.
 - The existing in-form "Launch party interest" field and consent wording remain unchanged. Decide whether they should stay or be changed through a separate approved form change.
 - Confirm whether the Breakpoints of a Career link should remain `https://breakpoints-of-a-career.vercel.app`.
-- Confirm exact LinkedIn follower value and whether `3,800+` is current.
+- Confirm the current LinkedIn follower count if it should be published; no count is currently displayed.
 
 # VERIFY
 
 - `Spoke at Bengaluru Java User Group — Java compact object headers` — past event details and date.
-- `3,800+ LinkedIn followers` — current follower count.
-- `Java 1.3 → 25` — journey label uses no year count.
+- Confirm the author credential's Java release range (`1.3 → 25`).
+- Confirm JDK 28/29 forecast details and the flagged timeline milestones before publication.
+- Confirm Jakarta EE 11's release date and Java SE baseline against the platform specification.
+- Confirm Spring Boot 3's Java 17 baseline and framework migration compatibility for the actual versions in use.
+- Confirm which removed Java EE/CORBA modules affect the target dependency set.
 
 # Assumptions
 
 - Java 30-year timeline dates and descriptions use widely known platform milestones.
 - `2026-12-08` is used only as a review/update date; no publication or launch date is inferred.
-- The first-page and second-page employer placements are plain text only.
+- Employer names remain hidden unless `credibility.showEmployers` is enabled and approved.
 - The existing privacy and terms URLs/content remain at `/privacypolicy/` and `/termsofservice/`.
-- Placeholder note entries point to the Substack profile until exact posts and dates are approved.
+- FAQ structured data is emitted only on a page displaying the corresponding FAQ content.

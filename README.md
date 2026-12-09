@@ -1,6 +1,6 @@
 # BuzzingJava website
 
-BuzzingJava is a static-first Java engineering hub and book-in-progress site. It is authored with Java 21, Spring Boot 3, Thymeleaf, semantic HTML, vanilla CSS, and minimal vanilla JavaScript.
+BuzzingJava is a static-first Java engineering reference and book-in-progress site. It is authored with Java 21, Spring Boot 3, Thymeleaf, semantic HTML, vanilla CSS, and minimal vanilla JavaScript.
 
 ## Run locally
 
@@ -48,9 +48,9 @@ All page content is in `src/main/resources/application.yml`, bound to the typed 
 
 - `cta.mode` supports `waitlist` and is structured for a future `buy` mode; all CTA instances use the shared label and link.
 - The waitlist counter is loaded from the Google Sheet through the cached waitlist count endpoint.
-- Set `freebie.enabled` to true and provide its configured title, description, and quantity to render the optional first-X section. It is disabled by default because the freebie is not decided yet.
-- FAQ visible text and FAQPage JSON-LD are generated from the same `faq` list.
-- The homepage includes one Organization JSON-LD entity with the bird brand mark in `assets/web-app-manifest-512x512.png`. `buzzing-java.organization.same-as` is intentionally empty until official Buzzing Java profile URLs are confirmed; add only profiles owned by the brand, not the author's personal accounts.
+- `freebie.enabled`, `publisherNamed`, `publicationDateShown`, `buyLinksShown`, `bookTitleRevealed`, and `sampleChapterLive` remain false. Do not expose sample pages, title data, Book JSON-LD, dates, or offers before approved copy and the relevant flag.
+- FAQPage JSON-LD must only be emitted on a page that visibly displays the same FAQ entries.
+- Person and WebSite JSON-LD use the public name BuzzingJava. Book JSON-LD is conditional on `flags.bookTitleRevealed`.
 - Launch event schema is controlled by `launch-event.enabled`; unknown location data is intentionally omitted.
 - Local Spring Boot pages use the same-origin API by default. The static export calls the API custom domain when `WAITLIST_API_BASE` is set (the GitHub Actions workflow sets it to `https://api.buzzingjava.com`; Render hosts the service behind that domain).
 - Configure Render's `WAITLIST_ALLOWED_ORIGINS` environment variable with a comma-separated list of allowed site origins. The default allows `https://pradeepngupta.github.io`, `https://buzzingjava.com`, and `https://www.buzzingjava.com`.
@@ -59,8 +59,9 @@ All page content is in `src/main/resources/application.yml`, bound to the typed 
 ## Redesign structure
 
 - Shared Thymeleaf header, footer, theme toggle, waitlist include, and page-shell styles live under `src/main/resources/templates/fragments.html`.
-- Reference pages: `/java-in-30-years/`, `/buzzwords/`, `/answers/`, `/book/`, `/notes/`, plus the existing privacy and terms URLs.
-- `/book-preview/` is a public indexable sample page and is included in the sitemap and `llms.txt`.
+- Reference pages: `/java-in-30-years/`, `/buzzwords/`, `/answers/`, `/jeps/`, `/java-8-to-25/`, `/book/`, `/author/`, and `/notes/`, plus the privacy and terms URLs.
+- `/book-preview/` and its secondary sample routes return 404 and are omitted from static export, sitemap, and `llms.txt` while `flags.sampleChapterLive` is false.
+- `src/main/resources/content/further-reading.yml` is intentionally empty until verified Substack article titles, URLs, one-line reasons, and relevant page slugs are supplied. A page renders no newsletter section without a matching article; an article can name at most three pages and each page displays at most three.
 - The quiz route is present as a noindex placeholder and is omitted from static export while `flags.quizEnabled` is false.
 - Content is configured in `buzzing-java` sections in `application.yml` or can be added as resource data following the same typed model pattern.
 
@@ -74,7 +75,7 @@ All page content is in `src/main/resources/application.yml`, bound to the typed 
 
 ### Adding an Answer
 
-Add an entry to `buzzing-java.answers` in `application.yml` with `slug`, `question`, `answer`, and `expansion`. The `/answers/` template renders the entry, and FAQPage JSON-LD is generated from the same list.
+Add an entry to `buzzing-java.answers` in `application.yml` with `slug`, `question`, `answer`, and `expansion`. The `/answers/` template renders the entry. Do not add FAQPage JSON-LD unless the same FAQ is visible on that page.
 
 ### Feature flags
 
@@ -88,7 +89,9 @@ All flags default to false in `application.yml`:
 - `extraSampleChaptersShown`
 - `quizEnabled`
 
-The reveal is a flag change plus approved copy. Public title reveal content must not be added until `bookTitleRevealed` is true.
+`publisherNamed`, `publicationDateShown`, `buyLinksShown`, `bookTitleRevealed`, and `sampleChapterLive` are false. Public title reveal content must not be added until `bookTitleRevealed` is true. When `sampleChapterLive` is false, sample routes are unavailable and are not exported or indexed.
+
+The existing waitlist form's legacy submit label is intentionally unchanged. It contains old free-chapter/launch-price wording and needs an approved replacement through a separate form-copy decision.
 
 ### Landing-slot UTM convention
 
@@ -108,6 +111,8 @@ The waitlist JavaScript already captures these parameters and includes them in t
 
 ## Architecture and future work
 
-The current flow is `Spring Boot + Thymeleaf -> responsive landing page -> static dist/ export`. The waitlist validates the request, checks the configured Google Sheet email column for duplicates, and appends new signups to the sheet.
+The current flow is `Spring Boot + Thymeleaf -> responsive landing page -> static dist/ export`. Further-reading entries are loaded from `content/further-reading.yml`; add only verified Substack article details and no more than three relevant page slugs per article.
+
+The waitlist validates the request, checks the configured Google Sheet email column for duplicates, and appends new signups to the sheet.
 
 The waitlist API is available at `GET /api/waitlist/count`, which returns the real non-empty email-row count with a 60-second in-memory cache, and `POST /api/waitlist`, which returns `{ "message": "You are on the list!" }` for both new and duplicate signups.

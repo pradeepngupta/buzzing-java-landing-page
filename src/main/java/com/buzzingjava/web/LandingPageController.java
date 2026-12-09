@@ -2,9 +2,11 @@ package com.buzzingjava.web;
 
 import com.buzzingjava.config.SiteProperties;
 import java.io.IOException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.server.ResponseStatusException;
 
 @Controller
 public class LandingPageController {
@@ -24,16 +26,17 @@ public class LandingPageController {
 
     @GetMapping({"/book-preview", "/book-preview/"})
     public String bookPreview(Model model) throws IOException {
+        requireLiveSample();
         PageModel.addTo(model, properties);
-        String headline = "Java’s Enduring Buzz";
-        String description = "Read a chapter preview about why Java buzzwords are engineering contracts that help software last.";
+        String headline = "Java and trusted, long-lived software";
+        String description = "A sample chapter about Java's engineering contracts and the systems built around them.";
         String canonicalUrl = "https://buzzingjava.com/book-preview/";
         model.addAttribute("previewPages", bookPreviewContent.pages());
         model.addAttribute("previewLabel", "SAMPLE CHAPTER / 01");
         model.addAttribute("previewTitle", headline);
-        model.addAttribute("previewDescription", "A two-page preview from <em>Buzzing Java</em>. Turn through the opening pages of the chapter.");
+        model.addAttribute("previewDescription", "A two-page preview from <em>BuzzingJava</em>. Turn through the opening pages of the chapter.");
         model.addAttribute("previewRobots", "index, follow");
-        model.addAttribute("previewSeoTitle", "Buzzing Java: Free Sample Chapter on Why Java Endures");
+        model.addAttribute("previewSeoTitle", "Java and Long-Lived Software | BuzzingJava");
         model.addAttribute("previewSeoDescription", description);
         model.addAttribute("previewCanonicalUrl", canonicalUrl);
         model.addAttribute("previewOgUrl", canonicalUrl);
@@ -43,11 +46,12 @@ public class LandingPageController {
 
     @GetMapping({"/book-preview/change-is-the-only-constant", "/book-preview/change-is-the-only-constant/"})
     public String changeIsTheOnlyConstantPreview(Model model) throws IOException {
+        requireLiveSample();
         PageModel.addTo(model, properties);
         model.addAttribute("previewPages", bookPreviewContent.pages("content/change-is-the-only-constant.md", 22, Integer.MAX_VALUE));
         model.addAttribute("previewLabel", "SAMPLE CHAPTER / 02");
         model.addAttribute("previewTitle", "Change Is the Only Constant");
-        model.addAttribute("previewDescription", "A full sample chapter from <em>Buzzing Java</em>. Turn through the pages of the chapter.");
+        model.addAttribute("previewDescription", "A sample chapter about Java and trusted, long-lived software. Turn through the pages of the chapter.");
         model.addAttribute("previewRobots", "noindex, nofollow");
         model.addAttribute("previewOgUrl", "https://buzzingjava.com/book-preview/change-is-the-only-constant");
         return "book-preview";
@@ -55,20 +59,27 @@ public class LandingPageController {
 
     @GetMapping({"/sample-chapter-2", "/sample-chapter-2/"})
     public String sampleChapterTwoRedirect(Model model) {
+        requireLiveSample();
         PageModel.addTo(model, properties);
         model.addAttribute("pageTitle", "Opening Sample Chapter 2 | Buzzing Java");
-        model.addAttribute("pageDescription", "Open the second free sample chapter from Buzzing Java, a book about durable software and Java engineering principles.");
+        model.addAttribute("pageDescription", "Open a sample chapter from BuzzingJava about durable software and Java engineering principles.");
         model.addAttribute("pageRobots", "noindex, nofollow");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/sample-chapter-2/");
         model.addAttribute("redirectTarget", "/book-preview/change-is-the-only-constant");
         return "sample-chapter-2-redirect";
     }
 
+    private void requireLiveSample() {
+        if (!properties.flags().sampleChapterLive()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+    }
+
     @GetMapping({"/privacy-policy", "/privacy-policy/", "/privacypolicy", "/privacypolicy/"})
     public String privacyPolicy(Model model) {
         PageModel.addTo(model, properties);
         model.addAttribute("pageTitle", "Privacy Policy | BuzzingJava");
-        model.addAttribute("pageDescription", "Learn what information the Buzzing Java waitlist collects, how it is used and shared, how long it is retained, and how to request correction or deletion.");
+        model.addAttribute("pageDescription", "Learn what information the BuzzingJava waitlist collects, how it is used and shared, how long it is retained, and how to request correction or deletion.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/privacypolicy/");
         return "privacy-policy";
     }
@@ -77,7 +88,7 @@ public class LandingPageController {
     public String termsOfService(Model model) {
         PageModel.addTo(model, properties);
         model.addAttribute("pageTitle", "Terms of Service | BuzzingJava");
-        model.addAttribute("pageDescription", "Review the terms for the Buzzing Java website and waitlist, including email consent, early access, site content, and how terms may change before joining.");
+        model.addAttribute("pageDescription", "Review the terms for the BuzzingJava website and project waitlist, including email consent, site content, and how terms may change.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/termsofservice/");
         return "terms-of-service";
     }

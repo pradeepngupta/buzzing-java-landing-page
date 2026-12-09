@@ -29,8 +29,8 @@ public record SiteProperties(
         List<Buzzword> buzzwords,
         List<Answer> answers,
         List<JepGroup> jepGroups,
+        List<FurtherReading> furtherReading,
         List<Chapter> chapters,
-        List<Note> notes,
         LandingSlots landingSlots) {
 
     public record Book(String title, String subtitle, String author, String launchDate,
@@ -98,7 +98,7 @@ public record SiteProperties(
 
     public record Chapter(String title, String part) {}
 
-    public record Note(String title, String url, String published, String summary) {}
+    public record FurtherReading(String title, String url, String reason, List<String> pages) {}
 
     public record LandingSlots(boolean shortLinksEnabled, boolean quizPlaceholderEnabled) {}
     

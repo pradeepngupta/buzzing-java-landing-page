@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 
 public final class PageModel {
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final FurtherReadingHelper FURTHER_READING_HELPER = new FurtherReadingHelper();
     private static final String ORGANIZATION_ID = "https://buzzingjava.com/#organization";
     private static final String ORGANIZATION_LOGO = "https://buzzingjava.com/assets/web-app-manifest-512x512.png";
     public static final String JAVA_TIMELINE_LEDE =
@@ -24,6 +25,7 @@ public final class PageModel {
 
     public static void addTo(Model model, SiteProperties site) {
         model.addAttribute("site", site);
+        model.addAttribute("furtherReadingHelper", FURTHER_READING_HELPER);
         model.addAttribute("assetBasePath", site.seo().basePath());
         model.addAttribute("organizationJson", organizationJson(site));
         model.addAttribute("bookJson", bookJson(site));

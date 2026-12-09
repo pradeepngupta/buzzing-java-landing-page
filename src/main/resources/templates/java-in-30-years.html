@@ -130,6 +130,7 @@
   <a href="jeps/">Recent JEPs: what is new in the JDK</a>
   <a href="java-8-to-25/">How to upgrade Java safely</a>
 </nav>
+<th:block th:replace="~{fragments :: newsletterReading('timeline')}"></th:block>
 <p class="last-updated">Updates every March and September. Last verified: <time th:datetime="${site.timelineLastVerified}" th:text="${lastVerifiedDisplay}">December 8, 2026</time>.</p>
 <section class="timeline-cta timeline-cta-end" aria-label="Project updates">
   <p>Get occasional updates as the Java reference library and book develop.</p>

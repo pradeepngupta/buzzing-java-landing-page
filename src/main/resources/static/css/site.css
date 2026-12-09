@@ -162,6 +162,11 @@ legend span,summary span{margin-left:.3rem;color:var(--muted);font-weight:400}
 .jep-entry p{max-width:78ch;margin:.4rem 0}
 .jep-meta{color:var(--muted);font-size:.78rem}
 .upgrade-jump p{max-width:78ch}
+.newsletter-reading{max-width:68ch;margin:3rem 0;padding-top:1.5rem;border-top:1px solid var(--line)}
+.newsletter-reading h2{font-size:1.8rem}
+.newsletter-reading ul{padding-left:1.2rem}
+.newsletter-reading li{margin:.75rem 0}
+.newsletter-reading li p{margin:.2rem 0;color:var(--muted);font-size:.9rem}
 .timeline time{color:var(--muted);font-size:.78rem;font-weight:800}
 .timeline h2{margin-bottom:.35rem;font-size:1.7rem}
 .timeline p{max-width:68ch;margin:0}

@@ -73,6 +73,21 @@
     </button>
 </header>
 
+<th:block th:fragment="newsletterReading(pageSlug)"
+          th:with="items=${furtherReadingHelper.forPage(site, pageSlug)}">
+    <section class="newsletter-reading" aria-labelledby="newsletter-reading-title" th:if="${!items.isEmpty()}">
+        <p class="section-index">Further reading</p>
+        <h2 id="newsletter-reading-title">From the newsletter</h2>
+        <ul>
+            <li th:each="article : ${items}">
+                <a th:href="${furtherReadingHelper.trackedUrl(article.url)}"
+                   target="_blank" rel="noopener" th:text="${article.title}">Newsletter article</a>
+                <p th:text="${article.reason}">Why this article is relevant.</p>
+            </li>
+        </ul>
+    </section>
+</th:block>
+
 <footer th:fragment="footer" class="footer wrap">
     <div>
         <a class="wordmark" href="./" th:href="${assetBasePath}">BuzzingJava</a>

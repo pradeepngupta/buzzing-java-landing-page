@@ -38,7 +38,7 @@ class StaticSiteExporterTests {
         assertThat(Files.exists(Path.of("dist/jeps/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/java-8-to-25/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/notes/index.html"))).isTrue();
-        assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isTrue();
+        assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isFalse();
         assertThat(Files.exists(Path.of("dist/privacypolicy/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/termsofservice/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/feed.xml"))).isTrue();
@@ -60,7 +60,8 @@ class StaticSiteExporterTests {
             .contains("The plan changed:", "book/#what-changed", "href=\"author/\"")
             .doesNotContain("IBM →", "Cisco", "JPMorgan Chase",
                 "Sun Certified Java Programmer", "Spoke at Bengaluru Java User Group",
-                "3,800+ LinkedIn followers", "countdown", "FAQPage");
+                "3,800+ LinkedIn followers", "countdown", "FAQPage",
+                "Java’s Enduring Buzz", "Free Sample Chapter");
         assertThat(structuredData(homepage))
             .anyMatch(node -> node.path("@type").asText().equals("Person"))
             .anyMatch(node -> node.path("@type").asText().equals("WebSite"))
@@ -211,34 +212,29 @@ class StaticSiteExporterTests {
                 "https://buzzingjava.com/book/",
                 "https://buzzingjava.com/jeps/",
                 "https://buzzingjava.com/java-8-to-25/",
-                "https://buzzingjava.com/notes/",
-                "https://buzzingjava.com/book-preview/")
+                "https://buzzingjava.com/notes/")
             .doesNotContain("change-is-the-only-constant", "sample-chapter");
-        String preview = Files.readString(Path.of("dist/book-preview/index.html"));
-        assertThat(preview)
-            .contains("name=\"robots\" content=\"index, follow\"",
-                "rel=\"canonical\" href=\"https://buzzingjava.com/book-preview/\"",
-                "https://analytics.buzzingjava.com/script.js");
         String privacy = Files.readString(Path.of("dist/privacypolicy/index.html"));
         String terms = Files.readString(Path.of("dist/termsofservice/index.html"));
         assertThat(privacy)
             .contains("how it is used and shared, how long it is retained",
                 "https://analytics.buzzingjava.com/script.js");
         assertThat(terms)
-            .contains("including email consent, early access, site content",
+            .contains("including email consent, site content",
                 "https://analytics.buzzingjava.com/script.js");
         assertThat(Files.readString(Path.of("dist/css/site.css")))
             .contains(".timeline-page{width:min(1440px,calc(100% - 2.5rem))}")
             .contains(".timeline-entry{position:relative;padding:1.5rem 0 1.75rem;border-bottom:1px solid var(--line)}")
             .doesNotContain(".timeline-entry{position:relative;padding:1.5rem 0 1.75rem;border-bottom:1px solid var(--line);max-width:68ch}");
         assertThat(Files.exists(Path.of("dist/sample-chapter-2/index.html"))).isFalse();
+        assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isFalse();
 
         String llms = Files.readString(Path.of("dist/llms.txt"));
         assertThat(llms).contains("# BuzzingJava",
                 "https://buzzingjava.com/jeps/",
-                "https://buzzingjava.com/java-8-to-25/",
-                "https://buzzingjava.com/book-preview/")
-            .doesNotContain("The Hidden Reason");
+                "https://buzzingjava.com/java-8-to-25/")
+            .doesNotContain("The Hidden Reason", "book-preview", "Enduring Buzz");
+        assertThat(homepage).doesNotContain("newsletter-reading", "Designing for change");
     }
 
     @Test

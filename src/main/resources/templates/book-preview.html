@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:with="headTitle=${previewSeoTitle ?: previewTitle + ' | Buzzing Java'}, headDescription=${previewSeoDescription ?: 'Read a sample chapter from Buzzing Java in an interactive book preview.'}, headRobots=${previewRobots ?: 'index, follow'}">
+<head th:with="headTitle=${previewSeoTitle ?: previewTitle + ' | BuzzingJava'}, headDescription=${previewSeoDescription ?: 'Read a sample chapter from BuzzingJava in an interactive book preview.'}, headRobots=${previewRobots ?: 'index, follow'}">
     <th:block th:replace="~{fragments :: commonHead(${headTitle}, ${headDescription}, ${previewCanonicalUrl}, ${previewOgUrl}, ${headRobots}, 'article')}"></th:block>
     <meta name="apple-mobile-web-app-title" content="buzzingjava.com">
     <script type="application/ld+json" th:if="${articleJson != null and !#strings.isEmpty(articleJson)}" th:utext="${articleJson}"></script>
@@ -9,10 +9,10 @@
 <header class="masthead"><a class="wordmark" href="./" aria-label="BuzzingJava home"><span>BuzzingJava</span></a><span class="edition">Java and trusted, long-lived software</span></header>
 <main class="preview-page wrap" aria-labelledby="preview-title">
     <div class="preview-intro">
-        <a class="button preview-back" th:href="${(assetBasePath ?: '/') + '#waitlist'}"><span aria-hidden="true">←</span> Back to Buzzing Java</a>
+        <a class="button preview-back" th:href="${(assetBasePath ?: '/') + '#waitlist'}"><span aria-hidden="true">←</span> Back to BuzzingJava</a>
         <p class="section-index" th:text="${previewLabel}">SAMPLE CHAPTER / 01</p>
-        <h1 id="preview-title" th:text="${previewTitle}">Java’s Enduring Buzz</h1>
-        <p th:utext="${previewDescription}">A two-page preview from <em>Buzzing Java</em>. Turn through the opening pages of the chapter.</p>
+        <h1 id="preview-title" th:text="${previewTitle}">Java and trusted, long-lived software</h1>
+        <p th:utext="${previewDescription}">A two-page preview from <em>BuzzingJava</em>. Turn through the opening pages of the chapter.</p>
     </div>
     <section class="preview-reader" data-book-reader tabindex="0" aria-label="Book preview. Use the previous and next buttons or the left and right arrow keys to turn pages.">
         <div class="reader-stage">

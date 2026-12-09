@@ -1,0 +1,4 @@
+# Entry shape: title (string), url (string), reason (one line), pages (1-3 slugs).
+# Page slugs: home, book, author, timeline, buzzwords, answers, jeps, upgrades, notes.
+buzzing-java:
+  further-reading: []
