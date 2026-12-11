@@ -21,6 +21,7 @@
 
   <section th:each="group : ${site.jepGroups}" class="jep-group" th:id="|buzzword-${group.slug}|">
     <h2 th:text="${group.buzzword}">Buzzword</h2>
+    <p th:if="${group.entries.isEmpty()}">No recent JEP maps here.</p>
     <article th:each="jep : ${group.entries}" class="jep-entry">
       <h3><a th:href="|https://openjdk.org/jeps/${jep.number}|" target="_blank" rel="noopener" th:text="|JEP ${jep.number}: ${jep.name}|">JEP title</a></h3>
       <p class="jep-meta" th:text="|JDK ${jep.jdkVersion} · ${jep.status}|">JDK version · status</p>
@@ -51,7 +52,7 @@
   <th:block th:replace="~{fragments :: newsletterReading('jeps')}"></th:block>
   <section class="timeline-cta" aria-label="Project updates">
     <p>Want occasional updates on Java and long-lived software?</p>
-    <a class="button button-primary" data-umami-event="jeps_waitlist" href="./#waitlist-form">Join the project update list</a>
+    <a class="button button-primary" data-umami-event="jeps_waitlist" href="./#waitlist-form">Join the waitlist</a>
   </section>
 </main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer>

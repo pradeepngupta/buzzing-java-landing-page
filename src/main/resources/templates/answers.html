@@ -3,11 +3,13 @@
 <head>
 <th:block th:replace="~{fragments :: commonHead(${pageTitle}, ${pageDescription}, ${canonicalUrl}, ${canonicalUrl}, 'index, follow', 'website')}"></th:block>
 <script type="application/ld+json" th:utext="${personJson}"></script><script type="application/ld+json" th:utext="${websiteJson}"></script><script type="application/ld+json" th:utext="${breadcrumbJson}"></script>
+<script type="application/ld+json" th:utext="${faqJson}"></script>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
 <main id="main" class="wrap page-shell"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Answers</span></nav>
-<p class="section-index">Answers</p><h1>Java questions, answered directly</h1><p class="page-lede">Short, self-contained answers first, with a little context after them.</p>
-<section class="answer-list" aria-label="Java answers"><article th:each="item : ${site.answers}" th:id="${item.slug}" th:attr="data-buzzword=${item.buzzwordSlug != null ? item.buzzwordSlug : null}"><h2 th:text="${item.question}">Question</h2><p class="answer-first" th:text="${item.answer}">Answer.</p><p th:text="${item.expansion}">Expansion.</p><a th:if="${item.buzzwordSlug != null}" class="buzzword-back-link" data-buzzword-backlink hidden><span aria-hidden="true">←</span> Back to <span th:text="${item.buzzwordTitle}">Buzzword</span></a></article></section>
+<p class="section-index">Answers</p><h1>Java questions, answered directly</h1><p class="page-lede">Fourteen answers about Java compatibility, JDK behavior, and upgrade checks from Java 8 to 25.</p>
+<nav class="answers-jump" aria-label="Jump to an answer"><a th:each="item : ${site.answers}" th:href="|/answers/#${item.slug}|" th:text="${item.question}">Question</a></nav>
+<section class="answer-list" aria-label="Java answers"><article th:each="item : ${site.answers}" th:id="${item.slug}" th:attr="data-buzzword=${item.buzzwordSlug != null ? item.buzzwordSlug : null}"><h2 th:text="${item.question}">Question</h2><a class="answer-copy-link" th:href="|/answers/#${item.slug}|" data-copy-link>Copy link</a><p class="answer-first" th:text="${item.answer}">Answer.</p><p th:text="${item.expansion}">Expansion.</p><p class="answer-related">Related: <a th:href="${item.relatedUrl}" th:text="${item.relatedLabel}">Reference</a></p><a th:if="${item.buzzwordSlug != null}" class="buzzword-back-link" data-buzzword-backlink hidden><span aria-hidden="true">←</span> Back to <span th:text="${item.buzzwordTitle}">Buzzword</span></a></article></section>
 <th:block th:replace="~{fragments :: newsletterReading('answers')}"></th:block>
-<p class="last-updated">Last updated: <time datetime="2026-12-08">December 8, 2026</time></p></main>
+<p class="last-updated">Last updated: <time th:datetime="${lastUpdatedIso}" th:text="${lastUpdatedDisplay}">December 8, 2026</time></p></main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer><script src="js/site.js" defer></script></body></html>

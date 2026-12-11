@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:replace="~{fragments :: commonHead(${pageTitle}, ${pageDescription}, ${canonicalUrl}, ${canonicalUrl}, 'index, follow', 'article')}"></th:block>
+<script type="application/ld+json" th:utext="${personJson}"></script>
+<script type="application/ld+json" th:utext="${websiteJson}"></script>
+<script type="application/ld+json" th:utext="${techArticleJson}"></script>
+<script type="application/ld+json" th:utext="${breadcrumbJson}"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: header}" class="masthead"></header>
+<main id="main" class="wrap page-shell">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><a href="java-in-30-years/">Timeline</a><span>/</span><span aria-current="page">Java editions</span></nav>
+  <p class="section-index">Java platform histories</p>
+  <h1>Java EE, Jakarta EE and Java ME: release history</h1>
+  <p class="page-lede">Release dates, Java SE baselines, and specification changes for Java EE, Jakarta EE, and Java ME.</p>
+  <p><a href="java-in-30-years/">Return to the Java SE timeline.</a></p>
+  <section class="edition-history" aria-labelledby="java-ee-title">
+    <h2 id="java-ee-title">Java EE and Jakarta EE</h2>
+    <p class="edition-transition">
+      <a href="https://blogs.eclipse.org/post/mike-milinkovich/java-ee-moves-eclipse-foundation" target="_blank" rel="noopener">Oracle announced the transfer of Java EE to the Eclipse Foundation in 2017</a>; that announcement preceded the completed transfer.
+      <a href="https://projects.eclipse.org/projects/ee4j" target="_blank" rel="noopener">The EE4J project used Java EE 8 as its baseline</a>.
+      <a href="https://projects.eclipse.org/projects/ee4j.jakartaee-platform/releases/9" target="_blank" rel="noopener">Jakarta EE 9 was released in November 2020</a> and changed platform API packages from <code>javax.*</code> to <code>jakarta.*</code>.
+    </p>
+    <div class="table-overflow">
+      <table class="lts-table edition-table">
+        <caption>Java EE and Jakarta EE releases, Java SE baselines, and listed platform changes</caption>
+        <thead><tr><th scope="col">Platform version</th><th scope="col">Release date</th><th scope="col">Minimum Java SE</th><th scope="col">Key changes and features</th></tr></thead>
+        <tbody>
+          <tr th:each="release : ${site.javaEeReleases}">
+            <th scope="row" th:text="${release.version}">Java EE</th>
+            <td th:text="${release.releaseDate}">Release date</td>
+            <td th:text="${release.minimumJavaSe}">Java SE</td>
+            <td th:text="${release.notable}">Notable changes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="edition-history" aria-labelledby="java-me-title">
+    <h2 id="java-me-title">Java ME</h2>
+    <div class="table-overflow">
+      <table class="lts-table edition-table">
+        <caption>Java ME specification milestones and listed changes</caption>
+        <thead><tr><th scope="col">Specification</th><th scope="col">JCP final date</th><th scope="col">Notable change</th></tr></thead>
+        <tbody>
+          <tr th:each="release : ${site.javaMeReleases}">
+            <th scope="row" th:text="${release.specification}">Java ME specification</th>
+            <td th:text="${release.finalDate}">Final date</td>
+            <td th:text="${release.notable}">Notable change</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="sources-block" aria-labelledby="edition-sources-title">
+    <details>
+      <summary id="edition-sources-title">Primary sources</summary>
+      <h3>Java EE, Jakarta EE, and Java ME specifications</h3>
+      <ul><li th:each="source : ${site.timelineSources.?[category == 'Java EE, Jakarta EE, and Java ME']}"><a th:href="${source.url}" target="_blank" rel="noopener" th:text="${source.label}">Specification source</a></li></ul>
+    </details>
+  </section>
+  <p class="last-updated">Last updated: <time th:datetime="${lastUpdatedIso}" th:text="${lastUpdatedDisplay}">December 11, 2026</time></p>
+</main>
+<footer th:replace="~{fragments :: footer}" class="footer wrap"></footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

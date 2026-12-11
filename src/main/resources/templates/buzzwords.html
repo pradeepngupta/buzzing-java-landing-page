@@ -6,8 +6,8 @@
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
 <main id="main" class="wrap page-shell"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Buzzwords</span></nav>
-<p class="section-index">Reference</p><h1>Java Buzzwords</h1><p class="page-lede">Ten short explanations, written to connect terminology to engineering decisions.</p>
+<p class="section-index">Reference</p><h1>Java Buzzwords</h1><p class="page-lede">Ten Java terms, grouped with the language and runtime behaviors each term describes.</p>
 <div class="buzzword-list"><article th:each="item : ${site.buzzwords}" th:id="${item.slug}"><h2 th:text="${item.title}">Buzzword</h2><p th:text="${item.shortAnswer}">Explanation.</p><a th:href="|../answers/#${item.answerSlug}|">View details<span class="visually-hidden" th:text="| about ${item.title}|"> about this buzzword</span></a></article></div>
 <th:block th:replace="~{fragments :: newsletterReading('buzzwords')}"></th:block>
-<p class="last-updated">Last updated: <time datetime="2026-12-08">December 8, 2026</time></p></main>
+<p class="last-updated">Last updated: <time th:datetime="${lastUpdatedIso}" th:text="${lastUpdatedDisplay}">December 8, 2026</time></p></main>
 <footer th:replace="~{fragments :: footer}" class="footer wrap"></footer><script src="js/site.js" defer></script></body></html>
