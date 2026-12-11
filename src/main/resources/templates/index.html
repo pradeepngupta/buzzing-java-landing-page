@@ -14,19 +14,25 @@
         <div class="hero-copy">
             <p class="eyebrow">Java and trusted, long-lived software</p>
             <h1 id="hero-title">Java upgrades preserve many contracts. Removed APIs still need a plan.</h1>
-            <p class="hero-lede">A field guide to Java's release history, behavior changes, and the checks teams need before upgrading.</p>
+            <p>BuzzingJava is a reference library on Java, and the home of a book in progress about trusted, long-lived software.</p>
+            <p class="hero-lede">From Java 8 to 25, check removed APIs, runtime defaults, and dependencies at each LTS jump.</p>
             <a class="button button-primary" data-umami-event="hero_join_waitlist" th:href="${site.cta.link}" th:text="${site.cta.nonFormLabel}">Join the waitlist</a>
         </div>
     </section>
 
     <section class="wrap editorial-grid home-thesis" aria-labelledby="thesis-title">
         <div>
-            <p class="section-index">01 / The thesis</p>
-            <h2 id="thesis-title">Compatibility is an engineering choice.</h2>
+            <p class="section-index">The thesis</p>
+            <h2 id="thesis-title">Java 11 removed modules; Java 17 strongly encapsulates JDK internals.</h2>
         </div>
         <p class="serif-copy">From Java 8 to 25, supported APIs and class files carry old systems forward. A migration still needs checks for removed modules, dependencies, and runtime defaults.</p>
     </section>
 
+    <section class="wrap perks" aria-labelledby="perks-title">
+        <p class="section-index">Waitlist updates</p>
+        <h2 id="perks-title">What to expect</h2>
+        <ul class="perk-list"><li th:each="perk : ${site.perks}" th:text="${perk.title}">Waitlist update</li></ul>
+    </section>
     <section class="waitlist-section wrap" id="waitlist" aria-labelledby="waitlist-title">
         <div class="waitlist-intro">
             <p class="section-index">02 / Stay in touch</p>
@@ -35,25 +41,21 @@
         </div>
         <form id="waitlist-form" novalidate><div class="form-row"><div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><small class="error" data-error-for="name"></small></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><small class="error" data-error-for="email"></small></div></div><fieldset><legend>Launch party interest <span>Choose one</span></legend><div class="choice-grid"><label th:each="option : ${site.waitlist.partyOptions}"><input type="radio" name="party" th:value="${option}" required><span th:text="${option}">Online</span></label></div><small class="error" data-error-for="party"></small></fieldset><details class="expectations"><summary>What are you hoping to find inside? <span>Optional</span></summary><div class="pill-grid"><label th:each="expectation : ${site.waitlist.expectations}"><input type="checkbox" name="expectations" th:value="${expectation}" data-expectation><span th:text="${expectation}">Java's relevance in the age of AI</span></label></div><input class="other-input" id="other-expectation" name="otherExpectation" placeholder="Tell us what you have in mind" hidden></details><div class="consent-field"><label for="privacy-consent"><input id="privacy-consent" name="privacyConsent" type="checkbox" required><span>I agree to receive updates about Buzzing Java. <a href="privacypolicy/">Privacy Policy</a> and <a href="termsofservice/">Terms of Service</a></span></label><small class="error" data-error-for="privacy-consent"></small></div><button class="button button-primary form-submit" data-umami-event="form-submit" type="submit"><span th:text="${site.cta.label}">Get the Free Chapter + Launch Price</span><span aria-hidden="true">&#8594;</span></button><p class="form-note">Three quick details and one tap. That is it.</p><div class="form-success" role="status" aria-live="polite" hidden><strong>You are on the list.</strong><span>We will keep you posted as launch gets closer.</span></div></form>
     </section>
-
-    <section class="wrap perks" aria-labelledby="perks-title">
-        <p class="section-index">03 / Waitlist updates</p>
-        <h2 id="perks-title">What to expect</h2>
-        <ul class="perk-list"><li th:each="perk : ${site.perks}" th:text="${perk.title}">Waitlist update</li></ul>
-    </section>
     <section class="wrap" aria-labelledby="reference-title">
-        <p class="section-index">04 / Reference</p>
-        <h2 id="reference-title">Three places to start</h2>
+        <p class="section-index">Reference</p>
+        <h2 id="reference-title">Five reference pages</h2>
         <div class="reference-grid">
-            <a href="java-in-30-years/"><span>Timeline</span><strong>Java releases</strong><small>Follow the platform's release history.</small></a>
-            <a href="buzzwords/"><span>Reference</span><strong>Buzzwords</strong><small>Connect Java terms to the mechanisms behind them.</small></a>
-            <a href="answers/"><span>Q&amp;A</span><strong>Answers</strong><small>Read direct answers to Java engineering questions.</small></a>
+            <a href="java-in-30-years/"><span>Timeline</span><strong>Java releases</strong><small>Compare Oracle's LTS dates and each release's platform changes.</small></a>
+            <a href="buzzwords/"><span>Reference</span><strong>Buzzwords</strong><small>Connect ten Java terms to language and runtime behavior.</small></a>
+            <a href="answers/"><span>Answers</span><strong>Answers</strong><small>Read 14 answers about Java compatibility and runtime behavior.</small></a>
+            <a href="jeps/"><span>JEPs</span><strong>JEPs</strong><small>Check JEP status and JDK versions for platform changes.</small></a>
+            <a href="java-8-to-25/"><span>Upgrade guide</span><strong>Java 8 to 25</strong><small>Check the four LTS jumps from Java 8 to 25.</small></a>
         </div>
     </section>
 
     <section class="wrap editorial-grid home-author" aria-labelledby="author-title">
         <div>
-            <p class="section-index">05 / The author</p>
+            <p class="section-index">The author</p>
             <h2 id="author-title">Pradeep Gupta</h2>
         </div>
         <div>

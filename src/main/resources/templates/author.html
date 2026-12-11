@@ -14,6 +14,7 @@
     <p class="section-index">Author</p>
     <h1>Pradeep Gupta</h1>
     <p class="page-lede" th:text="${site.author.bio}">A Java architect and author working on high-stakes systems in financial services.</p>
+    <img class="author-photo" th:src="|${assetBasePath}${site.author.photo}|" alt="Portrait of Pradeep Gupta" width="683" height="911">
 
     <section class="author-section author-credibility" aria-labelledby="credibility-title">
         <h2 id="credibility-title">Credibility</h2>
@@ -22,7 +23,7 @@
             <li th:each="item : ${site.credibility.items}" th:if="${item.show}" th:id="${item.anchor}">
                 <a th:if="${item.url != null}" th:href="${item.url}" th:target="${item.url.startsWith('http') ? '_blank' : '_self'}" th:rel="${item.url.startsWith('http') ? 'noopener' : null}" th:text="${item.value}">Credential</a>
                 <span th:unless="${item.url != null}" th:text="${item.value}">Credential</span>
-                <span class="credential-detail" th:text="${item.label}">Detail</span>
+                <span class="credential-detail" th:if="${item.label != null and !#strings.isEmpty(item.label)}" th:text="${item.label}">Detail</span>
             </li>
         </ul>
         <section class="employer-credibility" th:if="${site.credibility.showEmployers}" aria-labelledby="employers-title">
@@ -41,8 +42,8 @@
                 </header>
                 <p><strong>Past event:</strong> <span th:text="${event.topic}">Talk title</span></p>
                 <p><strong>Host:</strong> <span th:text="${event.host}">Andersen IT Community with Bangalore Java User Group</span></p>
-                <p><strong>Venue:</strong> <span th:text="${event.venue}">Bengaluru venue</span></p>
-                <a data-umami-event="author_talk_youtube" href="https://www.youtube.com/watch?v=4IC2NoLKD6Y" target="_blank" rel="noopener">Watch the talk on YouTube</a>
+                <p><strong>Location:</strong> <span th:text="${event.city}">Bengaluru</span></p>
+                <a data-umami-event="author_talk_youtube" th:href="${event.videoUrl}" target="_blank" rel="noopener">Watch the talk on YouTube</a>
             </article>
         </section>
 
@@ -50,12 +51,11 @@
             <h2 id="writing-title">Writing</h2>
             <ul class="author-writing">
                 <li><a th:href="${site.author.social.linkedin}" target="_blank" rel="noopener">Writing on LinkedIn</a></li>
-                <li><a href="https://beyondthestacknow.substack.com" target="_blank" rel="noopener">Beyond the Stack Now on Substack</a></li>
-                <li><a href="https://breakpoints-of-a-career.vercel.app" target="_blank" rel="noopener">Ebook: Breakpoints of a Career</a></li>
+                <li><a th:href="${site.author.newsletterUrl}" target="_blank" rel="noopener">Beyond the Stack Now on Substack</a></li>
             </ul>
         </section>
     </section>
-    <p class="author-views">Views are my own.</p>
+    <p class="author-views">Views expressed are the author's own.</p>
 
     <nav class="author-social-grid" aria-label="Social contacts">
         <a th:href="${site.author.social.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
