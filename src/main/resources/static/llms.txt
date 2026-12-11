@@ -6,6 +6,7 @@
 
 - [Homepage](https://buzzingjava.com/)
 - [Java in 30 Years](https://buzzingjava.com/java-in-30-years/)
+- [Java EE, Jakarta EE and Java ME release history](https://buzzingjava.com/java-editions/)
 - [Buzzwords](https://buzzingjava.com/buzzwords/)
 - [Answers](https://buzzingjava.com/answers/)
 - [Recent JEPs](https://buzzingjava.com/jeps/)

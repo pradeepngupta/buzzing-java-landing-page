@@ -1,6 +1,7 @@
 package com.buzzingjava.config;
 
 import java.util.List;
+import java.util.Map;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "buzzing-java")
@@ -11,15 +12,15 @@ public record SiteProperties(
         Waitlist waitlist,
         Freebie freebie,
         Credibility credibility,
-        List<Teaser> teasers,
         List<Perk> perks,
         Seo seo,
         Organization organization,
-        List<Faq> faq,
         LaunchEvent launchEvent,
         String apiBase,
         Author author,
         String timelineLastVerified,
+        String upgradeGuideLastVerified,
+        Map<String, String> pageLastModified,
         List<TimelineItem> timeline,
         List<TimelineSection> timelineSections,
         List<LtsRelease> ltsReleases,
@@ -53,22 +54,19 @@ public record SiteProperties(
     public record Credential(String value, String label, boolean show, String date,
                              String url, String linkedinFollowers, String anchor) {}
 
-    public record Teaser(String number, String title, String description) {}
-
     public record Perk(String title, String description) {}
 
     public record Seo(String title, String description, String canonicalUrl, String ogUrl, String basePath, String ogImage, String ogSiteName, String ogImageType, String ogImageAlt, int ogImageWidth, int ogImageHeight, String xName) {}
 
     public record Organization(List<String> sameAs) {}
 
-    public record Faq(String question, String answer) {}
-
-    public record Author(String name, String bio, String photo, Social social, List<Speaking> speaking) {
+    public record Author(String name, String bio, String photo, Social social,
+                         String newsletterUrl, List<Speaking> speaking) {
         public record Social(String linkedin, String x, String github, String substack) {}
     }
 
     public record Speaking(String group, String topic, String host, String date,
-                           String dateLabel, String venue) {}
+                           String dateLabel, String venue, String city, String videoUrl) {}
 
     public record TimelineItem(String year, String title, String description, String verification) {}
 
@@ -85,19 +83,20 @@ public record SiteProperties(
 
     public record JavaMeRelease(String specification, String finalDate, String notable) {}
 
-    public record TimelineSource(String label, String url) {}
+    public record TimelineSource(String label, String url, String category) {}
 
     public record Buzzword(String slug, String title, String shortAnswer, String answerSlug) {}
 
     public record Answer(String slug, String buzzwordSlug, String buzzwordTitle,
-                         String question, String answer, String expansion) {}
+                         String question, String answer, String expansion,
+                         String relatedUrl, String relatedLabel) {}
 
     public record JepGroup(String buzzword, String slug, List<Jep> entries) {}
 
     public record Jep(String number, String name, String jdkVersion, String status,
                       String stable, String change, String verify) {}
 
-    public record Chapter(String title, String part) {}
+    public record Chapter(String number, String part, String appendix, String title) {}
 
     public record FurtherReading(String title, String url, String reason, List<String> pages) {}
 

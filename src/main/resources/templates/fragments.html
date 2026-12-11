@@ -56,14 +56,15 @@
         </summary>
         <nav class="primary-nav" aria-label="Primary navigation">
             <a href="book/">Book</a>
-            <a href="answers/">FAQs</a>
+            <a href="answers/">Answers</a>
             <details class="reference-menu">
                 <summary>Reference</summary>
                 <div class="reference-links">
-                    <a href="java-in-30-years/">Java Timeline</a>
+                    <a href="java-in-30-years/">Timeline</a>
                     <a href="buzzwords/">Buzzwords</a>
                     <a href="jeps/">JEPs</a>
-                    <a href="java-8-to-25/">Upgrades</a>
+                    <a href="java-8-to-25/">Upgrade guide</a>
+                    <a href="java-editions/">Java editions</a>
                 </div>
             </details>
             <a href="notes/">Notes</a>
@@ -96,42 +97,35 @@
         <a class="wordmark" href="./" th:href="${assetBasePath}">BuzzingJava</a>
         <p>Java and trusted, long-lived software.</p>
     </div>
-    <nav aria-label="Footer navigation">
-        <table class="footer-link-table">
-            <tbody>
-            <tr>
-                <td>
-                    <ul>
-                        <li><a href="book/">The Book</a></li>
-                        <li><a href="answers/">FAQs</a></li>
-                    </ul>
-                </td>
-                <td>
-                    <ul>
-                        <li><a href="author/">Author</a></li>
-                        <li><a href="notes/">Notes</a></li>
-                        <li><a href="https://beyondthestacknow.substack.com" target="_blank" rel="noopener">Beyond the Stack Now</a></li>
-                        <li><a th:href="${site.author.social.linkedin}" rel="noopener">LinkedIn</a></li>
-                    </ul>
-                </td>
-                <td>
-                    <ul>
-                        <li><a href="java-in-30-years/">Java Timeline</a></li>
-                        <li><a href="buzzwords/">Buzzwords</a></li>
-                        <li><a href="jeps/">JEPs</a></li>
-                        <li><a href="java-8-to-25/">Upgrades &amp; Rollout</a></li>
-                        <li th:if="${site.flags.quizEnabled}"><a href="quiz/">Quiz</a></li>
-                    </ul>
-                </td>
-                <td>
-                    <ul>
-                        <li><a href="termsofservice/">Terms of Service</a></li>
-                        <li><a href="privacypolicy/">Privacy Policy</a></li>
-                    </ul>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+    <nav class="footer-groups" aria-label="Footer navigation">
+        <section>
+            <h2>Book</h2>
+            <ul><li><a href="book/">The Book</a></li><li><a href="answers/">Answers</a></li></ul>
+        </section>
+        <section>
+            <h2>Author</h2>
+            <ul>
+                <li><a href="author/">Author</a></li>
+                <li><a href="notes/">Notes</a></li>
+                <li><a th:href="${site.author.newsletterUrl}" target="_blank" rel="noopener">Beyond the Stack Now</a></li>
+                <li><a th:href="${site.author.social.linkedin}" rel="noopener">LinkedIn</a></li>
+            </ul>
+        </section>
+        <section>
+            <h2>Reference</h2>
+            <ul>
+                <li><a href="java-in-30-years/">Timeline</a></li>
+                <li><a href="buzzwords/">Buzzwords</a></li>
+                <li><a href="jeps/">JEPs</a></li>
+                <li><a href="java-8-to-25/">Upgrade guide</a></li>
+                <li><a href="java-editions/">Java editions</a></li>
+                <li th:if="${site.flags.quizEnabled}"><a href="quiz/">Quiz</a></li>
+            </ul>
+        </section>
+        <section>
+            <h2>Policies</h2>
+            <ul><li><a href="termsofservice/">Terms of Service</a></li><li><a href="privacypolicy/">Privacy Policy</a></li></ul>
+        </section>
     </nav>
 </footer>
 </body>

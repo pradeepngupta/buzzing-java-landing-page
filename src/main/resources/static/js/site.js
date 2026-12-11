@@ -16,20 +16,46 @@
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   }));
 
+  const normalizePath = (path) => path.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
   const referrer = document.referrer ? new URL(document.referrer) : null;
-  const answerId = window.location.hash.slice(1);
+  const buzzwordsUrl = new URL('buzzwords/', document.baseURI);
+  const answerHash = window.location.hash.slice(1);
+  let answerId = '';
+  try {
+    answerId = decodeURIComponent(answerHash);
+  } catch (error) {
+    console.warn('Unable to decode answer fragment:', error);
+  }
   if (referrer
     && referrer.origin === window.location.origin
-    && referrer.pathname === '/buzzwords/'
+    && normalizePath(referrer.pathname) === normalizePath(buzzwordsUrl.pathname)
     && answerId) {
-    const answer = [...document.querySelectorAll('.answer-list article[data-buzzword]')]
-      .find((item) => item.id === answerId);
-    const backLink = answer?.querySelector('[data-buzzword-backlink]');
+    const answer = document.getElementById(answerId);
+    const backLink = answer?.matches('.answer-list article[data-buzzword]')
+      ? answer.querySelector('[data-buzzword-backlink]')
+      : null;
     if (answer && backLink) {
-      backLink.href = `/buzzwords/#${encodeURIComponent(answer.dataset.buzzword)}`;
+      const target = new URL('buzzwords/', document.baseURI);
+      target.hash = encodeURIComponent(answer.dataset.buzzword);
+      backLink.href = target.href;
       backLink.hidden = false;
     }
+
   }
+
+  document.querySelectorAll('[data-copy-link]').forEach((link) => {
+    link.addEventListener('click', async () => {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+        console.warn('Clipboard access is unavailable; the answer link remains in the address bar.');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(link.href);
+      } catch (error) {
+        console.warn('Unable to copy answer link:', error);
+      }
+    });
+  });
 
   const configuredApiBase = document.body.dataset.apiBase || '';
   const hostname = window.location.hostname.toLowerCase();

@@ -16,10 +16,8 @@ public final class PageModel {
     private static final FurtherReadingHelper FURTHER_READING_HELPER = new FurtherReadingHelper();
     private static final String ORGANIZATION_ID = "https://buzzingjava.com/#organization";
     private static final String ORGANIZATION_LOGO = "https://buzzingjava.com/assets/web-app-manifest-512x512.png";
-    public static final String JAVA_TIMELINE_LEDE =
-            "Java has lasted three decades by adding features without breaking most existing programs, and by removing things slowly and on notice.";
     public static final String JAVA_TIMELINE_ARTICLE_DESCRIPTION =
-            "A timeline of Java LTS releases and the language and platform milestones that shaped Java's evolution.";
+            "Java 8, 11, 17, 21, and 25 are Oracle-designated LTS releases; JEPs 320, 403, and 504 document platform removals and encapsulation.";
 
     private PageModel() {}
 
@@ -30,7 +28,6 @@ public final class PageModel {
         model.addAttribute("organizationJson", organizationJson(site));
         model.addAttribute("bookJson", bookJson(site));
         model.addAttribute("eventJson", eventJson(site));
-        model.addAttribute("faqJson", faqJson(site));
         model.addAttribute("personJson", personJson(site));
         model.addAttribute("websiteJson", websiteJson(site));
     }
@@ -43,9 +40,23 @@ public final class PageModel {
                 lastVerified.format(DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.ENGLISH)));
     }
 
+    public static void addLastModified(Model model, SiteProperties site, String pageKey) {
+        LocalDate lastModified = LocalDate.parse(site.pageLastModified().get(pageKey));
+        model.addAttribute("lastUpdatedIso", lastModified.toString());
+        model.addAttribute("lastUpdatedDisplay",
+                lastModified.format(DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.ENGLISH)));
+    }
+
+    public static void addUpgradeGuideMetadata(Model model, SiteProperties site) {
+        LocalDate lastVerified = LocalDate.parse(site.upgradeGuideLastVerified());
+        model.addAttribute("upgradeGuideLastVerified", lastVerified.toString());
+        model.addAttribute("upgradeGuideLastVerifiedDisplay",
+                lastVerified.format(DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.ENGLISH)));
+    }
+
     public static String timelineDescription(SiteProperties site) {
-        return "Java LTS releases are " + timelineLtsVersionsSummary(site)
-                + ". Follow Java's evolution across three decades.";
+        return "Oracle's roadmap lists Java LTS releases " + timelineLtsVersionsSummary(site)
+                + ". The timeline tracks APIs added, deprecated, and removed in their JDK releases.";
     }
 
     private static String timelineLtsVersionsSummary(SiteProperties site) {
@@ -162,10 +173,12 @@ public final class PageModel {
         return writeJson(event);
     }
 
-    private static String faqJson(SiteProperties site) {
-        return writeJson(Map.of("@context", "https://schema.org", "@type", "FAQPage", "mainEntity", site.faq().stream().map(item -> Map.of(
-                "@type", "Question", "name", item.question(),
-                "acceptedAnswer", Map.of("@type", "Answer", "text", item.answer()))).toList()));
+    public static String faqJson(SiteProperties site) {
+        return writeJson(Map.of("@context", "https://schema.org", "@type", "FAQPage", "mainEntity",
+                site.answers().stream().map(item -> Map.of(
+                        "@type", "Question", "name", item.question(),
+                        "acceptedAnswer", Map.of("@type", "Answer", "text", item.answer())))
+                        .toList()));
     }
 
     private static String writeJson(Object value) {

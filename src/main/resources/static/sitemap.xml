@@ -2,19 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://buzzingjava.com/</loc>
+        <lastmod>2026-12-08</lastmod>
     </url>
-    <url><loc>https://buzzingjava.com/java-in-30-years/</loc></url>
-    <url><loc>https://buzzingjava.com/buzzwords/</loc></url>
-    <url><loc>https://buzzingjava.com/answers/</loc></url>
-    <url><loc>https://buzzingjava.com/jeps/</loc></url>
-    <url><loc>https://buzzingjava.com/java-8-to-25/</loc></url>
-    <url><loc>https://buzzingjava.com/book/</loc></url>
-    <url><loc>https://buzzingjava.com/author/</loc></url>
-    <url><loc>https://buzzingjava.com/notes/</loc></url>
+    <url><loc>https://buzzingjava.com/java-in-30-years/</loc><lastmod>2026-12-08</lastmod></url>
+    <url><loc>https://buzzingjava.com/java-editions/</loc><lastmod>2026-12-11</lastmod></url>
+    <url><loc>https://buzzingjava.com/buzzwords/</loc><lastmod>2026-12-08</lastmod></url>
+    <url><loc>https://buzzingjava.com/answers/</loc><lastmod>2026-12-08</lastmod></url>
+    <url><loc>https://buzzingjava.com/jeps/</loc><lastmod>2026-12-08</lastmod></url>
+    <url><loc>https://buzzingjava.com/java-8-to-25/</loc><lastmod>2026-12-08</lastmod></url>
+    <url><loc>https://buzzingjava.com/book/</loc><lastmod>2026-12-08</lastmod></url>
+    <url><loc>https://buzzingjava.com/author/</loc><lastmod>2026-12-08</lastmod></url>
+    <url><loc>https://buzzingjava.com/notes/</loc><lastmod>2026-12-08</lastmod></url>
     <url>
         <loc>https://buzzingjava.com/privacypolicy/</loc>
+        <lastmod>2026-12-10</lastmod>
     </url>
     <url>
         <loc>https://buzzingjava.com/termsofservice/</loc>
+        <lastmod>2026-12-10</lastmod>
     </url>
 </urlset>

@@ -1,6 +1,7 @@
 package com.buzzingjava.web;
 
 import com.buzzingjava.config.SiteProperties;
+import com.buzzingjava.notes.NotesSnapshotService;
 import java.io.IOException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -12,10 +13,13 @@ import org.springframework.web.server.ResponseStatusException;
 public class LandingPageController {
     private final SiteProperties properties;
     private final BookPreviewContent bookPreviewContent;
+    private final NotesSnapshotService notesSnapshotService;
 
-    public LandingPageController(SiteProperties properties, BookPreviewContent bookPreviewContent) {
+    public LandingPageController(SiteProperties properties, BookPreviewContent bookPreviewContent,
+                                 NotesSnapshotService notesSnapshotService) {
         this.properties = properties;
         this.bookPreviewContent = bookPreviewContent;
+        this.notesSnapshotService = notesSnapshotService;
     }
 
     @GetMapping("/")
@@ -78,6 +82,7 @@ public class LandingPageController {
     @GetMapping({"/privacy-policy", "/privacy-policy/", "/privacypolicy", "/privacypolicy/"})
     public String privacyPolicy(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "privacy-policy");
         model.addAttribute("pageTitle", "Privacy Policy | BuzzingJava");
         model.addAttribute("pageDescription", "Learn what information the BuzzingJava waitlist collects, how it is used and shared, how long it is retained, and how to request correction or deletion.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/privacypolicy/");
@@ -87,6 +92,7 @@ public class LandingPageController {
     @GetMapping({"/terms-of-service", "/terms-of-service/", "/termsofservice", "/termsofservice/"})
     public String termsOfService(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "terms-of-service");
         model.addAttribute("pageTitle", "Terms of Service | BuzzingJava");
         model.addAttribute("pageDescription", "Review the terms for the BuzzingJava website and project waitlist, including email consent, site content, and how terms may change.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/termsofservice/");
@@ -110,17 +116,35 @@ public class LandingPageController {
         return "java-in-30-years";
     }
 
+    @GetMapping({"/java-editions", "/java-editions/"})
+    public String javaEditions(Model model) {
+        PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "java-editions");
+        model.addAttribute("pageTitle", "Java EE, Jakarta EE and Java ME: release history | BuzzingJava");
+        model.addAttribute("pageDescription", "Release dates, Java SE baselines, and specification changes for Java EE, Jakarta EE, and Java ME.");
+        model.addAttribute("canonicalUrl", "https://buzzingjava.com/java-editions/");
+        model.addAttribute("techArticleJson", PageModel.techArticleJson(properties,
+                "https://buzzingjava.com/java-editions/",
+                "Java EE, Jakarta EE and Java ME: release history",
+                "Release dates, Java SE baselines, and specification changes for Java EE, Jakarta EE, and Java ME.",
+                properties.pageLastModified().get("java-editions")));
+        model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
+                "https://buzzingjava.com/java-editions/", "Home", "Timeline", "Java editions"));
+        return "java-editions";
+    }
+
     @GetMapping({"/buzzwords", "/buzzwords/"})
     public String buzzwords(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "buzzwords");
         model.addAttribute("pageTitle", "Java Buzzwords | BuzzingJava");
-        model.addAttribute("pageDescription", "Short explanations of Java buzzwords and their role in durable software.");
+        model.addAttribute("pageDescription", "Ten Java terms, grouped with the language and runtime behaviors each term describes.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/buzzwords/");
         model.addAttribute("techArticleJson", PageModel.techArticleJson(properties,
                 "https://buzzingjava.com/buzzwords/",
                 "Java Buzzwords",
                 "Short explanations of Java buzzwords and durable software.",
-                "2026-12-08"));
+                properties.pageLastModified().get("buzzwords")));
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
                 "https://buzzingjava.com/buzzwords/", "Home", "Buzzwords"));
         return "buzzwords";
@@ -129,8 +153,10 @@ public class LandingPageController {
     @GetMapping({"/answers", "/answers/"})
     public String answers(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "answers");
+        model.addAttribute("faqJson", PageModel.faqJson(properties));
         model.addAttribute("pageTitle", "Java Answers | BuzzingJava");
-        model.addAttribute("pageDescription", "Direct answers about Java, backward compatibility, upgrading safely, and long-lived software.");
+        model.addAttribute("pageDescription", "Fourteen answers about Java API compatibility, JDK behavior, and upgrade checks from Java 8 to 25.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/answers/");
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
                 "https://buzzingjava.com/answers/", "Home", "Answers"));
@@ -140,6 +166,7 @@ public class LandingPageController {
     @GetMapping({"/book", "/book/"})
     public String book(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "book");
         model.addAttribute("pageTitle", "The Book | BuzzingJava");
         model.addAttribute("pageDescription", "A book in progress about Java and trusted, long-lived software.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/book/");
@@ -152,7 +179,7 @@ public class LandingPageController {
     public String author(Model model) {
         PageModel.addTo(model, properties);
         model.addAttribute("pageTitle", "Author | BuzzingJava");
-        model.addAttribute("pageDescription", "Pradeep Gupta writes about Java, financial services software, and engineering judgment.");
+        model.addAttribute("pageDescription", properties.author().bio());
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/author/");
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
                 "https://buzzingjava.com/author/", "Home", "Author"));
@@ -173,6 +200,7 @@ public class LandingPageController {
     @GetMapping({"/java-8-to-25", "/java-8-to-25/"})
     public String java8To25(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addUpgradeGuideMetadata(model, properties);
         model.addAttribute("pageTitle", "Java 8 to 25 Upgrade Guide | BuzzingJava");
         model.addAttribute("pageDescription", "A four-step LTS upgrade guide covering Java 8 to 11, 11 to 17, 17 to 21, and 21 to 25.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/java-8-to-25/");
@@ -182,10 +210,12 @@ public class LandingPageController {
     }
 
     @GetMapping({"/notes", "/notes/"})
-    public String notes(Model model) {
+    public String notes(Model model) throws IOException {
         PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "notes");
+        model.addAttribute("notesEntries", notesSnapshotService.readSnapshot());
         model.addAttribute("pageTitle", "Notes | BuzzingJava");
-        model.addAttribute("pageDescription", "Notes and updates from Beyond the Stack Now.");
+        model.addAttribute("pageDescription", "The newest 20 dated posts cover Java, JDK 25 and 27, memory safety, and production-system design.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/notes/");
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
                 "https://buzzingjava.com/notes/", "Home", "Notes"));

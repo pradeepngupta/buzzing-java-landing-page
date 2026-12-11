@@ -13,6 +13,10 @@ public class FurtherReadingHelper {
     }
 
     public String trackedUrl(String url) {
+        return trackedUrl(url, "further-reading");
+    }
+
+    public String trackedUrl(String url, String campaign) {
         int fragmentIndex = url.indexOf('#');
         String fragment = fragmentIndex >= 0 ? url.substring(fragmentIndex) : "";
         String base = fragmentIndex >= 0 ? url.substring(0, fragmentIndex) : url;
@@ -28,7 +32,7 @@ public class FurtherReadingHelper {
         }
         parameters.add("utm_source=buzzingjava");
         parameters.add("utm_medium=site");
-        parameters.add("utm_campaign=further-reading");
+        parameters.add("utm_campaign=" + campaign);
         return path + "?" + String.join("&", parameters) + fragment;
     }
 }
