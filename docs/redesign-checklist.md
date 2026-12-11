@@ -1,69 +1,38 @@
 # Redesign Checklist
 
-## Done now
+## Completed
 
-- Neutral, premium, responsive white/black/gray design.
-- Shared header, footer, mobile menu, theme toggle, and content templates.
-- Java timeline, buzzword reference, answers, JEPs, Java 8-to-25 upgrade guide, book, author, and notes pages.
-- Publisher, publication-date, buy, title-reveal, sample, and quiz behavior remains gated.
-- Neutral Open Graph image and updated sitemap, robots, llms, and RSS resources.
-- Existing waitlist form markup and API/service code left unchanged.
-- `/book-preview/` and secondary sample routes return 404 and are not exported or indexed while `sampleChapterLive` is false.
-- Newsletter further-reading data is an empty structure until verified article titles, URLs, and reasons are supplied.
-- Header navigation uses a right-aligned hamburger; desktop page content scrolls between the header and footer, while mobile keeps only the header sticky.
-- Footer links are grouped into four table columns; the homepage hero image slot has been removed.
-- Author speaking details now identify the November 28, 2026 meetup talk and link to its YouTube recording; Substack points to the author profile.
-- Privacy and terms pages show the December 10, 2026 revision date.
+- Applied a monochrome responsive design with a light/dark toggle, accessible navigation, and a CSS-grid footer.
+- Reordered the home and book pages; kept the existing waitlist form markup and behavior unchanged.
+- Replaced visible FAQ terminology with Answers, updated navigation labels, and limited FAQPage JSON-LD to the 14 visible answers on `/answers/`.
+- Added configured page dates, source URLs, and sitemap `lastmod` values.
+- Added the Java editions release-history page at `/java-editions/` and linked it from the timeline and Reference menu.
+- Added the notes feed importer, committed snapshot, offline fallback, UTM-tracked links, and generated RSS feed.
+- Added the author photo when present, plain-text professional experience, and revised credibility copy.
+- Kept new book title, publisher name, publication date, buy links, and sample chapter content unpublished while the corresponding flags are false.
+- Kept the waitlist form unchanged; the sole approved form-related change is `buzzing-java.cta.label: "Join the waitlist"`.
+- Updated static export tests and documentation for the new page, notes import, and configured metadata.
 
-## Dormant until flags flip
+## NEEDS YOUR DECISION
 
-- Publisher name (`publisherNamed`)
-- Publication date/countdown (`publicationDateShown`)
-- Buy or pre-order links (`buyLinksShown`)
-- New public title and Book JSON-LD (`bookTitleRevealed`)
-- Public sample link and reader (`sampleChapterLive`)
-- Extra samples (`extraSampleChaptersShown`)
-- Java quiz (`quizEnabled`)
+- Review the unchanged in-form wording: “Launch party interest,” “Three quick details and one tap,” “as launch gets closer,” and “Buzzing Java” in the consent text. The privacy policy correctly refers to the launch-party field while it remains in the form.
+- Approve or revise the outline part names “The Buzzwords, Reclaimed” and “The Next Era.”
+- Decide whether the ten buzzwords map to specific book chapters; the site only says this reference groups related ideas into ten.
+- Confirm that the timeline and upgrade guide do not overlap improperly with book Appendices A and D.
+- Approve showing IBM, Cisco, and JPMorgan Chase under “Professional experience.”
+- Confirm the meetup venue retained in configuration; the public author page shows only “Bengaluru.”
+- Review privacy details with legal counsel: retention period, cross-border processing, and consent wording.
 
-## Waiting on editor wording approval
+## VERIFY
 
-- Final waitlist explanation outside the existing form
-- Final author and book premise copy
-- Final chapter outline wording
+- Confirm the author's Java 1.3-to-Java 25 experience range and the listed credential names against the author's records.
+- Confirm that the author's LinkedIn audience remains at least 3,800 before publishing that figure.
+- Recheck future Java release forecasts against the current Oracle roadmap before publication.
+- Confirm the exact versions and dependency set relevant to the Spring Boot and removed Java EE/CORBA migration notes.
 
-## Waiting on employer approval
+## Gated content
 
-- Confirmation that the employer credibility block is approved
-- Confirmation that the views-are-my-own wording is acceptable
-
-## After the book is live
-
-- Enable buy links only after approved public offers exist
-- Enable and add the Java quiz
-- Add a live sample chapter
-- Add verified newsletter posts with relevant page slugs and one-line reasons
-
-# NEEDS YOUR DECISION
-
-- Provide verified Substack article titles, URLs, one-line reasons, and the pages where each is relevant; `further-reading.yml` is empty until then.
-- Resolve the old “eleven vs ten” discrepancy. The current config and Q&A set contain ten buzzwords; no claim of eleven is published.
-- Old `site.cta.label` remains `"Get the Free Chapter + Launch Price"` because it is also the in-form submit label. Confirm whether you want to replace this old in-form copy, and confirm new copy first.
-- The existing in-form "Launch party interest" field and consent wording remain unchanged. Decide whether they should stay or be changed through a separate approved form change.
-- Confirm whether the Breakpoints of a Career link should remain `https://breakpoints-of-a-career.vercel.app`.
-- Confirm the current LinkedIn follower count if it should be published; no count is currently displayed.
-
-# VERIFY
-
-- Confirm the author credential's Java release range (`1.3 → 25`).
-- Confirm JDK 28/29 forecast details and the flagged timeline milestones before publication.
-- Confirm Jakarta EE 11's release date and Java SE baseline against the platform specification.
-- Confirm Spring Boot 3's Java 17 baseline and framework migration compatibility for the actual versions in use.
-- Confirm which removed Java EE/CORBA modules affect the target dependency set.
-
-# Assumptions
-
-- Java 30-year timeline dates and descriptions use widely known platform milestones.
-- `2026-12-08` remains the Java timeline verification date; no publication or launch date is inferred.
-- Employer names remain hidden unless `credibility.showEmployers` is enabled and approved.
-- The existing privacy and terms URLs/content remain at `/privacypolicy/` and `/termsofservice/`.
-- FAQ structured data is emitted only on a page displaying the corresponding FAQ content.
+- Do not publish a new book title, publisher name, publication date, buy link, or Book JSON-LD while its flag is false.
+- Do not publish sample-chapter content or links while `sampleChapterLive` is false.
+- Keep quiz functionality disabled until its content and behavior are approved.
+- Leave `content/notes-curation.yml` empty until each article-to-page mapping and one-line reason is supplied.

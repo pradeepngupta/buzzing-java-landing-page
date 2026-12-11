@@ -1,33 +1,28 @@
 # Redesign Touch Map
 
-## Paths to edit
+## Files changed for the redesign
 
-- `src/main/resources/application.yml`
-- `src/main/resources/content/further-reading.yml`
+- `src/main/resources/application.yml` — page copy and metadata, reference URLs, configured dates, answer-related links, author credibility, book outline, timeline, and the sole allowed form-related value `buzzing-java.cta.label`.
 - `src/main/java/com/buzzingjava/config/SiteProperties.java`
 - `src/main/java/com/buzzingjava/web/PageModel.java`
 - `src/main/java/com/buzzingjava/web/LandingPageController.java`
+- `src/main/java/com/buzzingjava/web/FurtherReadingHelper.java`
 - `src/main/java/com/buzzingjava/export/StaticSiteExporter.java`
-- `src/main/resources/templates/fragments.html`
-- `src/main/resources/templates/index.html`
-- `src/main/resources/templates/book-preview.html` (render only when `flags.sampleChapterLive` is true)
-- `src/main/resources/templates/sample-chapter-2-redirect.html` (dormant while sample flag is false)
-- `src/main/resources/templates/privacy-policy.html`
-- `src/main/resources/templates/terms-of-service.html`
-- New content templates for `/java-in-30-years`, `/buzzwords`, `/answers`, `/jeps`, `/java-8-to-25`, `/book`, `/author`, `/notes`, and the feature-flagged quiz placeholder
+- `src/main/java/com/buzzingjava/notes/NoteEntry.java`
+- `src/main/java/com/buzzingjava/notes/NotesFeedClient.java`
+- `src/main/java/com/buzzingjava/notes/NotesSnapshotService.java`
+- `src/main/resources/templates/` — home, book, author, answers, timeline, buzzwords, JEPs, upgrade guide, Java editions, notes, shared fragments, privacy, and terms pages.
 - `src/main/resources/static/css/site.css`
 - `src/main/resources/static/js/site.js`
 - `src/main/resources/static/sitemap.xml`
-- `src/main/resources/static/robots.txt`
 - `src/main/resources/static/llms.txt`
-- `src/main/resources/static/images/og-image.jpg`
-- `src/main/resources/static/feed.xml` or an exporter-generated RSS feed
-- `src/main/resources/content/*.yml` or matching simple data files, as needed
-- `README.md`
-- `docs/redesign-checklist.md`
-- `docs/redesign-touch-map.md`
+- `src/main/resources/content/notes-snapshot.yml` — committed RSS snapshot used when fetching is unavailable.
+- `src/main/resources/content/notes-curation.yml` — intentionally empty article-to-page mappings.
 - `src/test/java/com/buzzingjava/LandingPageApplicationTests.java`
 - `src/test/java/com/buzzingjava/StaticSiteExporterTests.java`
+- `src/test/java/com/buzzingjava/notes/NotesFeedClientTests.java`
+- `docs/redesign-checklist.md`
+- `docs/redesign-touch-map.md`
 
 ## Forbidden paths
 
@@ -36,22 +31,24 @@ Do not edit:
 - `src/main/java/com/buzzingjava/waitlist/**`
 - `src/main/java/com/buzzingjava/config/GoogleSheetsConfig.java`
 - `src/main/resources/gsa/**`
-- Waitlist markup, field names, IDs, labels, legends, party options, consent copy, button copy, `data-api-base`, validation, submit handlers, or waitlist endpoint usage
-- Render/deploy configuration and n8n configuration
+- Waitlist form markup, fields, IDs, labels, legends, party options, consent copy, button copy, `data-api-base`, validation, submit handlers, or endpoint usage.
+- Render/deploy configuration or n8n configuration.
 
-If a required change needs either waitlist API/service code or waitlist form markup/code, stop and report it instead of changing it.
+The only allowed form-related change is the `buzzing-java.cta.label` value in `src/main/resources/application.yml`, set to `Join the waitlist`. If another requested change requires a forbidden path, stop and report it.
 
-## Static export and adding pages
+## Static export and page additions
 
-`StaticSiteExporter` runs under the `export` Spring profile. It creates `dist/`, processes named Thymeleaf templates with `TemplateEngine`, and copies classpath resources such as CSS, JavaScript, images, `robots.txt`, `sitemap.xml`, and `llms.txt`.
+`StaticSiteExporter` runs under the `export` Spring profile. It writes named Thymeleaf pages to `dist/`, copies classpath assets, and generates `feed.xml` from the same note entries used by `/notes/`.
 
-Newsletter data belongs in `src/main/resources/content/further-reading.yml`. Keep it empty until verified Substack article titles, URLs, and one-line reasons are provided; each article can name one to three relevant page slugs. Sample routes and their static output remain disabled while `flags.sampleChapterLive` is false and must not appear in the sitemap or `llms.txt`.
+The `/java-editions/` page has its own controller route, template, exporter write, sitemap entry, `llms.txt` entry, breadcrumb, and TechArticle JSON-LD. It contains the Java EE, Jakarta EE, and Java ME release-history tables moved from the timeline.
 
-To add a page:
+The notes importer uses `java.net.http.HttpClient` to fetch the Substack RSS feed with a 10-second timeout. It reads title, link, publication date, and subtitle only. On fetch failure, export logs a warning and uses `content/notes-snapshot.yml`; tests mock the feed source and run offline. `content/notes-curation.yml` remains empty until page mappings and one-line reasons are provided.
+
+To add another static page:
 
 1. Add its route in `LandingPageController`.
 2. Add or update a Thymeleaf template.
-3. Add content to `application.yml` or a simple JSON/Markdown data file using the existing Spring resource/content pattern.
-4. Add an explicit export write in `StaticSiteExporter`, with a clean directory and `index.html` output.
-5. Add the canonical URL to `sitemap.xml` and a summary entry to `llms.txt`.
-6. Add tests covering export existence and the absence of gated content.
+3. Add page content or metadata to `application.yml` or a suitable resource.
+4. Add an explicit exporter write with a clean output directory and `index.html`.
+5. Add its canonical URL and `lastmod` to `sitemap.xml`, and a summary to `llms.txt`.
+6. Add tests for route and export behavior, including gated-content assertions where relevant.

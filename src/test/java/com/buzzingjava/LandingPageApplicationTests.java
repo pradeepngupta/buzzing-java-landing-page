@@ -42,28 +42,33 @@ class LandingPageApplicationTests {
     @Test
     void rendersPublicPages() throws Exception {
         for (String path : List.of("/", "/java-in-30-years/", "/buzzwords/",
-                "/answers/", "/book/", "/notes/", "/quiz/",
+                "/java-editions/", "/answers/", "/book/", "/notes/", "/quiz/",
                 "/author/", "/jeps/", "/java-8-to-25/", "/privacy-policy", "/terms-of-service")) {
             mockMvc.perform(get(path)).andExpect(status().isOk());
         }
     }
 
     @Test
-    void jepPageListsOnlyDeliveredEntriesWithAllThreeReviewPrompts() throws Exception {
+    void jepPageGroupsVerifiedChangesAndUsesPlainStatusLabels() throws Exception {
         String html = mockMvc.perform(get("/jeps/"))
             .andExpect(status().isOk())
             .andReturn().getResponse().getContentAsString();
         List<SiteProperties.Jep> entries = site.jepGroups().stream()
             .flatMap(group -> group.entries().stream()).toList();
+        assertThat(site.jepGroups()).hasSize(10);
         assertThat(entries).hasSize(15)
-            .allSatisfy(jep -> assertThat(jep.status()).isEqualTo("Closed / Delivered"));
+            .allSatisfy(jep -> assertThat(jep.status())
+                .isIn("Final", "Product feature", "Default", "Removed"));
         assertThat(html.split("class=\"jep-entry\"", -1)).hasSize(16);
         assertThat(html)
             .contains("Recent JEPs, read through the buzzwords",
-                "JEP 444: Virtual Threads", "JDK 27 · Closed / Delivered",
+                "JEP 444: Virtual Threads", "JDK 27 · Default",
                 "<strong>Stable:</strong>", "<strong>Change:</strong>", "<strong>Verify:</strong>",
-                "https://openjdk.org/jeps/534", "href=\"java-8-to-25/\"")
-            .doesNotContain("VERIFY:");
+                "https://openjdk.org/jeps/534", "https://openjdk.org/jeps/486",
+                "JEP 512: Compact Source Files and Instance Main Methods",
+                "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3",
+                "href=\"java-8-to-25/\"", "No recent JEP maps here.")
+            .doesNotContain("VERIFY:", "Closed / Delivered");
         assertThat(structuredData(html))
             .noneMatch(node -> node.path("@type").asText().equals("FAQPage"));
     }
@@ -83,7 +88,11 @@ class LandingPageApplicationTests {
                 "docs.openrewrite.org/recipes/java/migrate/java8tojava11",
                 "docs.openrewrite.org/recipes/java/migrate/upgradetojava17",
                 "docs.openrewrite.org/recipes/java/migrate/upgradetojava21",
-                "docs.openrewrite.org/recipes/java/migrate/upgradetojava25")
+                "docs.openrewrite.org/recipes/java/migrate/upgradetojava25",
+                "JEP 372 removed the Nashorn JavaScript engine",
+                "JEP 407 removed RMI Activation",
+                "JEP 400 made UTF-8 the default charset in JDK 18",
+                "Last verified:")
             .doesNotContain("href=\"java-17/\"", "href=\"java-21/\"", "VERIFY:");
     }
 
@@ -95,6 +104,9 @@ class LandingPageApplicationTests {
                 "https://beyondthestacknow.substack.com/p/verified-post?ref=archive&utm_source=old#java"))
             .isEqualTo("https://beyondthestacknow.substack.com/p/verified-post?ref=archive"
                 + "&utm_source=buzzingjava&utm_medium=site&utm_campaign=further-reading#java");
+        assertThat(furtherReadingHelper.trackedUrl(
+                "https://beyondthestacknow.substack.com/p/verified-post", "notes"))
+            .endsWith("utm_source=buzzingjava&utm_medium=site&utm_campaign=notes");
     }
 
     @Test
@@ -124,17 +136,20 @@ class LandingPageApplicationTests {
         assertThat(entities).noneMatch(node -> node.path("@type").asText().equals("Event"));
         assertThat(html)
             .contains("BuzzingJava", "data-theme-toggle", "Stay on the list.",
-                "Toggle navigation", "footer-link-table", "The Book",
-                "FAQs", "Java Timeline", "Upgrades &amp; Rollout",
+                "Toggle navigation", "footer-groups", "The Book",
+                "Answers", "Timeline", "Upgrade guide",
                 "The plan changed:", "book/#what-changed", "href=\"author/\"",
-                "Get the Free Chapter + Launch Price")
+                "Join the waitlist",
+                "BuzzingJava is a reference library on Java, and the home of a book in progress about trusted, long-lived software.")
             .doesNotContain("40M Events/Day", "350+ Members", "Until launch",
                 "book-cover-hero", "The Hidden Reason Java",
                 "Sun Certified Java Programmer", "hero-art");
         assertThat(html.indexOf("id=\"waitlist-form\""))
-            .isLessThan(html.indexOf("Three places to start"));
+            .isLessThan(html.indexOf("Five reference pages"));
         assertThat(html.indexOf("What to expect"))
-            .isLessThan(html.indexOf("Three places to start"));
+            .isLessThan(html.indexOf("id=\"waitlist-form\""));
+        assertThat(html.indexOf("Five reference pages"))
+            .isLessThan(html.indexOf("The author"));
     }
 
     @Test
@@ -151,14 +166,21 @@ class LandingPageApplicationTests {
         String author = mockMvc.perform(get("/author/")).andExpect(status().isOk())
             .andReturn().getResponse().getContentAsString();
         assertThat(author)
-            .contains("financial services", "Sun Certified Java Programmer",
-                "Other technology certifications", "Beyond the Code: Performance, Quality",
+            .contains("Java 1.3 (2000) through Java 25 (2025)",
+                "Sun Certified Java Programmer, Java 5 (earned 2006)",
+                "AWS Certified Cloud Practitioner", "HashiCorp Certified: Terraform Associate",
+                "3,800+ LinkedIn followers, writing on LinkedIn and Substack",
+                "Author of the ebook Breakpoints of a Career", "Professional experience",
+                "IBM", "Cisco", "JPMorgan Chase", "Portrait of Pradeep Gupta",
+                "width=\"683\" height=\"911\"",
+                "Beyond the Code: Performance, Quality",
                 "Every Java Object Pays a Tax", "Andersen IT Community with Bangalore Java User Group",
-                "2026-11-28", "Godrej Capital, Bengaluru",
-                "Watch the talk on YouTube", "Breakpoints of a Career", "Views are my own.",
+                "2026-11-28", "Location:</strong> <span>Bengaluru</span>",
+                "Watch the talk on YouTube", "https://breakpoints-of-a-career.vercel.app",
+                "Views expressed are the author's own.",
                 "Beyond the Stack Now on Substack", "aria-label=\"Social contacts\"",
                 "https://substack.com/@pradgupt")
-            .doesNotContain("VERIFY:", "worksFor", "Elsewhere");
+            .doesNotContain("VERIFY:", "worksFor", "Elsewhere", "Godrej Capital");
         assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
             .filteredOn(node -> node.path("@type").asText().equals("Person"))
@@ -198,7 +220,7 @@ class LandingPageApplicationTests {
         assertThat(site.book().title()).isEqualTo("BuzzingJava");
         assertThat(site.book().subtitle()).isEmpty();
         assertThat(site.cta().mode()).isEqualTo("waitlist");
-        assertThat(site.cta().label()).isEqualTo("Get the Free Chapter + Launch Price");
+        assertThat(site.cta().label()).isEqualTo("Join the waitlist");
         assertThat(site.cta().nonFormLabel()).isEqualTo("Join the waitlist");
         assertThat(site.flags().sampleChapterLive()).isFalse();
         assertThat(site.flags().bookTitleRevealed()).isFalse();
@@ -206,8 +228,9 @@ class LandingPageApplicationTests {
         assertThat(site.flags().quizEnabled()).isFalse();
         assertThat(site.freebie().enabled()).isFalse();
         assertThat(site.launchEvent().enabled()).isFalse();
-        assertThat(site.credibility().showEmployers()).isFalse();
-        assertThat(site.credibility().employers()).isEmpty();
+        assertThat(site.credibility().showEmployers()).isTrue();
+        assertThat(site.credibility().employers())
+            .containsExactly("IBM", "Cisco", "JPMorgan Chase");
         assertThat(site.answers()).hasSize(14);
         assertThat(site.buzzwords()).hasSize(10);
         assertThat(site.answers().stream()
@@ -231,11 +254,52 @@ class LandingPageApplicationTests {
     }
 
     @Test
+    void answersStructuredDataMatchesVisibleAnswersOnly() throws Exception {
+        String answersHtml = mockMvc.perform(get("/answers/")).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        JsonNode faq = structuredData(answersHtml).stream()
+            .filter(node -> node.path("@type").asText().equals("FAQPage"))
+            .findFirst().orElseThrow();
+        assertThat(faq.path("mainEntity")).hasSize(14);
+        for (int index = 0; index < site.answers().size(); index++) {
+            SiteProperties.Answer answer = site.answers().get(index);
+            JsonNode question = faq.path("mainEntity").get(index);
+            assertThat(question.path("name").asText()).isEqualTo(answer.question());
+            assertThat(question.path("acceptedAnswer").path("text").asText())
+                .isEqualTo(answer.answer());
+            assertThat(answersHtml).contains(">" + answer.question() + "</h2>",
+                org.springframework.web.util.HtmlUtils.htmlEscape(answer.answer()));
+        }
+        for (String path : List.of("/", "/book/", "/author/", "/buzzwords/",
+                "/java-in-30-years/", "/java-editions/", "/jeps/", "/java-8-to-25/", "/notes/")) {
+            String html = mockMvc.perform(get(path)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+            assertThat(structuredData(html))
+                .noneMatch(node -> node.path("@type").asText().equals("FAQPage"));
+        }
+    }
+
+    @Test
+    void buzzwordBackLinkIsHiddenByDefaultAndCssPreservesHidden() throws Exception {
+        String answers = mockMvc.perform(get("/answers/#simple-is-hard"))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(answers).contains("class=\"buzzword-back-link\"")
+            .contains("data-buzzword-backlink hidden>");
+        String css = mockMvc.perform(get("/css/site.css")).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(css).contains(".buzzword-back-link[hidden]{display:none}");
+        assertThat(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/static/js/site.js")))
+            .contains("normalizePath(buzzwordsUrl.pathname)", "document.baseURI");
+    }
+
+    @Test
     void buzzwordShortAnswersNameTheirJavaMechanisms() {
         Map<String, String> explanations = site.buzzwords().stream()
             .collect(java.util.stream.Collectors.toMap(
                 SiteProperties.Buzzword::slug, SiteProperties.Buzzword::shortAnswer));
-        assertThat(explanations.get("simple")).contains("C++");
+        assertThat(explanations.get("simple"))
+            .contains("pointer arithmetic", "manual memory management", "system design");
         assertThat(explanations.get("objects")).contains("encapsulation");
         assertThat(explanations.get("wora")).contains("class files", "JVM specification");
         assertThat(explanations.get("security"))
@@ -246,6 +310,37 @@ class LandingPageApplicationTests {
         assertThat(explanations.get("performance")).contains("Garbage-collector", "JIT", "JDK releases");
         assertThat(explanations.get("distributed")).contains("latency", "duplicate", "partial success");
         assertThat(explanations.get("change")).contains("compatibility", "deprecation for removal");
+    }
+
+    @Test
+    void employerNamesAreLimitedToAuthorPageAndExcludedFromStructuredData() throws Exception {
+        List<String> employers = site.credibility().employers();
+        for (String path : List.of("/", "/book/", "/buzzwords/", "/answers/",
+                "/java-in-30-years/", "/java-editions/", "/jeps/", "/java-8-to-25/", "/notes/")) {
+            String html = mockMvc.perform(get(path)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+            assertThat(html).doesNotContain(employers.toArray(String[]::new));
+            assertThat(structuredData(html).toString()).doesNotContain(employers.toArray(String[]::new));
+        }
+        String author = mockMvc.perform(get("/author/")).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(author).contains(employers.toArray(String[]::new));
+        assertThat(structuredData(author).toString()).doesNotContain(employers.toArray(String[]::new));
+    }
+
+    @Test
+    void unrevealedBookDetailsDoNotAppearInStructuredDataOrOffers() throws Exception {
+        assertThat(site.flags().bookTitleRevealed()).isFalse();
+        for (String path : List.of("/", "/book/", "/author/", "/answers/",
+                "/buzzwords/", "/java-in-30-years/", "/java-editions/", "/jeps/",
+                "/java-8-to-25/", "/notes/")) {
+            String html = mockMvc.perform(get(path)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+            assertThat(structuredData(html))
+                .noneMatch(node -> node.path("@type").asText().equals("Book"));
+            assertThat(html).doesNotContain("Buy now", "Buy the book", "Launch price:",
+                "Early chapter offer", "Free chapter download");
+        }
     }
 
     @Test
