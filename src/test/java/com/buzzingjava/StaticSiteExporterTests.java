@@ -105,6 +105,14 @@ class StaticSiteExporterTests {
             footer.indexOf("<h2>Policies</h2>"));
         assertThat(bookFooterColumn).doesNotContain(">FAQs</a>");
         assertThat(referenceFooterColumn).contains(">FAQs</a>", ">Java Timeline</a>");
+        int previousReferenceLink = -1;
+        for (String linkText : List.of("Java Timeline", "Buzzwords", "FAQs", "JEPs",
+                "Upgrade guide", "Java editions")) {
+            int linkIndex = referenceFooterColumn.indexOf(">" + linkText + "</a>");
+            assertThat(linkIndex).as("Reference footer link order: %s", linkText)
+                .isGreaterThan(previousReferenceLink);
+            previousReferenceLink = linkIndex;
+        }
         String primaryNav = homepage.substring(homepage.indexOf("<nav class=\"primary-nav\""),
             homepage.indexOf("</nav>", homepage.indexOf("<nav class=\"primary-nav\"")));
         assertThat(primaryNav.indexOf(">Book</a>"))
