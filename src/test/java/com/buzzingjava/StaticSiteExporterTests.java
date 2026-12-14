@@ -424,6 +424,8 @@ class StaticSiteExporterTests {
                 "https://buzzingjava.com/jeps/",
                 "https://buzzingjava.com/java-8-to-25/")
             .doesNotContain("The Hidden Reason", "book-preview", "Enduring Buzz");
+        assertThat(llms.substring(llms.indexOf("## Main Pages"), llms.indexOf("## Book")))
+            .contains("- [Author](https://buzzingjava.com/author/)");
         assertThat(homepage)
             .contains("newsletter-reading", "The Programming Language Everyone Underestimates")
             .doesNotContain("Designing for change");

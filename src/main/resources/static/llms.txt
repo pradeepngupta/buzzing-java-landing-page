@@ -12,6 +12,7 @@
 - [Recent JEPs](https://buzzingjava.com/jeps/)
 - [Java 8 to 25 Upgrade Guide](https://buzzingjava.com/java-8-to-25/)
 - [The Book](https://buzzingjava.com/book/)
+- [Author](https://buzzingjava.com/author/)
 - [Notes](https://buzzingjava.com/notes/)
 - [Privacy Policy](https://buzzingjava.com/privacypolicy/)
 - [Terms of Service](https://buzzingjava.com/termsofservice/)
