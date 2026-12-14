@@ -483,6 +483,7 @@ buzzing-java:
           verification: ""
           divider-before: ""
     - title: "The Oracle era"
+      divider-before: "Oracle completes its acquisition of Sun (announced April 2009, completed January 2010)"
       entries:
         - anchor: "java-2011"
           year: "2011"
@@ -492,7 +493,7 @@ buzzing-java:
           codename: "Dolphin"
           happened: "Java 7 added try-with-resources, diamond syntax and NIO.2. Lambdas and modules remained deferred to later releases."
           impact: "Try-with-resources made `close()` run after a resource-using block, including when that block exits by throwing."
-          divider-before: "Oracle announces agreement to acquire Sun (April 20, 2009)"
+          footnote: "The codenames shown in the 1998–2011 entries are release labels; this timeline does not assign codenames to later Java SE versions."
         - anchor: "java-2014"
           year: "2014"
           version: "Java 8"

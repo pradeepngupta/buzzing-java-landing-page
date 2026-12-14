@@ -70,12 +70,12 @@ public record SiteProperties(
 
     public record TimelineItem(String year, String title, String description, String verification) {}
 
-    public record TimelineSection(String title, List<TimelineEntry> entries) {}
+    public record TimelineSection(String title, List<TimelineEntry> entries, String dividerBefore) {}
 
     public record TimelineEntry(String anchor, String year, String version, String lts,
                                 String happened, String impact, String verification,
                                 String dividerBefore, String codename,
-                                String marker, String markerLink, String title) {}
+                                String marker, String markerLink, String title, String footnote) {}
 
     public record LtsRelease(String version, String releaseDate, String notable, String status) {}
 

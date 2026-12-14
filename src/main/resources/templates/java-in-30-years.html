@@ -50,11 +50,10 @@
   <p>The six-month feature cadence began in 2018 after the 2017 proposal. Feature releases arrive in March and September.</p>
   <p><a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html" target="_blank" rel="noopener">Check Oracle's Java SE Support Roadmap</a> instead of assuming a support date from this page.</p>
 </section>
-<p class="timeline-footnote">The codenames shown in the 1998–2011 entries are release labels; this timeline does not assign codenames to later Java SE versions.</p>
-
 <section class="era-timeline" id="timeline-history" aria-label="Java release eras">
   <!--/* VERIFY: Recheck the JDK 28/29 forecast against Oracle's roadmap before future updates. */-->
   <th:block th:each="section : ${site.timelineSections}">
+    <p th:if="${section.dividerBefore != null and !#strings.isEmpty(section.dividerBefore)}" class="era-divider acquisition-divider" role="separator" th:text="${section.dividerBefore}">Acquisition divider</p>
     <h2 class="era-divider" th:text="${section.title}">Era</h2>
     <th:block th:each="item : ${section.entries}">
       <p th:if="${item.dividerBefore != null and !#strings.isEmpty(item.dividerBefore)}" class="era-divider acquisition-divider" role="separator" th:text="${item.dividerBefore}">Acquisition divider</p>
@@ -71,6 +70,7 @@
       <p th:text="${item.happened}">What happened.</p>
       <p class="major-feature" th:text="${item.impact}">Major feature and foundation.</p>
       </article>
+      <p class="timeline-footnote" th:if="${item.footnote != null and !#strings.isEmpty(item.footnote)}" th:text="${item.footnote}">Timeline note.</p>
     </th:block>
   </th:block>
 </section>

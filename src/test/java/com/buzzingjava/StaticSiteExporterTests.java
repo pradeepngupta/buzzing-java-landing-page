@@ -251,7 +251,7 @@ class StaticSiteExporterTests {
                 "Sun announced Java at SunWorld on May 23, 1995",
                 "released Java source as a full public alpha",
                 "On November 13, Sun released the first components",
-                "Oracle announces agreement to acquire Sun (April 20, 2009)",
+                "Oracle completes its acquisition of Sun (announced April 2009, completed January 2010)",
                 "Last updated:", "Last verified:", "December 14, 2026",
                 "Updates every March and September",
                 "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
@@ -283,9 +283,20 @@ class StaticSiteExporterTests {
             .filteredOn(node -> node.path("@type").asText().equals("TechArticle"))
             .singleElement()
             .satisfies(node -> assertThat(node.path("dateModified").asText())
-                .isEqualTo(latestGitDate("java-in-30-years")));
-        assertThat(timeline.indexOf("<h2 class=\"era-divider\">The Oracle era</h2>"))
-            .isLessThan(timeline.indexOf("<h3>Java 7: safer resource handling and NIO.2</h3>"));
+                .isEqualTo(site.pageLastModified().get("timeline")));
+        int java6Index = timeline.indexOf("<h3>Java SE 6 and the OpenJDK project</h3>");
+        int acquisitionIndex = timeline.indexOf(
+            "Oracle completes its acquisition of Sun (announced April 2009, completed January 2010)");
+        int oracleEraIndex = timeline.indexOf("<h2 class=\"era-divider\">The Oracle era</h2>");
+        int java7Index = timeline.indexOf("<h3>Java 7: safer resource handling and NIO.2</h3>");
+        int java8Index = timeline.indexOf("<h3>Java 8 (LTS): lambdas and the Stream API</h3>");
+        int codenameNoteIndex = timeline.indexOf(
+            "The codenames shown in the 1998–2011 entries are release labels");
+        assertThat(java6Index).isLessThan(acquisitionIndex);
+        assertThat(acquisitionIndex).isLessThan(oracleEraIndex);
+        assertThat(oracleEraIndex).isLessThan(java7Index);
+        assertThat(java7Index).isLessThan(codenameNoteIndex);
+        assertThat(codenameNoteIndex).isLessThan(java8Index);
         assertInternalAnchorTargetsResolve("/java-in-30-years/", timeline,
             Map.of("/", homepage, "/buzzwords/", buzzwords, "/answers/", answers,
                 "/author/", author,
