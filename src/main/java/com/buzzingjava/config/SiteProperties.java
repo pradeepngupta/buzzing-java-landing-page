@@ -49,7 +49,7 @@ public record SiteProperties(
 
     public record Freebie(boolean enabled, int quantity, String title, String description) {}
 
-    public record Credibility(boolean showEmployers, List<String> employers, List<Credential> items) {}
+    public record Credibility(List<Credential> items) {}
 
     public record Credential(String value, String label, boolean show, String date,
                              String url, String linkedinFollowers, String anchor) {}

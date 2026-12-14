@@ -138,8 +138,8 @@ class StaticSiteExporterTests {
                 "Watch the talk on YouTube", "Breakpoints of a Career",
                 "Views expressed are the author's own.",
                 "AWS Certified Cloud Practitioner", "HashiCorp Certified: Terraform Associate",
-                "release history, compatibility, security defaults, and upgrade guidance",
-                "View author's LinkedIn Profile", "Portrait of Pradeep Gupta",
+                "He works in financial services and writes the Beyond the Stack Now newsletter on Java and production systems. The book in progress asks what makes software stay understandable and dependable for years.",
+                "Roles and dates on LinkedIn", "Portrait of Pradeep Gupta",
                 "width=\"180\" height=\"240\"",
                 "Beyond the Stack Now on Substack", "aria-label=\"Social contacts\"",
                 "aria-label=\"LinkedIn\"", "aria-label=\"X\"", "aria-label=\"GitHub\"",
@@ -150,11 +150,10 @@ class StaticSiteExporterTests {
         assertThat(author).contains("class=\"author-intro\"", "width=\"180\" height=\"240\"",
             "Professional experience").doesNotContain("IBM", "Cisco", "JPMorgan Chase",
                 "<p class=\"employer-list\">");
-        Matcher authorBioMatcher = Pattern.compile("<p class=\"author-bio\">(.*?)</p>")
-            .matcher(author);
-        assertThat(authorBioMatcher.find()).isTrue();
-        assertThat(authorBioMatcher.group(1).trim().split("\\s+"))
-            .hasSizeBetween(60, 80);
+        String socialLinks = author.substring(author.indexOf("<nav class=\"author-social-grid\""),
+            author.indexOf("</nav>", author.indexOf("<nav class=\"author-social-grid\"")));
+        assertThat(socialLinks).contains("fill=\"currentColor\"", "fill-rule=\"evenodd\"")
+            .doesNotContain("fill=\"#", "stroke=\"#");
         assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
             .filteredOn(node -> node.path("@type").asText().equals("Person"))

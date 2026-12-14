@@ -205,7 +205,7 @@ class LandingPageApplicationTests {
                 "AWS Certified Cloud Practitioner", "HashiCorp Certified: Terraform Associate",
                 "3,800+ LinkedIn followers, writing on LinkedIn and Substack",
                 "Author of the ebook Breakpoints of a Career", "Professional experience",
-                "View author's LinkedIn Profile", "Portrait of Pradeep Gupta",
+                "Roles and dates on LinkedIn", "Portrait of Pradeep Gupta",
                 "width=\"180\" height=\"240\"",
                 "Beyond the Code: Performance, Quality",
                 "Every Java Object Pays a Tax", "Andersen IT Community with Bangalore Java User Group",
@@ -218,10 +218,9 @@ class LandingPageApplicationTests {
                 "https://substack.com/@pradgupt")
             .doesNotContain("VERIFY:", "worksFor", "Elsewhere", "Godrej Capital",
                 "IBM", "Cisco", "JPMorgan Chase", "<p class=\"employer-list\">");
-        int bioWordCount = site.author().fullBio().trim().split("\\s+").length;
-        assertThat(bioWordCount).isBetween(60, 80);
+        assertThat(author).contains("He works in financial services and writes the Beyond the Stack Now newsletter on Java and production systems. The book in progress asks what makes software stay understandable and dependable for years.");
         assertThat(author.indexOf("Professional experience"))
-            .isLessThan(author.indexOf("View author's LinkedIn Profile"));
+            .isLessThan(author.indexOf("Roles and dates on LinkedIn"));
         assertThat(author.indexOf("<h2 id=\"writing-title\">Writing</h2>"))
             .isLessThan(author.indexOf("<p class=\"author-disclaimer\">"));
         assertThat(author.indexOf("<p class=\"author-disclaimer\">"))
@@ -230,7 +229,8 @@ class LandingPageApplicationTests {
         int socialEnd = author.indexOf("</nav>", socialStart) + "</nav>".length();
         String socialLinks = author.substring(socialStart, socialEnd);
         assertThat(socialLinks)
-            .doesNotContain(">LinkedIn</a>", ">X</a>", ">GitHub</a>", ">Substack</a>");
+            .doesNotContain(">LinkedIn</a>", ">X</a>", ">GitHub</a>", ">Substack</a>", "fill=\"#", "stroke=\"#");
+        assertThat(socialLinks).contains("fill=\"currentColor\"", "fill-rule=\"evenodd\"");
         assertThat(socialLinks.split("class=\"author-social-icon\"", -1)).hasSize(5);
         assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
@@ -314,9 +314,6 @@ class LandingPageApplicationTests {
         assertThat(site.flags().quizEnabled()).isFalse();
         assertThat(site.freebie().enabled()).isFalse();
         assertThat(site.launchEvent().enabled()).isFalse();
-        assertThat(site.credibility().showEmployers()).isTrue();
-        assertThat(site.credibility().employers())
-            .containsExactly("IBM", "Cisco", "JPMorgan Chase");
         assertThat(site.answers()).hasSize(14);
         assertThat(site.buzzwords()).hasSize(10);
         assertThat(site.answers().stream()
@@ -443,7 +440,7 @@ class LandingPageApplicationTests {
 
     @Test
     void employerNamesAreNotRenderedInPageContentOrStructuredData() throws Exception {
-        List<String> employers = site.credibility().employers();
+        List<String> employers = List.of("IBM", "Cisco", "JPMorgan Chase");
         for (String path : List.of("/", "/book/", "/author/", "/buzzwords/", "/answers/",
                 "/java-in-30-years/", "/java-editions/", "/jeps/", "/java-8-to-25/", "/notes/")) {
             String html = mockMvc.perform(get(path)).andExpect(status().isOk())
