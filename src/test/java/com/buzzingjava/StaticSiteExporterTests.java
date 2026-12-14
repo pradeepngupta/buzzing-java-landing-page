@@ -137,13 +137,22 @@ class StaticSiteExporterTests {
                 "Watch the talk on YouTube", "Breakpoints of a Career",
                 "Views expressed are the author's own.",
                 "AWS Certified Cloud Practitioner", "HashiCorp Certified: Terraform Associate",
-                "3,800+ LinkedIn followers, writing on LinkedIn and Substack",
+                "release history, compatibility, security defaults, and upgrade guidance",
                 "IBM", "Cisco", "JPMorgan Chase", "Portrait of Pradeep Gupta",
-                "width=\"683\" height=\"911\"",
+                "width=\"180\" height=\"240\"",
                 "Beyond the Stack Now on Substack", "aria-label=\"Social contacts\"",
                 "https://substack.com/@pradgupt")
             .doesNotContain("VERIFY:", "worksFor", "Godrej Capital",
-                "linkedinFollowers", "Elsewhere");
+                "linkedinFollowers", "Elsewhere", "where his page lists 3,800+ followers");
+        assertThat(author).contains("class=\"author-intro\"", "width=\"180\" height=\"240\"",
+            "<p class=\"employer-list\">IBM, Cisco, JPMorgan Chase</p>",
+            "Professional experience")
+            .doesNotContain("<ul><li>IBM</li>");
+        Matcher authorBioMatcher = Pattern.compile("<p class=\"author-bio\">(.*?)</p>")
+            .matcher(author);
+        assertThat(authorBioMatcher.find()).isTrue();
+        assertThat(authorBioMatcher.group(1).trim().split("\\s+"))
+            .hasSizeBetween(60, 80);
         assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
             .filteredOn(node -> node.path("@type").asText().equals("Person"))

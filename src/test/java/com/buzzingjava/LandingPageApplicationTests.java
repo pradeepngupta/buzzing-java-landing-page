@@ -206,7 +206,7 @@ class LandingPageApplicationTests {
                 "3,800+ LinkedIn followers, writing on LinkedIn and Substack",
                 "Author of the ebook Breakpoints of a Career", "Professional experience",
                 "IBM", "Cisco", "JPMorgan Chase", "Portrait of Pradeep Gupta",
-                "width=\"683\" height=\"911\"",
+                "width=\"180\" height=\"240\"",
                 "Beyond the Code: Performance, Quality",
                 "Every Java Object Pays a Tax", "Andersen IT Community with Bangalore Java User Group",
                 "2026-11-28", "Location:</strong> <span>Bengaluru</span>",
