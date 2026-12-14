@@ -1,6 +1,6 @@
 {
   "home": {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "sha256": "239997faffbc812fb71661603ba37d3c99a27e9469efe48ba205cc5a5a0ca5cf"
   },
   "timeline": {
@@ -12,11 +12,11 @@
     "sha256": "a6f829487e0d514d1a0e3400f75fe7b99383735351cae7313906c17ea9226e3c"
   },
   "buzzwords": {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "sha256": "c062829a715681f1b8d55bfbe6f58c3dd714b9d81e7336813929056bafa905eb"
   },
   "answers": {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "sha256": "36452c7cc2a0273e70957c547404b7444d367296fa07ce7767a9ef716753c056"
   },
   "jeps": {
@@ -24,11 +24,11 @@
     "sha256": "9ca5706d750425406e7e18fa12fefd08b90ff33f8691e28c43bd69b616a32cab"
   },
   "upgrade-guide": {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "sha256": "4fd241cb089ad23bd99b5378ef8727bd41d11a4958a8f85bba4b370e4d67a990"
   },
   "book": {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "sha256": "0018430315715a60a61960e31c629d1e49b64f7934e7880d47e0f0686063944e"
   },
   "author": {
@@ -36,7 +36,7 @@
     "sha256": "084292a89419b1aa6d6408425c315a208b51ad677eff12977916c41cbd2835ad"
   },
   "notes": {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "sha256": "26fe53fbe39d025ea235fcad03e8a5c1e360120a3522c891f2ded9cde3a47777"
   },
   "privacy-policy": {

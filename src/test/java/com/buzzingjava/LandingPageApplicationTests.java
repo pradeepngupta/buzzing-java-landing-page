@@ -302,6 +302,16 @@ class LandingPageApplicationTests {
     }
 
     @Test
+    void requestedPagesUseTheUpdatedDateWithoutChangingVerificationDates() {
+        for (String page : List.of("home", "book", "buzzwords", "answers", "upgrade-guide", "notes")) {
+            assertThat(site.pageLastModified().get(page)).as("last modified for %s", page)
+                .isEqualTo("2026-12-15");
+        }
+        assertThat(site.timelineLastVerified()).isEqualTo("2026-12-14");
+        assertThat(site.upgradeGuideLastVerified()).isEqualTo("2026-12-11");
+    }
+
+    @Test
     void loadsNeutralConfigurationAndFlags() {
         assertThat(site.book().title()).isEqualTo("BuzzingJava");
         assertThat(site.book().subtitle()).isEmpty();
