@@ -189,6 +189,7 @@ class StaticSiteExporterTests {
             .doesNotContain("VERIFY:", "No recent JEP maps here.", "Closed / Delivered");
         assertThat(countOccurrences(jeps, "class=\"jep-entry\"")).isEqualTo(17);
         assertThat(upgradeGuide)
+                "JDK 24 · Final", "JEP 472: Prepare to Restrict the Use of JNI",
             .contains("id=\"java-8-to-11\"", "id=\"java-11-to-17\"",
                 "id=\"java-17-to-21\"", "id=\"java-21-to-25\"",
                 "jdeps --jdk-internals", "jdeprscan --release 25",
