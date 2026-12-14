@@ -410,7 +410,8 @@ class StaticSiteExporterTests {
                 ".author-social-grid{display:flex;flex-wrap:wrap;gap:.75rem",
                 ".author-social-grid a{display:grid;place-items:center;width:2.5rem;height:2.5rem",
                 ".author-social-icon{display:block;width:1.25rem;height:1.25rem}",
-                ".author-disclaimer{margin:2rem 0 0;color:var(--muted);font-size:.75rem;text-align:left}",
+                ".author-disclaimer{margin:2rem 0 0;color:var(--muted);font-size:.85rem;text-align:left}",
+                ".author-disclaimer small{font-size:inherit}",
                 "@media (min-width:700px){.author-intro{grid-template-columns:180px minmax(0,1fr)")
             .doesNotContain("max-width:12ch", ".author-page h1{max-width:")
             .contains("grid-template-rows:auto minmax(0,1fr) auto",
