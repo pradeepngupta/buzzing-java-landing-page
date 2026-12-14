@@ -5,10 +5,10 @@
 ## Main Pages
 
 - [Homepage](https://buzzingjava.com/)
-- [Java in 30 Years](https://buzzingjava.com/java-in-30-years/)
+- [Java Timeline](https://buzzingjava.com/java-in-30-years/) — release history, LTS dates, and platform changes.
 - [Java EE, Jakarta EE and Java ME release history](https://buzzingjava.com/java-editions/)
 - [Buzzwords](https://buzzingjava.com/buzzwords/)
-- [Answers](https://buzzingjava.com/answers/)
+- [FAQs](https://buzzingjava.com/answers/) — direct answers about Java compatibility, JDK behavior, and upgrades.
 - [Recent JEPs](https://buzzingjava.com/jeps/)
 - [Java 8 to 25 Upgrade Guide](https://buzzingjava.com/java-8-to-25/)
 - [The Book](https://buzzingjava.com/book/)

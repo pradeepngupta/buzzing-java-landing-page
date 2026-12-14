@@ -60,7 +60,7 @@ public record SiteProperties(
 
     public record Organization(List<String> sameAs) {}
 
-    public record Author(String name, String bio, String photo, Social social,
+    public record Author(String name, String bio, String fullBio, String photo, Social social,
                          String newsletterUrl, List<Speaking> speaking) {
         public record Social(String linkedin, String x, String github, String substack) {}
     }
@@ -89,7 +89,8 @@ public record SiteProperties(
 
     public record Answer(String slug, String buzzwordSlug, String buzzwordTitle,
                          String question, String answer, String expansion,
-                         String relatedUrl, String relatedLabel) {}
+                         String relatedUrl, String relatedLabel,
+                         String relatedUrlSecondary, String relatedLabelSecondary) {}
 
     public record JepGroup(String buzzword, String slug, List<Jep> entries) {}
 

@@ -41,7 +41,13 @@ public final class PageModel {
     }
 
     public static void addLastModified(Model model, SiteProperties site, String pageKey) {
-        LocalDate lastModified = LocalDate.parse(site.pageLastModified().get(pageKey));
+        addLastModified(model, site, pageKey, null);
+    }
+
+    public static void addLastModified(Model model, SiteProperties site, String pageKey, String lastModifiedValue) {
+        String configuredDate = site.pageLastModified().get(pageKey);
+        LocalDate lastModified = LocalDate.parse(
+                lastModifiedValue == null || lastModifiedValue.isBlank() ? configuredDate : lastModifiedValue);
         model.addAttribute("lastUpdatedIso", lastModified.toString());
         model.addAttribute("lastUpdatedDisplay",
                 lastModified.format(DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.ENGLISH)));

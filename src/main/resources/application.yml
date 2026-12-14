@@ -4,7 +4,7 @@ spring:
   thymeleaf:
     cache: false
   config:
-    import: optional:classpath:content/further-reading.yml
+    import: optional:classpath:content/notes-curation.yml
 
 server:
   port: ${PORT:8080}
@@ -25,7 +25,7 @@ google:
 
 buzzing-java:
   api-base: ${WAITLIST_API_BASE:}
-  timeline-last-verified: "2026-12-08"
+  timeline-last-verified: "2026-12-14"
   upgrade-guide-last-verified: "2026-12-11"
   page-last-modified:
     home: "2026-12-08"
@@ -149,6 +149,8 @@ buzzing-java:
   author:
     name: "Pradeep Gupta"
     bio: "Pradeep Gupta has worked with Java from Java 1.3 (2000) through Java 25 (2025) and writes about Java in production."
+    full-bio: >-
+      Pradeep Gupta has worked with Java since Java 1.3, and his experience spans releases through Java 25. He works in financial services, where he focuses on Java in production. He writes the Beyond the Stack Now newsletter about Java and production systems. In 2026, he spoke at Beyond the Code: Performance, Quality & Smarter Solutions, hosted by Andersen IT Community with Bangalore Java User Group, with a talk titled “Every Java Object Pays a Tax.” He is the author of the ebook Breakpoints of a Career. His credentials include Sun Certified Java Programmer for Java 5, AWS Certified Cloud Practitioner, and HashiCorp Certified: Terraform Associate. He also writes on LinkedIn, where his page lists 3,800+ followers.
     photo: "images/author-photo.jpg"
     social:
       linkedin: "https://linkedin.com/in/pradgupt"
@@ -265,6 +267,21 @@ buzzing-java:
     - label: "Oracle Java Archive"
       category: "Java SE and JDK"
       url: "https://www.oracle.com/java/technologies/downloads/archive/"
+    - label: "Sun: Java Technology: The Early Years (archived)"
+      category: "Java SE and JDK"
+      url: "https://web.archive.org/web/20080226124913/http://java.sun.com/features/1998/05/birthday.html"
+    - label: "Sun: Open Sources Java Platform (archived)"
+      category: "Java SE and JDK"
+      url: "https://web.archive.org/web/20061116060636/http://www.sun.com/smi/Press/sunflash/2006-11/sunflash.20061113.1.xml"
+    - label: "Oracle: Oracle Buys Sun"
+      category: "Java SE and JDK"
+      url: "https://www.oracle.com/corporate/pressrelease/oracle-buys-sun-042009.html"
+    - label: "Oracle Java SE 6 release notes"
+      category: "Java SE and JDK"
+      url: "https://www.oracle.com/java/technologies/javase/6-relnotes.html"
+    - label: "OpenJDK JDK 6 project"
+      category: "Java SE and JDK"
+      url: "https://openjdk.org/projects/jdk6/"
     - label: "OpenJDK JDK 7 release and feature history"
       category: "Java SE and JDK"
       url: "https://openjdk.org/projects/jdk7/"
@@ -374,6 +391,26 @@ buzzing-java:
       category: "Java EE, Jakarta EE, and Java ME"
       url: "https://jcp.org/en/jsr/detail?id=139"
   timeline-sections:
+    - title: "Before Java"
+      entries:
+        - anchor: "green-project"
+          year: "Early 1990s"
+          version: "Green Project and Oak"
+          title: "Early 1990s: the Green Project and Oak"
+          lts: ""
+          happened: "Sun began the Green Project in 1991 to anticipate the convergence of computers and digitally controlled consumer devices. James Gosling created Oak for the project."
+          impact: "Oak was processor-independent, allowing the project's device to control different appliances while displaying animation."
+          verification: ""
+          divider-before: ""
+        - anchor: "java-1995"
+          year: "1995"
+          version: "Java"
+          title: "1995: Java reaches the public"
+          lts: ""
+          happened: "Sun announced Java at SunWorld on May 23, 1995. That spring, the team released Java source as a full public alpha. WebRunner, later officially known as HotJava, demonstrated animated and executable content in a browser."
+          impact: "The public alpha and browser demonstration introduced Java to developers and an internet audience."
+          verification: ""
+          divider-before: ""
     - title: "The Sun era"
       entries:
         - anchor: "java-1996"
@@ -436,6 +473,15 @@ buzzing-java:
           impact: "Type erasure kept generic classes interoperable with pre-generics binaries; executors, concurrent collections, and the revised memory model added explicit thread-safety contracts."
           verification: ""
           divider-before: ""
+        - anchor: "java-2006"
+          year: "2006"
+          version: "Java SE 6 and OpenJDK"
+          title: "Java SE 6 and the OpenJDK project"
+          lts: ""
+          happened: "Java SE 6 arrived in 2006. On November 13, Sun released the first components of its Java SE implementation under GPLv2 through the OpenJDK project."
+          impact: "The initial release included HotSpot and javac; Sun planned to release a buildable JDK in the first quarter of 2007."
+          verification: ""
+          divider-before: ""
     - title: "The Oracle era"
       entries:
         - anchor: "java-2011"
@@ -446,7 +492,7 @@ buzzing-java:
           codename: "Dolphin"
           happened: "Java 7 added try-with-resources, diamond syntax and NIO.2. Lambdas and modules remained deferred to later releases."
           impact: "Try-with-resources made `close()` run after a resource-using block, including when that block exits by throwing."
-          divider-before: ""
+          divider-before: "Oracle announces agreement to acquire Sun (April 20, 2009)"
         - anchor: "java-2014"
           year: "2014"
           version: "Java 8"
@@ -588,7 +634,7 @@ buzzing-java:
   answers:
     - slug: "why-java"
       related-url: "java-in-30-years/"
-      related-label: "Timeline"
+      related-label: "Java Timeline"
       question: "Why is Java still widely used?"
       answer: "Java remains widely used because mature runtimes, broad libraries, and a large engineering ecosystem support business-critical software. Backward compatibility and predictable upgrade paths help organizations evolve systems without repeatedly rewriting working programs."
       expansion: "Adoption is also sustained by a large pool of developers, established operational practice, and tooling that can inspect and diagnose production behavior."
@@ -600,7 +646,7 @@ buzzing-java:
       expansion: "Longevity is not a property of a language alone. It comes from disciplined interfaces, tests, ownership, deployment practice, and the ability to retire parts safely."
     - slug: "backward-compatibility"
       related-url: "java-in-30-years/#java-2017"
-      related-label: "Timeline"
+      related-label: "Java Timeline"
       question: "What does Java backward compatibility mean?"
       answer: "Java backward compatibility means that existing class files and supported APIs can usually continue running or compiling under a compatible later release. It reduces migration risk, but applications can still depend on removed APIs or implementation details."
       expansion: "Test real dependencies and runtime behavior. Compatibility is a contract with practical limits, not a guarantee that every old command-line option or library remains supported."
@@ -610,13 +656,15 @@ buzzing-java:
       question: "How should teams upgrade Java safely?"
       answer: "Treat an upgrade as a measured migration: record the current baseline, update dependencies, run existing tests, exercise production-like workloads, and stage rollout with rollback criteria. Upgrade one meaningful risk at a time."
       expansion: "Check removed modules, build plugins, native dependencies, container assumptions, security configuration, monitoring, and observability before broad deployment."
+      related-url-secondary: "jeps/"
+      related-label-secondary: "JEPs"
     - slug: "simple-is-hard"
       related-url: "buzzwords/#simple"
       related-label: "Buzzwords"
       buzzword-slug: "simple"
       buzzword-title: "Simple Is Hard"
       question: "What did Java mean by simplicity?"
-      answer: "Java omitted pointer arithmetic and manual memory management from its ordinary programming model, reducing the number of low-level operations application code must manage."
+      answer: "Java keeps pointer arithmetic and manual memory management out of ordinary application code. System design still requires explicit boundaries, resource lifetimes, and failure handling."
       expansion: "The language still needs clear responsibilities, bounded dependencies, and explicit resource lifetimes for files, sockets, and other external resources."
     - slug: "objects-and-responsibility"
       related-url: "buzzwords/#objects"
@@ -628,7 +676,7 @@ buzzing-java:
       expansion: "In Java, private fields and public methods make the boundary explicit. Callers depend on the method contract rather than direct access to implementation state."
     - slug: "write-once-run-anywhere"
       related-url: "java-in-30-years/"
-      related-label: "Timeline"
+      related-label: "Java Timeline"
       buzzword-slug: "wora"
       buzzword-title: "Write Once, Run Anywhere"
       question: "What does Write Once, Run Anywhere actually guarantee?"
@@ -703,10 +751,24 @@ buzzing-java:
           verify: "Check source-file launch scripts for imports, entry points, and the target JDK."
     - buzzword: "Objects and Responsibility"
       slug: "objects"
-      entries: []
+      entries:
+        - number: "513"
+          name: "Flexible Constructor Bodies"
+          jdk-version: "25"
+          status: "Closed / Delivered"
+          stable: "Constructors still initialize superclass state before the object can be used."
+          change: "JDK 25 allows safe statements before an explicit super(...) or this(...) constructor invocation."
+          verify: "Compile constructor bodies at the intended source level and test superclass-constructor interactions."
     - buzzword: "Write Once, Run Anywhere"
       slug: "wora"
-      entries: []
+      entries:
+        - number: "503"
+          name: "Remove the 32-bit x86 Port"
+          jdk-version: "25"
+          status: "Closed / Delivered"
+          stable: "The JVM continues to execute class files on supported platforms."
+          change: "JDK 25 removes the source code and build support for the 32-bit x86 port."
+          verify: "Confirm the target JDK and dependencies support the deployment architecture."
     - buzzword: "Security by Default"
       slug: "security"
       entries:
@@ -760,7 +822,14 @@ buzzing-java:
           verify: "Trace context propagation across task boundaries and confirm each binding has the intended scope."
     - buzzword: "The Myth of Interpreted vs. Compiled"
       slug: "compiled"
-      entries: []
+      entries:
+        - number: "515"
+          name: "Ahead-of-Time Method Profiling"
+          jdk-version: "25"
+          status: "Closed / Delivered"
+          stable: "The JVM continues to use method profiles to guide just-in-time compilation."
+          change: "JDK 25 can make profiles from a prior training run available at startup, helping the JIT compile methods sooner."
+          verify: "Compare training and production workloads, and measure startup and warmup with the target JDK."
     - buzzword: "Distributed Systems by Default"
       slug: "distributed"
       entries:
@@ -812,13 +881,6 @@ buzzing-java:
     - buzzword: "Change Is the Only Constant"
       slug: "change"
       entries:
-        - number: "513"
-          name: "Flexible Constructor Bodies"
-          jdk-version: "25"
-          status: "Final"
-          stable: "Constructors still initialize superclass state before the object can be used."
-          change: "JDK 25 allows safe statements before an explicit super(...) or this(...) constructor invocation."
-          verify: "Compile constructor bodies at the intended source level and test superclass-constructor interactions."
         - number: "504"
           name: "Remove the Applet API"
           jdk-version: "26"

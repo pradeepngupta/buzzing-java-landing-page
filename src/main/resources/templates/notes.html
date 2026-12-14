@@ -7,7 +7,7 @@
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
 <main id="main" class="wrap page-shell"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Notes</span></nav>
-<p class="section-index">Beyond the Stack Now</p><h1>Notes</h1><p class="page-lede">The newest 20 dated posts cover Java, JDK 25 and 27, memory safety, and production-system design.</p>
+<p class="section-index">Beyond the Stack Now</p><h1>Notes</h1><p class="page-lede">Essays on Java, the JDK and production systems from the Beyond the Stack Now newsletter.</p>
 <p><a class="text-link" th:href="${site.author.social.substack}" target="_blank" rel="noopener" data-umami-event="notes_substack_secondary">Visit the newsletter on Substack</a></p>
 <th:block th:replace="~{fragments :: newsletterReading('notes')}"></th:block>
 <section class="notes-archive" aria-labelledby="notes-archive-heading">
@@ -15,7 +15,7 @@
   <ol>
     <li th:each="note : ${notesEntries}">
       <h3><a th:href="${furtherReadingHelper.trackedUrl(note.link(), 'notes')}" th:text="${note.title()}" target="_blank" rel="noopener"></a></h3>
-      <time th:datetime="${note.date()}" th:text="${note.date()}"></time>
+      <time th:datetime="${note.date()}" th:text="${#temporals.format(note.date(), 'MMM d, yyyy')}"></time>
       <p th:if="${!note.subtitle().isBlank()}" th:text="${note.subtitle()}"></p>
     </li>
   </ol>

@@ -30,7 +30,7 @@ public class LandingPageController {
 
     @GetMapping({"/book-preview", "/book-preview/"})
     public String bookPreview(Model model) throws IOException {
-        requireLiveSample();
+        requireLiveSample("content/sample-chapter.md");
         PageModel.addTo(model, properties);
         String headline = "Java and trusted, long-lived software";
         String description = "A sample chapter about Java's engineering contracts and the systems built around them.";
@@ -50,7 +50,7 @@ public class LandingPageController {
 
     @GetMapping({"/book-preview/change-is-the-only-constant", "/book-preview/change-is-the-only-constant/"})
     public String changeIsTheOnlyConstantPreview(Model model) throws IOException {
-        requireLiveSample();
+        requireLiveSample("content/change-is-the-only-constant.md");
         PageModel.addTo(model, properties);
         model.addAttribute("previewPages", bookPreviewContent.pages("content/change-is-the-only-constant.md", 22, Integer.MAX_VALUE));
         model.addAttribute("previewLabel", "SAMPLE CHAPTER / 02");
@@ -63,7 +63,7 @@ public class LandingPageController {
 
     @GetMapping({"/sample-chapter-2", "/sample-chapter-2/"})
     public String sampleChapterTwoRedirect(Model model) {
-        requireLiveSample();
+        requireLiveSample("content/change-is-the-only-constant.md");
         PageModel.addTo(model, properties);
         model.addAttribute("pageTitle", "Opening Sample Chapter 2 | Buzzing Java");
         model.addAttribute("pageDescription", "Open a sample chapter from BuzzingJava about durable software and Java engineering principles.");
@@ -73,8 +73,8 @@ public class LandingPageController {
         return "sample-chapter-2-redirect";
     }
 
-    private void requireLiveSample() {
-        if (!properties.flags().sampleChapterLive()) {
+    private void requireLiveSample(String resourcePath) {
+        if (!properties.flags().sampleChapterLive() || !bookPreviewContent.resourceExists(resourcePath)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
     }
@@ -102,6 +102,7 @@ public class LandingPageController {
     @GetMapping({"/java-in-30-years", "/java-in-30-years/"})
     public String timeline(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "timeline");
         PageModel.addTimelineMetadata(model, properties);
         model.addAttribute("pageTitle", "Java Timeline: 30 Years of Releases and LTS Versions");
         model.addAttribute("pageDescription", PageModel.timelineDescription(properties));
@@ -110,9 +111,9 @@ public class LandingPageController {
                 "https://buzzingjava.com/java-in-30-years/",
                 "Java Timeline: 30 Years of Releases and LTS Versions",
                 PageModel.JAVA_TIMELINE_ARTICLE_DESCRIPTION,
-                properties.timelineLastVerified()));
+                properties.pageLastModified().get("timeline")));
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
-                "https://buzzingjava.com/java-in-30-years/", "Home", "Timeline"));
+                "https://buzzingjava.com/java-in-30-years/", "Home", "Java Timeline"));
         return "java-in-30-years";
     }
 
@@ -129,7 +130,7 @@ public class LandingPageController {
                 "Release dates, Java SE baselines, and specification changes for Java EE, Jakarta EE, and Java ME.",
                 properties.pageLastModified().get("java-editions")));
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
-                "https://buzzingjava.com/java-editions/", "Home", "Timeline", "Java editions"));
+                "https://buzzingjava.com/java-editions/", "Home", "Java Timeline", "Java editions"));
         return "java-editions";
     }
 
@@ -155,11 +156,11 @@ public class LandingPageController {
         PageModel.addTo(model, properties);
         PageModel.addLastModified(model, properties, "answers");
         model.addAttribute("faqJson", PageModel.faqJson(properties));
-        model.addAttribute("pageTitle", "Java Answers | BuzzingJava");
+        model.addAttribute("pageTitle", "Java FAQs: Questions Answered Directly | BuzzingJava");
         model.addAttribute("pageDescription", "Fourteen answers about Java API compatibility, JDK behavior, and upgrade checks from Java 8 to 25.");
         model.addAttribute("canonicalUrl", "https://buzzingjava.com/answers/");
         model.addAttribute("breadcrumbJson", PageModel.breadcrumbJson(
-                "https://buzzingjava.com/answers/", "Home", "Answers"));
+                "https://buzzingjava.com/answers/", "Home", "FAQs"));
         return "answers";
     }
 
@@ -200,6 +201,7 @@ public class LandingPageController {
     @GetMapping({"/java-8-to-25", "/java-8-to-25/"})
     public String java8To25(Model model) {
         PageModel.addTo(model, properties);
+        PageModel.addLastModified(model, properties, "upgrade-guide");
         PageModel.addUpgradeGuideMetadata(model, properties);
         model.addAttribute("pageTitle", "Java 8 to 25 Upgrade Guide | BuzzingJava");
         model.addAttribute("pageDescription", "A four-step LTS upgrade guide covering Java 8 to 11, 11 to 17, 17 to 21, and 21 to 25.");

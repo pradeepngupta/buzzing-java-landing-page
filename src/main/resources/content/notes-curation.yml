@@ -1,1 +1,26 @@
-notes: []
+buzzing-java:
+  further-reading:
+    - title: "The 40 GB Lie in Your Java 27 Upgrade Plan"
+      url: "https://beyondthestacknow.substack.com/p/the-40-gb-lie-in-your-java-27-upgrade"
+      reason: "What I measured on JDK 25 and 27, what I got wrong as a junior, and what I learned from my first public talk."
+      pages: ["upgrades", "jeps"]
+    - title: "Java Is Memory-Safe. Java4Shell Didn't Care."
+      url: "https://beyondthestacknow.substack.com/p/java-is-memory-safe-java4shell-didnt"
+      reason: "When the JVM's performance optimization becomes its weakest link"
+      pages: ["buzzwords", "answers"]
+    - title: "I Memorized Java in 2005. It Took Me 21 Years to Understand It."
+      url: "https://beyondthestacknow.substack.com/p/i-memorized-java-in-2005-it-took"
+      reason: "Java hasn't changed as much as I have. Here's what production taught me that no tutorial did."
+      pages: ["author", "timeline"]
+    - title: "A Plan, a Plot Twist, and a Month of Silence"
+      url: "https://beyondthestacknow.substack.com/p/a-plan-a-plot-twist-and-a-month-of"
+      reason: "What happened behind the scenes of Buzzing Java, and why I stayed silent until now."
+      pages: ["book"]
+    - title: "The Programming Language Everyone Underestimates"
+      url: "https://beyondthestacknow.substack.com/p/the-programming-language-everyone"
+      reason: "Why are the most important enterprise systems still rewarded with the same design thinking that engineers have trusted for decades?"
+      pages: ["home", "answers"]
+    - title: "Your “Simple” System Design Is Probably Why It Fails in Production Systems"
+      url: "https://beyondthestacknow.substack.com/p/your-simple-system-design-is-probably"
+      reason: "Four production failures that reveal what “simple” system designs ignore until it’s too late"
+      pages: ["buzzwords"]

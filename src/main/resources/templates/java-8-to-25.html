@@ -73,10 +73,11 @@
   </section>
 
   <nav class="page-related" aria-label="Related references">
-    <a href="java-in-30-years/">The timeline: when Java changes arrived</a>
+    <a href="java-in-30-years/">Java Timeline: when changes arrived</a>
     <a href="jeps/">Recent JEPs: what is new in the JDK</a>
-    <a href="answers/#upgrading-safely">Answer: how to upgrade Java safely</a>
+    <a href="answers/#upgrading-safely">Read the related answer: how to upgrade Java safely</a>
   </nav>
+  <p class="last-updated">Last updated: <time th:datetime="${lastUpdatedIso}" th:text="${lastUpdatedDisplay}">December 14, 2026</time></p>
   <p class="last-updated">Last verified: <time th:datetime="${upgradeGuideLastVerified}" th:text="${upgradeGuideLastVerifiedDisplay}">December 11, 2026</time></p>
   <th:block th:replace="~{fragments :: newsletterReading('upgrades')}"></th:block>
   <section class="timeline-cta" aria-label="Project updates">

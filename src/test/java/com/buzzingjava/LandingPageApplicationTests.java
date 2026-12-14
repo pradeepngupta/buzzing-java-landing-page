@@ -1,6 +1,7 @@
 package com.buzzingjava;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -8,7 +9,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.buzzingjava.config.SiteProperties;
+import com.buzzingjava.notes.NotesSnapshotService;
+import com.buzzingjava.web.BookPreviewContent;
 import com.buzzingjava.web.FurtherReadingHelper;
+import com.buzzingjava.web.LandingPageController;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
@@ -20,8 +24,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpStatus;
+import org.springframework.ui.ExtendedModelMap;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.server.ResponseStatusException;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -29,6 +36,7 @@ import org.springframework.test.web.servlet.MockMvc;
 class LandingPageApplicationTests {
     @Autowired MockMvc mockMvc;
     @Autowired SiteProperties site;
+    @Autowired NotesSnapshotService notesSnapshotService;
     private final FurtherReadingHelper furtherReadingHelper = new FurtherReadingHelper();
 
     @Test
@@ -56,10 +64,10 @@ class LandingPageApplicationTests {
         List<SiteProperties.Jep> entries = site.jepGroups().stream()
             .flatMap(group -> group.entries().stream()).toList();
         assertThat(site.jepGroups()).hasSize(10);
-        assertThat(entries).hasSize(15)
+        assertThat(entries).hasSize(17)
             .allSatisfy(jep -> assertThat(jep.status())
-                .isIn("Final", "Product feature", "Default", "Removed"));
-        assertThat(html.split("class=\"jep-entry\"", -1)).hasSize(16);
+                .isIn("Final", "Product feature", "Default", "Removed", "Closed / Delivered"));
+        assertThat(html.split("class=\"jep-entry\"", -1)).hasSize(18);
         assertThat(html)
             .contains("Recent JEPs, read through the buzzwords",
                 "JEP 444: Virtual Threads", "JDK 27 · Default",
@@ -67,8 +75,14 @@ class LandingPageApplicationTests {
                 "https://openjdk.org/jeps/534", "https://openjdk.org/jeps/486",
                 "JEP 512: Compact Source Files and Instance Main Methods",
                 "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3",
-                "href=\"java-8-to-25/\"", "No recent JEP maps here.")
-            .doesNotContain("VERIFY:", "Closed / Delivered");
+                "JEP 503: Remove the 32-bit x86 Port",
+                "JEP 515: Ahead-of-Time Method Profiling",
+                "JEP 513: Flexible Constructor Bodies",
+                "JDK 25 · Closed / Delivered",
+                "href=\"java-8-to-25/\"", "No JEP in this range maps directly to:",
+                "<span>Failure Is the Baseline</span>")
+            .doesNotContain("VERIFY:", "No recent JEP maps here.",
+                "href=\"jeps/#buzzword-failure\"", "id=\"buzzword-failure\"");
         assertThat(structuredData(html))
             .noneMatch(node -> node.path("@type").asText().equals("FAQPage"));
     }
@@ -98,7 +112,15 @@ class LandingPageApplicationTests {
 
     @Test
     void furtherReadingStartsEmptyAndTrackingPreservesExistingQueryAndFragment() {
-        assertThat(site.furtherReading()).isEmpty();
+        assertThat(site.furtherReading()).hasSize(6);
+        assertThat(site.furtherReading().stream().map(SiteProperties.FurtherReading::title).toList())
+            .containsExactly(
+                "The 40 GB Lie in Your Java 27 Upgrade Plan",
+                "Java Is Memory-Safe. Java4Shell Didn't Care.",
+                "I Memorized Java in 2005. It Took Me 21 Years to Understand It.",
+                "A Plan, a Plot Twist, and a Month of Silence",
+                "The Programming Language Everyone Underestimates",
+                "Your “Simple” System Design Is Probably Why It Fails in Production Systems");
         assertThat(furtherReadingHelper.forPage(site, "notes")).isEmpty();
         assertThat(furtherReadingHelper.trackedUrl(
                 "https://beyondthestacknow.substack.com/p/verified-post?ref=archive&utm_source=old#java"))
@@ -137,18 +159,20 @@ class LandingPageApplicationTests {
         assertThat(html)
             .contains("BuzzingJava", "data-theme-toggle", "Stay on the list.",
                 "Toggle navigation", "footer-groups", "The Book",
-                "Answers", "Timeline", "Upgrade guide",
+                "FAQs", "Java Timeline", "Upgrade guide", "Start with a reference page",
+                "JDK changes, read through the buzzwords",
                 "The plan changed:", "book/#what-changed", "href=\"author/\"",
                 "Join the waitlist",
                 "BuzzingJava is a reference library on Java, and the home of a book in progress about trusted, long-lived software.")
-            .doesNotContain("40M Events/Day", "350+ Members", "Until launch",
+            .doesNotContain("40M Events/Day", "350+ Members", "Until launch", "02 / Stay in touch",
                 "book-cover-hero", "The Hidden Reason Java",
                 "Sun Certified Java Programmer", "hero-art");
+        assertThat(html.split("From Java 8 to 25", -1)).hasSize(2);
         assertThat(html.indexOf("id=\"waitlist-form\""))
-            .isLessThan(html.indexOf("Five reference pages"));
+            .isLessThan(html.indexOf("Start with a reference page"));
         assertThat(html.indexOf("What to expect"))
             .isLessThan(html.indexOf("id=\"waitlist-form\""));
-        assertThat(html.indexOf("Five reference pages"))
+        assertThat(html.indexOf("Start with a reference page"))
             .isLessThan(html.indexOf("The author"));
     }
 
@@ -159,6 +183,10 @@ class LandingPageApplicationTests {
             .andExpect(header().doesNotExist("Location"))
             .andReturn().getResponse().getContentAsString();
         assertThat(book).contains("id=\"what-changed\"", "id=\"waitlist-form\"",
+            "Part 1: The Original Promises", "Chapter 1: Java&#39;s Enduring Buzz",
+            "Java developers and technical leads who maintain production applications, and engineers earlier in their careers who want the reasoning behind the platform.")
+            .doesNotContain("<ol class=\"outline-list\">");
+        assertThat(book).contains(
             "Appendix A: Major Inflection Points in Java&#39;s Evolution",
             "Appendix B: The Buzzwords as a Decision Framework",
             "Appendix C: Production Readiness Checklist for Java Systems",
@@ -181,6 +209,12 @@ class LandingPageApplicationTests {
                 "Beyond the Stack Now on Substack", "aria-label=\"Social contacts\"",
                 "https://substack.com/@pradgupt")
             .doesNotContain("VERIFY:", "worksFor", "Elsewhere", "Godrej Capital");
+        int bioWordCount = site.author().fullBio().trim().split("\\s+").length;
+        assertThat(bioWordCount).isBetween(100, 130);
+        assertThat(author.indexOf("<h3 id=\"employers-title\">Professional experience</h3>"))
+            .isLessThan(author.indexOf("<p class=\"author-views\">"));
+        assertThat(author.indexOf("<p class=\"author-views\">"))
+            .isLessThan(author.indexOf("<ul><li>IBM</li>"));
         assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
             .filteredOn(node -> node.path("@type").asText().equals("Person"))
@@ -195,6 +229,41 @@ class LandingPageApplicationTests {
         mockMvc.perform(get("/book-preview/")).andExpect(status().isNotFound());
         mockMvc.perform(get("/book-preview/change-is-the-only-constant/")).andExpect(status().isNotFound());
         mockMvc.perform(get("/sample-chapter-2/")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void sampleRoutesRemain404WhenEnabledButContentFilesAreMissing() {
+        SiteProperties properties = withSampleChapterFlag(true);
+        BookPreviewContent content = new BookPreviewContent();
+        assertThat(content.resourceExists("content/sample-chapter.md")).isFalse();
+        assertThat(content.resourceExists("content/change-is-the-only-constant.md")).isFalse();
+        LandingPageController controller = new LandingPageController(
+                properties, content, notesSnapshotService);
+
+        assertNotFound(() -> controller.bookPreview(new ExtendedModelMap()));
+        assertNotFound(() -> controller.changeIsTheOnlyConstantPreview(new ExtendedModelMap()));
+        assertNotFound(() -> controller.sampleChapterTwoRedirect(new ExtendedModelMap()));
+    }
+
+    private SiteProperties withSampleChapterFlag(boolean enabled) {
+        SiteProperties.Flags flags = site.flags();
+        return new SiteProperties(site.book(), site.cta(),
+                new SiteProperties.Flags(flags.publisherNamed(), flags.publicationDateShown(),
+                        flags.buyLinksShown(), flags.bookTitleRevealed(), enabled,
+                        flags.extraSampleChaptersShown(), flags.quizEnabled()),
+                site.waitlist(), site.freebie(), site.credibility(), site.perks(), site.seo(),
+                site.organization(), site.launchEvent(), site.apiBase(), site.author(),
+                site.timelineLastVerified(), site.upgradeGuideLastVerified(), site.pageLastModified(),
+                site.timeline(), site.timelineSections(), site.ltsReleases(), site.javaEeReleases(),
+                site.javaMeReleases(), site.timelineSources(), site.buzzwords(), site.answers(),
+                site.jepGroups(), site.furtherReading(), site.chapters(), site.landingSlots());
+    }
+
+    private void assertNotFound(org.assertj.core.api.ThrowableAssert.ThrowingCallable operation) {
+        assertThatThrownBy(operation)
+                .isInstanceOf(ResponseStatusException.class)
+                .satisfies(exception -> assertThat(((ResponseStatusException) exception).getStatusCode())
+                        .isEqualTo(HttpStatus.NOT_FOUND));
     }
 
     @Test
@@ -257,6 +326,9 @@ class LandingPageApplicationTests {
     void answersStructuredDataMatchesVisibleAnswersOnly() throws Exception {
         String answersHtml = mockMvc.perform(get("/answers/")).andExpect(status().isOk())
             .andReturn().getResponse().getContentAsString();
+        assertThat(answersHtml)
+            .contains("<title>Java FAQs: Questions Answered Directly | BuzzingJava</title>",
+                "<h1>Java FAQs</h1>", "Fourteen answers about Java compatibility");
         JsonNode faq = structuredData(answersHtml).stream()
             .filter(node -> node.path("@type").asText().equals("FAQPage"))
             .findFirst().orElseThrow();
@@ -277,6 +349,11 @@ class LandingPageApplicationTests {
             assertThat(structuredData(html))
                 .noneMatch(node -> node.path("@type").asText().equals("FAQPage"));
         }
+        JsonNode faqBreadcrumb = structuredData(answersHtml).stream()
+            .filter(node -> node.path("@type").asText().equals("BreadcrumbList"))
+            .findFirst().orElseThrow();
+        assertThat(faqBreadcrumb.path("itemListElement").get(1).path("name").asText())
+            .isEqualTo("FAQs");
     }
 
     @Test
@@ -310,6 +387,41 @@ class LandingPageApplicationTests {
         assertThat(explanations.get("performance")).contains("Garbage-collector", "JIT", "JDK releases");
         assertThat(explanations.get("distributed")).contains("latency", "duplicate", "partial success");
         assertThat(explanations.get("change")).contains("compatibility", "deprecation for removal");
+        SiteProperties.Answer simpleAnswer = site.answers().stream()
+            .filter(answer -> answer.slug().equals("simple-is-hard"))
+            .findFirst().orElseThrow();
+        assertThat(simpleAnswer.answer())
+            .contains("pointer arithmetic", "manual memory management",
+                "explicit boundaries", "resource lifetimes", "failure handling");
+        SiteProperties.Answer upgradeAnswer = site.answers().stream()
+            .filter(answer -> answer.slug().equals("upgrading-safely"))
+            .findFirst().orElseThrow();
+        assertThat(upgradeAnswer.relatedLabelSecondary()).isEqualTo("JEPs");
+        assertThat(upgradeAnswer.relatedUrlSecondary()).isEqualTo("jeps/");
+    }
+
+    @Test
+    void notesUseEditorialLeadAndFormattedPublicationDates() throws Exception {
+        String html = mockMvc.perform(get("/notes/")).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(html)
+            .contains("Essays on Java, the JDK and production systems from the Beyond the Stack Now newsletter.",
+                "datetime=\"2026-12-10\">Dec 10, 2026</time>");
+    }
+
+    @Test
+    void timelineAndFaqsUseRenamedBreadcrumbLabels() throws Exception {
+        String timeline = mockMvc.perform(get("/java-in-30-years/")).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(timeline)
+            .contains("<h1>Java Timeline: 30 Years of Releases and LTS Versions</h1>")
+            .contains("aria-current=\"page\">Java Timeline</span>")
+            .contains("Last verified: <time datetime=\"2026-12-14\">December 14, 2026</time>");
+        JsonNode timelineBreadcrumb = structuredData(timeline).stream()
+            .filter(node -> node.path("@type").asText().equals("BreadcrumbList"))
+            .findFirst().orElseThrow();
+        assertThat(timelineBreadcrumb.path("itemListElement").get(1).path("name").asText())
+            .isEqualTo("Java Timeline");
     }
 
     @Test

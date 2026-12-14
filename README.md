@@ -59,9 +59,9 @@ All page content is in `src/main/resources/application.yml`, bound to the typed 
 ## Redesign structure
 
 - Shared Thymeleaf header, footer, theme toggle, waitlist include, and page-shell styles live under `src/main/resources/templates/fragments.html`.
-- Reference pages: `/java-in-30-years/`, `/buzzwords/`, `/answers/`, `/jeps/`, `/java-8-to-25/`, `/book/`, `/author/`, and `/notes/`, plus the privacy and terms URLs.
-- `/book-preview/` and its secondary sample routes return 404 and are omitted from static export, sitemap, and `llms.txt` while `flags.sampleChapterLive` is false.
-- `src/main/resources/content/further-reading.yml` is intentionally empty until verified Substack article titles, URLs, one-line reasons, and relevant page slugs are supplied. A page renders no newsletter section without a matching article; an article can name at most three pages and each page displays at most three.
+- Reference pages: Java Timeline (`/java-in-30-years/`), Buzzwords (`/buzzwords/`), FAQs (`/answers/`), JEPs (`/jeps/`), and the Java 8 to 25 guide (`/java-8-to-25/`); project pages include `/book/`, `/author/`, and `/notes/`, plus the privacy and terms URLs.
+- `/book-preview/` and its secondary sample routes return 404 when the sample flag is off or the corresponding content file is missing. A renewed, approved sample belongs under `src/main/resources/content/`; the routes are omitted from static export, sitemap, and `llms.txt` while unavailable.
+- `src/main/resources/content/notes-curation.yml` maps verified notes to relevant pages using their snapshot subtitles as reasons. A page renders no newsletter section without a matching article; an article can name at most three pages and each page displays at most three.
 - The quiz route is present as a noindex placeholder and is omitted from static export while `flags.quizEnabled` is false.
 - Content is configured in `buzzing-java` sections in `application.yml` or can be added as resource data following the same typed model pattern.
 
@@ -111,7 +111,7 @@ The waitlist JavaScript already captures these parameters and includes them in t
 
 ## Architecture and future work
 
-The current flow is `Spring Boot + Thymeleaf -> responsive landing page -> static dist/ export`. Further-reading entries are loaded from `content/further-reading.yml`; add only verified Substack article details and no more than three relevant page slugs per article.
+The current flow is `Spring Boot + Thymeleaf -> responsive landing page -> static dist/ export`. Further-reading entries are loaded from `content/notes-curation.yml`; use the exact title and subtitle from the committed notes snapshot and no more than three relevant page slugs per article.
 
 The waitlist validates the request, checks the configured Google Sheet email column for duplicates, and appends new signups to the sheet.
 

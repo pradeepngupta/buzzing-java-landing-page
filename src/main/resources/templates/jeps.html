@@ -16,12 +16,11 @@
 
   <nav class="timeline-jump" aria-label="Jump to buzzword groups">
     <strong>Jump to:</strong>
-    <a th:each="group : ${site.jepGroups}" th:href="|jeps/#buzzword-${group.slug}|" th:text="${group.buzzword}">Buzzword</a>
+    <a th:each="group : ${site.jepGroups}" th:if="${!group.entries.isEmpty()}" th:href="|jeps/#buzzword-${group.slug}|" th:text="${group.buzzword}">Buzzword</a>
   </nav>
 
-  <section th:each="group : ${site.jepGroups}" class="jep-group" th:id="|buzzword-${group.slug}|">
+  <section th:each="group : ${site.jepGroups}" th:if="${!group.entries.isEmpty()}" class="jep-group" th:id="|buzzword-${group.slug}|">
     <h2 th:text="${group.buzzword}">Buzzword</h2>
-    <p th:if="${group.entries.isEmpty()}">No recent JEP maps here.</p>
     <article th:each="jep : ${group.entries}" class="jep-entry">
       <h3><a th:href="|https://openjdk.org/jeps/${jep.number}|" target="_blank" rel="noopener" th:text="|JEP ${jep.number}: ${jep.name}|">JEP title</a></h3>
       <p class="jep-meta" th:text="|JDK ${jep.jdkVersion} · ${jep.status}|">JDK version · status</p>
@@ -30,6 +29,9 @@
       <p><strong>Verify:</strong> <span th:text="${jep.verify}">What to verify.</span></p>
     </article>
   </section>
+  <p th:if="${!site.jepGroups.?[entries.isEmpty()].isEmpty()}">No JEP in this range maps directly to:
+    <span th:each="group, stat : ${site.jepGroups.?[entries.isEmpty()]}" th:text="${stat.first ? group.buzzword : ', ' + group.buzzword}">Buzzword</span>.
+  </p>
 
   <section class="sources-block" aria-labelledby="jep-sources-title">
     <h2 id="jep-sources-title">OpenJDK release pages</h2>
@@ -45,7 +47,7 @@
   </section>
 
   <nav class="page-related" aria-label="Related references">
-    <a href="java-in-30-years/">The release timeline: Java history</a>
+    <a href="java-in-30-years/">Java Timeline: Java history</a>
     <a href="java-8-to-25/">The upgrade guide: what teams should change</a>
     <a href="buzzwords/">All ten Java buzzwords</a>
   </nav>

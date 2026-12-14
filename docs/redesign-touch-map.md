@@ -17,7 +17,7 @@
 - `src/main/resources/static/sitemap.xml`
 - `src/main/resources/static/llms.txt`
 - `src/main/resources/content/notes-snapshot.yml` — committed RSS snapshot used when fetching is unavailable.
-- `src/main/resources/content/notes-curation.yml` — intentionally empty article-to-page mappings.
+- `src/main/resources/content/notes-curation.yml` — note-to-page mappings using the snapshot titles and subtitles.
 - `src/test/java/com/buzzingjava/LandingPageApplicationTests.java`
 - `src/test/java/com/buzzingjava/StaticSiteExporterTests.java`
 - `src/test/java/com/buzzingjava/notes/NotesFeedClientTests.java`
@@ -42,7 +42,7 @@ The only allowed form-related change is the `buzzing-java.cta.label` value in `s
 
 The `/java-editions/` page has its own controller route, template, exporter write, sitemap entry, `llms.txt` entry, breadcrumb, and TechArticle JSON-LD. It contains the Java EE, Jakarta EE, and Java ME release-history tables moved from the timeline.
 
-The notes importer uses `java.net.http.HttpClient` to fetch the Substack RSS feed with a 10-second timeout. It reads title, link, publication date, and subtitle only. On fetch failure, export logs a warning and uses `content/notes-snapshot.yml`; tests mock the feed source and run offline. `content/notes-curation.yml` remains empty until page mappings and one-line reasons are provided.
+The notes importer uses `java.net.http.HttpClient` to fetch the Substack RSS feed with a 10-second timeout. It reads title, link, publication date, and subtitle only. On fetch failure, export logs a warning and uses `content/notes-snapshot.yml`; tests mock the feed source and run offline. `content/notes-curation.yml` maps the exact snapshot titles to pages and uses each snapshot subtitle as its one-line reason.
 
 To add another static page:
 

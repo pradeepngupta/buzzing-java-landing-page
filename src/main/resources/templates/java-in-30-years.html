@@ -7,15 +7,15 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header th:replace="~{fragments :: header}" class="masthead"></header>
 <main id="main" class="wrap page-shell timeline-page">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Timeline</span></nav>
-<p class="section-index">Timeline</p>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Java Timeline</span></nav>
+<p class="section-index">Java Timeline</p>
 <h1>Java Timeline: 30 Years of Releases and LTS Versions</h1>
 <p class="page-lede">A trusted-systems lens on Java's long compatibility record, deliberate removals, and the changes teams must verify.</p>
 <p>Oracle's roadmap lists Java LTS releases <span th:text="${ltsVersionsSummary}">8, 11, 17, 21, 25, and 29 (planned)</span>. The timeline tracks APIs added, deprecated, and removed in their JDK releases. Check Oracle's roadmap for support dates.</p>
 <nav class="timeline-jump" aria-label="Jump to sections">
   <strong>Jump to:</strong>
   <a href="java-in-30-years/#lts-table-title">LTS releases</a>
-  <a href="java-in-30-years/#timeline-history">Java timeline</a>
+  <a href="java-in-30-years/#timeline-history">Java Timeline</a>
   <a href="java-editions/">Java EE, Jakarta EE, and Java ME</a>
   <a href="java-in-30-years/#sources-title">Sources</a>
 </nav>
@@ -90,13 +90,13 @@
 
 <nav class="page-related" aria-label="Related references">
   <a href="buzzwords/">Java buzzword definitions</a>
-  <a href="answers/#backward-compatibility">Java backward compatibility answer</a>
+  <a href="answers/#backward-compatibility">Java FAQs: backward compatibility answer</a>
   <a href="jeps/">Recent JEPs: what is new in the JDK</a>
   <a href="java-8-to-25/">Upgrade guide</a>
   <a href="java-editions/">Java editions</a>
 </nav>
 <th:block th:replace="~{fragments :: newsletterReading('timeline')}"></th:block>
-<p class="last-updated">Updates every March and September. Last verified: <time th:datetime="${site.timelineLastVerified}" th:text="${lastVerifiedDisplay}">December 8, 2026</time>.</p>
+<p class="last-updated">Last updated: <time th:datetime="${lastUpdatedIso}" th:text="${lastUpdatedDisplay}">December 14, 2026</time>. Updates every March and September. Last verified: <time th:datetime="${site.timelineLastVerified}" th:text="${lastVerifiedDisplay}">December 14, 2026</time>.</p>
 <section class="timeline-cta timeline-cta-end" aria-label="Project updates">
   <p>Get occasional updates as the Java reference library and book develop.</p>
   <a class="button button-primary" data-umami-event="timeline_waitlist_end" href="./#waitlist-form">Join the waitlist</a>

@@ -14,6 +14,7 @@
     <p class="section-index">Author</p>
     <h1>Pradeep Gupta</h1>
     <p class="page-lede" th:text="${site.author.bio}">A Java architect and author working on high-stakes systems in financial services.</p>
+    <p class="author-bio" th:text="${site.author.fullBio}">Pradeep Gupta has worked with Java since Java 1.3 and writes about Java in production.</p>
     <img class="author-photo" th:src="|${assetBasePath}${site.author.photo}|" alt="Portrait of Pradeep Gupta" width="683" height="911">
 
     <section class="author-section author-credibility" aria-labelledby="credibility-title">
@@ -28,6 +29,7 @@
         </ul>
         <section class="employer-credibility" th:if="${site.credibility.showEmployers}" aria-labelledby="employers-title">
             <h3 id="employers-title">Professional experience</h3>
+            <p class="author-views">Views expressed are the author's own.</p>
             <ul><li th:each="employer : ${site.credibility.employers}" th:text="${employer}">Employer</li></ul>
         </section>
     </section>
@@ -55,8 +57,6 @@
             </ul>
         </section>
     </section>
-    <p class="author-views">Views expressed are the author's own.</p>
-
     <nav class="author-social-grid" aria-label="Social contacts">
         <a th:href="${site.author.social.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
         <a th:href="${site.author.social.x}" target="_blank" rel="noopener">X</a>

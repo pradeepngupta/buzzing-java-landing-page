@@ -4,13 +4,13 @@
 
 - Applied a monochrome responsive design with a light/dark toggle, accessible navigation, and a CSS-grid footer.
 - Reordered the home and book pages; kept the existing waitlist form markup and behavior unchanged.
-- Replaced visible FAQ terminology with Answers, updated navigation labels, and limited FAQPage JSON-LD to the 14 visible answers on `/answers/`.
+- Named the page FAQs in visible navigation and metadata, and limited FAQPage JSON-LD to the 14 visible answers on `/answers/`.
 - Added configured page dates, source URLs, and sitemap `lastmod` values.
 - Added the Java editions release-history page at `/java-editions/` and linked it from the timeline and Reference menu.
-- Added the notes feed importer, committed snapshot, offline fallback, UTM-tracked links, and generated RSS feed.
+- Added the notes feed importer, committed snapshot, offline fallback, curated article mappings, UTM-tracked links, and generated RSS feed.
 - Added the author photo when present, plain-text professional experience, and revised credibility copy.
 - Kept new book title, publisher name, publication date, buy links, and sample chapter content unpublished while the corresponding flags are false.
-- Kept the waitlist form unchanged; the sole approved form-related change is `buzzing-java.cta.label: "Join the waitlist"`.
+- Kept the waitlist form unchanged; `STAY IN TOUCH` remains outside the form.
 - Updated static export tests and documentation for the new page, notes import, and configured metadata.
 
 ## NEEDS YOUR DECISION
@@ -35,4 +35,4 @@
 - Do not publish a new book title, publisher name, publication date, buy link, or Book JSON-LD while its flag is false.
 - Do not publish sample-chapter content or links while `sampleChapterLive` is false.
 - Keep quiz functionality disabled until its content and behavior are approved.
-- Leave `content/notes-curation.yml` empty until each article-to-page mapping and one-line reason is supplied.
+- Keep each `content/notes-curation.yml` title and reason aligned with the committed notes snapshot.

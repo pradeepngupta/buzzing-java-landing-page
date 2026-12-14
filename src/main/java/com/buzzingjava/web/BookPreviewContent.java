@@ -51,6 +51,10 @@ public class BookPreviewContent {
         return pages;
     }
 
+    public boolean resourceExists(String resourcePath) {
+        return new ClassPathResource(resourcePath).exists();
+    }
+
     private String renderBlock(String block, List<String> codeBlocks) {
         String trimmed = block.trim();
         if (trimmed.startsWith("@@CODE_BLOCK_") && trimmed.endsWith("@@")) {

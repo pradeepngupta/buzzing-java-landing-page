@@ -11,10 +11,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -72,7 +76,9 @@ class StaticSiteExporterTests {
         assertThat(homepage)
             .contains("BuzzingJava", "<base href=\"./\">", "data-theme-toggle",
                 "Java and trusted, long-lived software", "id=\"waitlist-form\"",
-                "footer-groups", "The Book", "Answers", "Timeline", "Upgrade guide",
+                "footer-groups", "The Book", "FAQs", "Java Timeline", "Upgrade guide",
+                "Start with a reference page",
+                "JDK changes, read through the buzzwords",
                 "https://buzzingjava.com/images/og-image.jpg",
                 "https://analytics.ahrefs.com/analytics.js",
                 "https://analytics.buzzingjava.com/script.js")
@@ -89,17 +95,23 @@ class StaticSiteExporterTests {
                 "Java’s Enduring Buzz", "Free Sample Chapter", "hero-art");
         String footer = homepage.substring(homepage.indexOf("<footer"));
         assertThat(footer)
-            .contains("The Book", "Answers", "Author", "Notes", "LinkedIn",
-                "Timeline", "Buzzwords", "JEPs", "Upgrade guide", "Java editions",
+            .contains("The Book", "FAQs", "Author", "Notes", "LinkedIn",
+                "Java Timeline", "Buzzwords", "JEPs", "Upgrade guide", "Java editions",
                 "Terms of Service", "Privacy Policy", "https://beyondthestacknow.substack.com")
             .doesNotContain("<th");
+        String bookFooterColumn = footer.substring(footer.indexOf("<h2>Book</h2>"),
+            footer.indexOf("<h2>Author</h2>"));
+        String referenceFooterColumn = footer.substring(footer.indexOf("<h2>Reference</h2>"),
+            footer.indexOf("<h2>Policies</h2>"));
+        assertThat(bookFooterColumn).doesNotContain(">FAQs</a>");
+        assertThat(referenceFooterColumn).contains(">FAQs</a>", ">Java Timeline</a>");
         String primaryNav = homepage.substring(homepage.indexOf("<nav class=\"primary-nav\""),
             homepage.indexOf("</nav>", homepage.indexOf("<nav class=\"primary-nav\"")));
         assertThat(primaryNav.indexOf(">Book</a>"))
-            .isLessThan(primaryNav.indexOf(">Answers</a>"))
+            .isLessThan(primaryNav.indexOf(">FAQs</a>"))
             .isLessThan(primaryNav.indexOf(">Reference</summary>"));
         String referenceNav = primaryNav.substring(primaryNav.indexOf("<details class=\"reference-menu\""));
-        assertThat(referenceNav).contains(">Timeline</a>", ">Upgrade guide</a>", ">Java editions</a>")
+        assertThat(referenceNav).contains(">Java Timeline</a>", ">Upgrade guide</a>", ">Java editions</a>")
             .doesNotContain("answers/");
         assertThat(structuredData(homepage))
             .anyMatch(node -> node.path("@type").asText().equals("Person"))
@@ -136,7 +148,8 @@ class StaticSiteExporterTests {
 
         String answers = Files.readString(Path.of("dist/answers/index.html"));
         assertThat(answers)
-            .contains("<h1>Java questions, answered directly</h1>")
+            .contains("<title>Java FAQs: Questions Answered Directly | BuzzingJava</title>",
+                "<h1>Java FAQs</h1>", "Fourteen answers about Java compatibility")
             .contains("FAQPage", "answers-jump", "answer-copy-link");
         assertThat(structuredData(answers))
             .filteredOn(node -> node.path("@type").asText().equals("FAQPage"))
@@ -160,10 +173,13 @@ class StaticSiteExporterTests {
                 "JDK 27 · Default", "JEP 504: Remove the Applet API",
                 "JEP 512: Compact Source Files and Instance Main Methods",
                 "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3",
-                "No recent JEP maps here.",
+                "JEP 503: Remove the 32-bit x86 Port",
+                "JEP 515: Ahead-of-Time Method Profiling",
+                "JEP 513: Flexible Constructor Bodies",
+                "No JEP in this range maps directly to:", "<span>Failure Is the Baseline</span>",
                 "https://openjdk.org/projects/jdk/27/")
-            .doesNotContain("VERIFY:", "Closed / Delivered");
-        assertThat(countOccurrences(jeps, "class=\"jep-entry\"")).isEqualTo(15);
+            .doesNotContain("VERIFY:", "No recent JEP maps here.");
+        assertThat(countOccurrences(jeps, "class=\"jep-entry\"")).isEqualTo(17);
         assertThat(upgradeGuide)
             .contains("id=\"java-8-to-11\"", "id=\"java-11-to-17\"",
                 "id=\"java-17-to-21\"", "id=\"java-21-to-25\"",
@@ -220,8 +236,16 @@ class StaticSiteExporterTests {
                 "href=\"java-editions/\"",
                 "href=\"java-in-30-years/#sources-title\"",
                 "name=\"description\" content=\"Oracle&#39;s roadmap lists Java LTS releases 8, 11, 17, 21, 25, and 29 (planned).",
-                "What LTS means", "The Sun era", "The Oracle era", "Last verified:",
-                "December 8, 2026", "Updates every March and September",
+                "What LTS means", "Before Java", "The Sun era", "The Oracle era",
+                "Green Project and Oak", "Java reaches the public",
+                "Java SE 6 and the OpenJDK project",
+                "Sun began the Green Project in 1991",
+                "Sun announced Java at SunWorld on May 23, 1995",
+                "released Java source as a full public alpha",
+                "On November 13, Sun released the first components",
+                "Oracle announces agreement to acquire Sun (April 20, 2009)",
+                "Last updated:", "Last verified:", "December 14, 2026",
+                "Updates every March and September",
                 "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
                 "https://openjdk.org/jeps/444", "\"@type\":\"TechArticle\"",
                 "Codename", "Playground", "Kestrel", "Merlin", "Tiger", "Dolphin",
@@ -250,7 +274,8 @@ class StaticSiteExporterTests {
         assertThat(timelineStructuredData)
             .filteredOn(node -> node.path("@type").asText().equals("TechArticle"))
             .singleElement()
-            .satisfies(node -> assertThat(node.path("dateModified").asText()).isEqualTo("2026-12-08"));
+            .satisfies(node -> assertThat(node.path("dateModified").asText())
+                .isEqualTo(latestGitDate("java-in-30-years")));
         assertThat(timeline.indexOf("<h2 class=\"era-divider\">The Oracle era</h2>"))
             .isLessThan(timeline.indexOf("<h3>Java 7: safer resource handling and NIO.2</h3>"));
         assertInternalAnchorTargetsResolve("/java-in-30-years/", timeline,
@@ -273,7 +298,8 @@ class StaticSiteExporterTests {
                 "https://buzzingjava.com/notes/")
             .doesNotContain("change-is-the-only-constant", "sample-chapter");
         assertThat(sitemap)
-            .contains("<loc>https://buzzingjava.com/java-editions/</loc><lastmod>2026-12-11</lastmod>");
+            .contains("<loc>https://buzzingjava.com/java-editions/</loc><lastmod>"
+                + latestGitDate("java-editions") + "</lastmod>");
         String editions = Files.readString(Path.of("dist/java-editions/index.html"));
         assertThat(editions)
             .contains("Java EE, Jakarta EE and Java ME: release history",
@@ -286,6 +312,9 @@ class StaticSiteExporterTests {
         List<NoteEntry> snapshotNotes = notesSnapshotService.readSnapshot();
         assertThat(snapshotNotes).isNotEmpty().hasSizeLessThanOrEqualTo(20);
         assertThat(notesPage).contains("Recent notes", "utm_campaign=notes");
+        assertThat(notesPage)
+            .contains("Essays on Java, the JDK and production systems from the Beyond the Stack Now newsletter.",
+                "datetime=\"2026-12-10\">Dec 10, 2026</time>");
         assertThat(countOccurrences(notesPage, "<h3><a")).isEqualTo(snapshotNotes.size());
         assertThat(countOccurrences(notesFeed, "<item>")).isEqualTo(snapshotNotes.size());
         for (NoteEntry note : snapshotNotes) {
@@ -313,11 +342,11 @@ class StaticSiteExporterTests {
         assertThat(privacy)
             .contains("how it is used and shared, how long it is retained",
                 "https://analytics.buzzingjava.com/script.js",
-                "Last updated: <time datetime=\"2026-12-10\">December 10, 2026</time>");
+                lastUpdatedMarkup(latestGitDate("privacy-policy")));
         assertThat(terms)
             .contains("including email consent, site content",
                 "https://analytics.buzzingjava.com/script.js",
-                "Last updated: <time datetime=\"2026-12-10\">December 10, 2026</time>");
+                lastUpdatedMarkup(latestGitDate("terms-of-service")));
         assertThat(Files.readString(Path.of("dist/css/site.css")))
             .contains(".timeline-page{width:min(1440px,calc(100% - 2.5rem))}")
             .contains("h1{margin:.8rem 0 1.25rem;font-size:clamp(3rem,7vw,6.5rem)}",
@@ -336,7 +365,9 @@ class StaticSiteExporterTests {
                 "https://buzzingjava.com/jeps/",
                 "https://buzzingjava.com/java-8-to-25/")
             .doesNotContain("The Hidden Reason", "book-preview", "Enduring Buzz");
-        assertThat(homepage).doesNotContain("newsletter-reading", "Designing for change");
+        assertThat(homepage)
+            .contains("newsletter-reading", "The Programming Language Everyone Underestimates")
+            .doesNotContain("Designing for change");
     }
 
     @Test
@@ -366,6 +397,23 @@ class StaticSiteExporterTests {
         ObjectMapper mapper = new ObjectMapper();
         while (matcher.find()) entities.add(mapper.readTree(matcher.group(1)));
         return entities;
+    }
+
+    private String latestGitDate(String template) throws Exception {
+        Process process = new ProcessBuilder("git", "log", "-1", "--format=%cs", "--",
+                "src/main/resources/templates/" + template + ".html",
+                "src/main/resources/application.yml")
+                .redirectErrorStream(true)
+                .start();
+        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+        assertThat(process.waitFor()).isZero();
+        return LocalDate.parse(output).toString();
+    }
+
+    private String lastUpdatedMarkup(String date) {
+        String display = LocalDate.parse(date)
+                .format(DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.ENGLISH));
+        return "Last updated: <time datetime=\"" + date + "\">" + display + "</time>";
     }
 
     private int countOccurrences(String value, String target) {
