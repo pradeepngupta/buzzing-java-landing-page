@@ -12,9 +12,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -187,9 +189,9 @@ class StaticSiteExporterTests {
         assertThat(jeps)
             .contains("Recent JEPs, read through the buzzwords",
                 "JEP 444: Virtual Threads", "JEP 534: Compact Object Headers by Default",
+                "JDK 24 · Final", "JEP 472: Prepare to Restrict the Use of JNI",
                 "JDK 27 · Default", "JEP 504: Remove the Applet API",
                 "JEP 512: Compact Source Files and Instance Main Methods",
-                "JDK 24 · Final", "JEP 472: Prepare to Restrict the Use of JNI",
                 "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3",
                 "JEP 503: Remove the 32-bit x86 Port",
                 "JEP 515: Ahead-of-Time Method Profiling",
@@ -282,6 +284,9 @@ class StaticSiteExporterTests {
                 "Java EE and Jakarta EE releases", "J2ME MIDP 2.1",
                 "For long-lived software:", "<h3></h3>", "<time>Early 1990s</time>",
                 "no launch bonus is promised", "does not guarantee a free chapter");
+        assertThat(timeline)
+            .contains("datetime=\"" + site.pageLastModified().get("timeline") + "\"",
+                "datetime=\"" + site.timelineLastVerified() + "\"");
         assertThat(timeline.indexOf("timeline_waitlist_after_lts"))
             .isLessThan(timeline.indexOf("What LTS means"));
         assertThat(timeline.indexOf("timeline_waitlist_end"))
@@ -328,7 +333,29 @@ class StaticSiteExporterTests {
             .doesNotContain("change-is-the-only-constant", "sample-chapter");
         assertThat(sitemap)
             .contains("<loc>https://buzzingjava.com/java-editions/</loc><lastmod>"
-                + latestGitDate("java-editions") + "</lastmod>");
+                + site.pageLastModified().get("java-editions") + "</lastmod>");
+        Map<String, String> sitemapRoutes = Map.ofEntries(
+            Map.entry("home", ""),
+            Map.entry("timeline", "java-in-30-years/"),
+            Map.entry("java-editions", "java-editions/"),
+            Map.entry("buzzwords", "buzzwords/"),
+            Map.entry("answers", "answers/"),
+            Map.entry("jeps", "jeps/"),
+            Map.entry("upgrade-guide", "java-8-to-25/"),
+            Map.entry("book", "book/"),
+            Map.entry("author", "author/"),
+            Map.entry("notes", "notes/"),
+            Map.entry("privacy-policy", "privacypolicy/"),
+            Map.entry("terms-of-service", "termsofservice/"));
+        for (Map.Entry<String, String> route : sitemapRoutes.entrySet()) {
+            Matcher sitemapDate = Pattern.compile("<loc>"
+                + Pattern.quote("https://buzzingjava.com/" + route.getValue())
+                + "</loc>\\s*<lastmod>"
+                + Pattern.quote(site.pageLastModified().get(route.getKey()))
+                + "</lastmod>").matcher(sitemap);
+            assertThat(sitemapDate.find())
+                .as("configured sitemap date for %s", route.getKey()).isTrue();
+        }
         String editions = Files.readString(Path.of("dist/java-editions/index.html"));
         assertThat(editions)
             .contains("Java EE, Jakarta EE and Java ME: release history",
@@ -415,9 +442,49 @@ class StaticSiteExporterTests {
                 pages.put(route, Files.readString(htmlPath));
             }
         }
+
         for (Map.Entry<String, String> page : pages.entrySet()) {
             assertUniqueIds(page.getKey(), page.getValue());
             assertInternalAnchorTargetsResolve(page.getKey(), page.getValue(), pages);
+        }
+    }
+
+    @Test
+    void renderedMainContentHashesRequireAConfiguredDateBump() throws Exception {
+        Map<String, Path> exportedPages = Map.ofEntries(
+            Map.entry("home", Path.of("dist/index.html")),
+            Map.entry("timeline", Path.of("dist/java-in-30-years/index.html")),
+            Map.entry("java-editions", Path.of("dist/java-editions/index.html")),
+            Map.entry("buzzwords", Path.of("dist/buzzwords/index.html")),
+            Map.entry("answers", Path.of("dist/answers/index.html")),
+            Map.entry("jeps", Path.of("dist/jeps/index.html")),
+            Map.entry("upgrade-guide", Path.of("dist/java-8-to-25/index.html")),
+            Map.entry("book", Path.of("dist/book/index.html")),
+            Map.entry("author", Path.of("dist/author/index.html")),
+            Map.entry("notes", Path.of("dist/notes/index.html")),
+            Map.entry("privacy-policy", Path.of("dist/privacypolicy/index.html")),
+            Map.entry("terms-of-service", Path.of("dist/termsofservice/index.html")));
+        Path hashFile = Path.of("docs/site_export/page-hashes.json");
+        JsonNode recordedHashes = new ObjectMapper().readTree(Files.readString(hashFile));
+
+        assertThat(recordedHashes.size()).isEqualTo(exportedPages.size());
+        for (Map.Entry<String, Path> page : exportedPages.entrySet()) {
+            String pageKey = page.getKey();
+            String configuredDate = site.pageLastModified().get(pageKey);
+            JsonNode recorded = recordedHashes.path(pageKey);
+            assertThat(configuredDate).as("configured last-updated date for %s", pageKey)
+                .isNotBlank();
+            assertThat(recorded.isObject()).as("stored page hash for %s", pageKey).isTrue();
+            assertThat(recorded.path("date").asText())
+                .as("Update the stored date/hash for %s after changing its configured page date",
+                    pageKey)
+                .isEqualTo(configuredDate);
+            String currentHash = sha256(mainContent(Files.readString(page.getValue())));
+            assertThat(recorded.path("sha256").asText())
+                .as("Rendered main content for %s changed while its date remained %s. "
+                    + "Bump the page date in application.yml and update page-hashes.json.",
+                    pageKey, configuredDate)
+                .isEqualTo(currentHash);
         }
     }
 
@@ -430,15 +497,21 @@ class StaticSiteExporterTests {
         return entities;
     }
 
-    private String latestGitDate(String template) throws Exception {
-        Process process = new ProcessBuilder("git", "log", "-1", "--format=%cs", "--",
-                "src/main/resources/templates/" + template + ".html",
-                "src/main/resources/application.yml")
-                .redirectErrorStream(true)
-                .start();
-        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
-        assertThat(process.waitFor()).isZero();
-        return LocalDate.parse(output).toString();
+    private String mainContent(String html) {
+        Matcher mainMatcher = Pattern.compile("(?s)<main\\b[^>]*>(.*?)</main>").matcher(html);
+        assertThat(mainMatcher.find()).as("rendered page has a main element").isTrue();
+        return mainMatcher.group(1)
+            .replaceAll("(?s)<nav\\b[^>]*>.*?</nav>", "")
+            .replaceAll("(?s)<p\\b[^>]*>\\s*Last (?:updated|verified):.*?</p>", "")
+            .replaceAll(">\\s+<", "><")
+            .replaceAll("\\s+", " ")
+            .trim();
+    }
+
+    private String sha256(String value) throws Exception {
+        byte[] digest = MessageDigest.getInstance("SHA-256")
+            .digest(value.getBytes(StandardCharsets.UTF_8));
+        return HexFormat.of().formatHex(digest);
     }
 
     private String lastUpdatedMarkup(String date) {
