@@ -66,7 +66,12 @@ class LandingPageApplicationTests {
         assertThat(site.jepGroups()).hasSize(10);
         assertThat(entries).hasSize(17)
             .allSatisfy(jep -> assertThat(jep.status())
-                .isIn("Final", "Product feature", "Default", "Removed", "Closed / Delivered"));
+                .isIn("Final", "Product feature", "Default", "Removed"));
+        assertThat(entries).anySatisfy(jep -> {
+            assertThat(jep.number()).isEqualTo("472");
+            assertThat(jep.jdkVersion()).isEqualTo("24");
+            assertThat(jep.status()).isEqualTo("Final");
+        });
         assertThat(html.split("class=\"jep-entry\"", -1)).hasSize(18);
         assertThat(html)
             .contains("Recent JEPs, read through the buzzwords",
@@ -78,11 +83,12 @@ class LandingPageApplicationTests {
                 "JEP 503: Remove the 32-bit x86 Port",
                 "JEP 515: Ahead-of-Time Method Profiling",
                 "JEP 513: Flexible Constructor Bodies",
-                "JDK 25 · Closed / Delivered",
+                "JDK 24 · Final",
                 "href=\"java-8-to-25/\"", "No JEP in this range maps directly to:",
                 "<span>Failure Is the Baseline</span>")
             .doesNotContain("VERIFY:", "No recent JEP maps here.",
-                "href=\"jeps/#buzzword-failure\"", "id=\"buzzword-failure\"");
+                "href=\"jeps/#buzzword-failure\"", "id=\"buzzword-failure\"",
+                "Closed / Delivered");
         assertThat(structuredData(html))
             .noneMatch(node -> node.path("@type").asText().equals("FAQPage"));
     }

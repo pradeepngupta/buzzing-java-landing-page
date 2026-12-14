@@ -186,7 +186,7 @@ class StaticSiteExporterTests {
                 "JEP 513: Flexible Constructor Bodies",
                 "No JEP in this range maps directly to:", "<span>Failure Is the Baseline</span>",
                 "https://openjdk.org/projects/jdk/27/")
-            .doesNotContain("VERIFY:", "No recent JEP maps here.");
+            .doesNotContain("VERIFY:", "No recent JEP maps here.", "Closed / Delivered");
         assertThat(countOccurrences(jeps, "class=\"jep-entry\"")).isEqualTo(17);
         assertThat(upgradeGuide)
             .contains("id=\"java-8-to-11\"", "id=\"java-11-to-17\"",
