@@ -140,16 +140,17 @@ class StaticSiteExporterTests {
                 "Views expressed are the author's own.",
                 "AWS Certified Cloud Practitioner", "HashiCorp Certified: Terraform Associate",
                 "release history, compatibility, security defaults, and upgrade guidance",
-                "IBM", "Cisco", "JPMorgan Chase", "Portrait of Pradeep Gupta",
+                "View author's LinkedIn Profile", "Portrait of Pradeep Gupta",
                 "width=\"180\" height=\"240\"",
                 "Beyond the Stack Now on Substack", "aria-label=\"Social contacts\"",
+                "aria-label=\"LinkedIn\"", "aria-label=\"X\"", "aria-label=\"GitHub\"",
+                "aria-label=\"Substack\"", "class=\"author-social-icon\"",
                 "https://substack.com/@pradgupt")
             .doesNotContain("VERIFY:", "worksFor", "Godrej Capital",
                 "linkedinFollowers", "Elsewhere", "where his page lists 3,800+ followers");
         assertThat(author).contains("class=\"author-intro\"", "width=\"180\" height=\"240\"",
-            "<p class=\"employer-list\">IBM, Cisco, JPMorgan Chase</p>",
-            "Professional experience")
-            .doesNotContain("<ul><li>IBM</li>");
+            "Professional experience").doesNotContain("IBM", "Cisco", "JPMorgan Chase",
+                "<p class=\"employer-list\">");
         Matcher authorBioMatcher = Pattern.compile("<p class=\"author-bio\">(.*?)</p>")
             .matcher(author);
         assertThat(authorBioMatcher.find()).isTrue();
@@ -408,6 +409,8 @@ class StaticSiteExporterTests {
             .contains("h1{margin:.8rem 0 1.25rem;font-size:clamp(3rem,7vw,6.5rem)}",
                 ".author-experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))",
                 ".author-photo{display:block;width:min(180px,100%);height:220px",
+                ".author-social-icon{display:block;width:2rem;height:2rem}",
+                ".author-disclaimer{margin:2rem 0 0;color:var(--muted);font-size:.75rem;text-align:center}",
                 "@media (min-width:700px){.author-intro{grid-template-columns:180px minmax(0,1fr)")
             .doesNotContain("max-width:12ch", ".author-page h1{max-width:")
             .contains("grid-template-rows:auto minmax(0,1fr) auto",

@@ -63,8 +63,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .credential strong{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.15;overflow-wrap:anywhere}
 .credential a{text-decoration:none}
 .credential span{display:block;margin-top:.5rem;color:var(--muted);font-size:.75rem}
-.author-social{display:flex;flex-wrap:wrap;gap:.65rem}
-.author-social a{padding:.5rem .7rem;border:1px solid var(--line);text-decoration:none;font-size:.78rem;font-weight:700}
 .author-section{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
 .author-credibility{text-align:center}
 .author-credibility>h2{text-align:left}
@@ -76,15 +74,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .author-credentials li{display:flex;flex-direction:column;align-items:center;max-width:24rem}
 .author-experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:2.5rem;margin-top:3rem}
 .author-experience .author-section{min-width:0;margin-top:0}
-.author-views{margin:1rem 0;text-align:center}
 .author-social-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:2.5rem;row-gap:1.5rem;margin:2rem 0;padding-top:1.5rem;border-top:1px solid var(--line)}
-.author-social-grid a{justify-self:start;padding:.75rem 1rem;border-bottom:1px solid var(--line);text-align:left;text-decoration:none}
-.author-views{text-align:center}
+.author-social-grid a{display:grid;place-items:center;justify-self:start;width:3.5rem;height:3.5rem;border:1px solid var(--line);border-radius:.5rem;text-decoration:none}
+.author-social-grid a:hover{background:var(--soft)}
+.author-social-icon{display:block;width:2rem;height:2rem}
+.author-disclaimer{margin:2rem 0 0;color:var(--muted);font-size:.75rem;text-align:center}
 .author-section h2{font-size:2.4rem}
 .author-credentials,.author-writing{padding-left:1.2rem}
 .author-credentials li,.author-writing li{margin:.65rem 0}
 .credential-detail{display:block;color:var(--muted);font-size:.85rem}
-.employer-credibility{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.author-professional-experience{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.author-professional-experience h3{margin-block:0 .75rem}
 .speaking-entry{padding:1rem 0;border-top:1px solid var(--line)}
 .speaking-header{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
 .speaking-header h3{margin:0;font-family:var(--serif);font-size:1.25rem;font-weight:400}

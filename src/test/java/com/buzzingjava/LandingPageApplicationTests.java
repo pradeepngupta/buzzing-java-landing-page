@@ -205,7 +205,7 @@ class LandingPageApplicationTests {
                 "AWS Certified Cloud Practitioner", "HashiCorp Certified: Terraform Associate",
                 "3,800+ LinkedIn followers, writing on LinkedIn and Substack",
                 "Author of the ebook Breakpoints of a Career", "Professional experience",
-                "IBM", "Cisco", "JPMorgan Chase", "Portrait of Pradeep Gupta",
+                "View author's LinkedIn Profile", "Portrait of Pradeep Gupta",
                 "width=\"180\" height=\"240\"",
                 "Beyond the Code: Performance, Quality",
                 "Every Java Object Pays a Tax", "Andersen IT Community with Bangalore Java User Group",
@@ -213,15 +213,25 @@ class LandingPageApplicationTests {
                 "Watch the talk on YouTube", "https://breakpoints-of-a-career.vercel.app",
                 "Views expressed are the author's own.",
                 "Beyond the Stack Now on Substack", "aria-label=\"Social contacts\"",
+                "aria-label=\"LinkedIn\"", "aria-label=\"X\"", "aria-label=\"GitHub\"",
+                "aria-label=\"Substack\"", "class=\"author-social-icon\"",
                 "https://substack.com/@pradgupt")
-            .doesNotContain("VERIFY:", "worksFor", "Elsewhere", "Godrej Capital");
+            .doesNotContain("VERIFY:", "worksFor", "Elsewhere", "Godrej Capital",
+                "IBM", "Cisco", "JPMorgan Chase", "<p class=\"employer-list\">");
         int bioWordCount = site.author().fullBio().trim().split("\\s+").length;
         assertThat(bioWordCount).isBetween(60, 80);
-        assertThat(author.indexOf("<h3 id=\"employers-title\">Professional experience</h3>"))
-            .isLessThan(author.indexOf("<p class=\"author-views\">"));
-        assertThat(author.indexOf("<p class=\"author-views\">"))
-            .isLessThan(author.indexOf("<p class=\"employer-list\">"));
-        assertThat(author).doesNotContain("<ul><li>IBM</li>");
+        assertThat(author.indexOf("Professional experience"))
+            .isLessThan(author.indexOf("View author's LinkedIn Profile"));
+        assertThat(author.indexOf("<h2 id=\"writing-title\">Writing</h2>"))
+            .isLessThan(author.indexOf("<p class=\"author-disclaimer\">"));
+        assertThat(author.indexOf("<p class=\"author-disclaimer\">"))
+            .isLessThan(author.indexOf("<nav class=\"author-social-grid\""));
+        int socialStart = author.indexOf("<nav class=\"author-social-grid\"");
+        int socialEnd = author.indexOf("</nav>", socialStart) + "</nav>".length();
+        String socialLinks = author.substring(socialStart, socialEnd);
+        assertThat(socialLinks)
+            .doesNotContain(">LinkedIn</a>", ">X</a>", ">GitHub</a>", ">Substack</a>");
+        assertThat(socialLinks.split("class=\"author-social-icon\"", -1)).hasSize(5);
         assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
             .filteredOn(node -> node.path("@type").asText().equals("Person"))
@@ -432,19 +442,15 @@ class LandingPageApplicationTests {
     }
 
     @Test
-    void employerNamesAreLimitedToAuthorPageAndExcludedFromStructuredData() throws Exception {
+    void employerNamesAreNotRenderedInPageContentOrStructuredData() throws Exception {
         List<String> employers = site.credibility().employers();
-        for (String path : List.of("/", "/book/", "/buzzwords/", "/answers/",
+        for (String path : List.of("/", "/book/", "/author/", "/buzzwords/", "/answers/",
                 "/java-in-30-years/", "/java-editions/", "/jeps/", "/java-8-to-25/", "/notes/")) {
             String html = mockMvc.perform(get(path)).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
             assertThat(html).doesNotContain(employers.toArray(String[]::new));
             assertThat(structuredData(html).toString()).doesNotContain(employers.toArray(String[]::new));
         }
-        String author = mockMvc.perform(get("/author/")).andExpect(status().isOk())
-            .andReturn().getResponse().getContentAsString();
-        assertThat(author).contains(employers.toArray(String[]::new));
-        assertThat(structuredData(author).toString()).doesNotContain(employers.toArray(String[]::new));
     }
 
     @Test
