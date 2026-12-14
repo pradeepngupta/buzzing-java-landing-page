@@ -189,6 +189,7 @@ class StaticSiteExporterTests {
                 "JEP 444: Virtual Threads", "JEP 534: Compact Object Headers by Default",
                 "JDK 27 · Default", "JEP 504: Remove the Applet API",
                 "JEP 512: Compact Source Files and Instance Main Methods",
+                "JDK 24 · Final", "JEP 472: Prepare to Restrict the Use of JNI",
                 "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3",
                 "JEP 503: Remove the 32-bit x86 Port",
                 "JEP 515: Ahead-of-Time Method Profiling",
@@ -198,7 +199,6 @@ class StaticSiteExporterTests {
             .doesNotContain("VERIFY:", "No recent JEP maps here.", "Closed / Delivered");
         assertThat(countOccurrences(jeps, "class=\"jep-entry\"")).isEqualTo(17);
         assertThat(upgradeGuide)
-                "JDK 24 · Final", "JEP 472: Prepare to Restrict the Use of JNI",
             .contains("id=\"java-8-to-11\"", "id=\"java-11-to-17\"",
                 "id=\"java-17-to-21\"", "id=\"java-21-to-25\"",
                 "jdeps --jdk-internals", "jdeprscan --release 25",

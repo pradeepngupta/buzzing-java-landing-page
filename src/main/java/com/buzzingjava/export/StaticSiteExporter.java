@@ -6,15 +6,11 @@ import com.buzzingjava.notes.NotesSnapshotService;
 import com.buzzingjava.web.PageModel;
 import com.buzzingjava.web.BookPreviewContent;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
 import java.util.List;
-import java.util.HashMap;
 import java.util.Map;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.ClassPathResource;
@@ -25,20 +21,6 @@ import org.thymeleaf.context.Context;
 @Component
 @Profile("export")
 public class StaticSiteExporter implements CommandLineRunner {
-    private static final Logger LOGGER = LoggerFactory.getLogger(StaticSiteExporter.class);
-    private static final Map<String, String> PAGE_TEMPLATES = Map.ofEntries(
-            Map.entry("home", "index"),
-            Map.entry("timeline", "java-in-30-years"),
-            Map.entry("java-editions", "java-editions"),
-            Map.entry("buzzwords", "buzzwords"),
-            Map.entry("answers", "answers"),
-            Map.entry("jeps", "jeps"),
-            Map.entry("upgrade-guide", "java-8-to-25"),
-            Map.entry("book", "book"),
-            Map.entry("author", "author"),
-            Map.entry("notes", "notes"),
-            Map.entry("privacy-policy", "privacy-policy"),
-            Map.entry("terms-of-service", "terms-of-service"));
     private final SiteProperties site;
     private final TemplateEngine templateEngine;
     private final BookPreviewContent bookPreviewContent;
@@ -54,7 +36,7 @@ public class StaticSiteExporter implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws IOException {
-        Map<String, String> exportLastModified = resolveLastModifiedDates();
+        Map<String, String> exportLastModified = site.pageLastModified();
         List<NoteEntry> notes = notesSnapshotService.refreshForExport();
         Path output = Path.of("dist");
         if (Files.exists(output)) {
@@ -249,54 +231,6 @@ public class StaticSiteExporter implements CommandLineRunner {
             sitemap = sitemap.substring(0, dateStart) + date + sitemap.substring(dateEnd);
         }
         Files.writeString(output.resolve("sitemap.xml"), sitemap);
-    }
-
-    private Map<String, String> resolveLastModifiedDates() throws IOException {
-        Map<String, String> dates = new HashMap<>(site.pageLastModified());
-        for (Map.Entry<String, String> page : PAGE_TEMPLATES.entrySet()) {
-            try {
-                String date = latestCommitDate(page.getValue());
-                if (date == null) {
-                    LOGGER.warn("No Git commit date found for {}; using its configured last-modified date.",
-                            page.getKey());
-                } else {
-                    dates.put(page.getKey(), date);
-                }
-            } catch (IOException exception) {
-                LOGGER.warn("Unable to read the Git commit date for {}; using its configured last-modified date.",
-                        page.getKey(), exception);
-            } catch (InterruptedException exception) {
-                Thread.currentThread().interrupt();
-                throw new IOException("Interrupted while resolving static export dates", exception);
-            }
-        }
-        return dates;
-    }
-
-    private String latestCommitDate(String template) throws IOException, InterruptedException {
-        Process process;
-        try {
-            process = new ProcessBuilder("git", "log", "-1", "--format=%cs", "--",
-                    "src/main/resources/templates/" + template + ".html",
-                    "src/main/resources/application.yml")
-                    .redirectErrorStream(true)
-                    .start();
-        } catch (IOException exception) {
-            throw new IOException("Unable to run Git while resolving export dates", exception);
-        }
-        String output;
-        try (var stream = process.getInputStream()) {
-            output = new String(stream.readAllBytes(), StandardCharsets.UTF_8).trim();
-        }
-        if (process.waitFor() != 0 || output.isBlank()) {
-            return null;
-        }
-        try {
-            return java.time.LocalDate.parse(output).toString();
-        } catch (java.time.format.DateTimeParseException exception) {
-            LOGGER.warn("Git returned an invalid commit date for template {}: {}", template, output);
-            return null;
-        }
     }
 
     private String process(String template, org.springframework.ui.ExtendedModelMap model) {

@@ -6,6 +6,7 @@
 - Reordered the home and book pages; kept the existing waitlist form markup and behavior unchanged.
 - Named the page FAQs in visible navigation and metadata, and limited FAQPage JSON-LD to the 14 visible answers on `/answers/`.
 - Added configured page dates, source URLs, and sitemap `lastmod` values.
+- Kept page dates and sitemap `lastmod` values manual in `application.yml`; the rendered main-content hash baseline is `docs/site_export/page-hashes.json`. Bump a page date and refresh its hash when its main content changes; maintain “Last verified” separately.
 - Added the Java editions release-history page at `/java-editions/` and linked it from the timeline and Reference menu.
 - Added the notes feed importer, committed snapshot, offline fallback, curated article mappings, UTM-tracked links, and generated RSS feed.
 - Added the author photo when present, plain-text professional experience, and revised credibility copy.
