@@ -57,7 +57,7 @@ class StaticSiteExporterTests {
     }
 
     @Test
-    void exportsRedesignedSiteWithoutGatedOrOldSamplePages() throws Exception {
+    void exportsRedesignedSiteWithoutGatedSampleContent() throws Exception {
         assertThat(Files.exists(Path.of("dist/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/java-in-30-years/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/buzzwords/index.html"))).isTrue();
@@ -68,7 +68,6 @@ class StaticSiteExporterTests {
         assertThat(Files.exists(Path.of("dist/java-8-to-25/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/java-editions/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/notes/index.html"))).isTrue();
-        assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isFalse();
         assertThat(Files.exists(Path.of("dist/privacypolicy/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/termsofservice/index.html"))).isTrue();
         assertThat(Files.exists(Path.of("dist/feed.xml"))).isTrue();
@@ -331,7 +330,7 @@ class StaticSiteExporterTests {
                 "https://buzzingjava.com/jeps/",
                 "https://buzzingjava.com/java-8-to-25/",
                 "https://buzzingjava.com/notes/")
-            .doesNotContain("change-is-the-only-constant", "sample-chapter");
+            .doesNotContain("book-preview", "change-is-the-only-constant", "sample-chapter", "404.html");
         assertThat(sitemap)
             .contains("<loc>https://buzzingjava.com/java-editions/</loc><lastmod>"
                 + site.pageLastModified().get("java-editions") + "</lastmod>");
@@ -420,9 +419,6 @@ class StaticSiteExporterTests {
                 ".masthead{position:sticky;top:0;width:100%")
             .contains(".timeline-entry{position:relative;padding:1.5rem 0 1.75rem;border-bottom:1px solid var(--line)}")
             .doesNotContain(".timeline-entry{position:relative;padding:1.5rem 0 1.75rem;border-bottom:1px solid var(--line);max-width:68ch}");
-        assertThat(Files.exists(Path.of("dist/sample-chapter-2/index.html"))).isFalse();
-        assertThat(Files.exists(Path.of("dist/book-preview/index.html"))).isFalse();
-
         String llms = Files.readString(Path.of("dist/llms.txt"));
         assertThat(llms).contains("# BuzzingJava",
                 "https://buzzingjava.com/jeps/",
@@ -434,6 +430,30 @@ class StaticSiteExporterTests {
     }
 
     @Test
+    void exportsRetiredRoutesAndNotFoundPage() throws Exception {
+        String sitemap = Files.readString(Path.of("dist/sitemap.xml"));
+        for (String route : List.of("book-preview", "book-preview/change-is-the-only-constant",
+                "sample-chapter-2", "privacy-policy", "terms-of-service")) {
+            String redirect = Files.readString(Path.of("dist", route, "index.html"));
+            assertThat(redirect)
+                .contains("<meta http-equiv=\"refresh\" content=\"0; url=/book/\">",
+                    "<link rel=\"canonical\" href=\"https://buzzingjava.com/book/\">",
+                    "<a href=\"/book/\">This page has moved")
+                .doesNotContain("SAMPLE CHAPTER /");
+            assertThat(sitemap).doesNotContain("https://buzzingjava.com/" + route + "/");
+        }
+        String notFound = Files.readString(Path.of("dist/404.html"));
+        for (Map.Entry<String, String> link : Map.of(
+                "/book/", "Book", "/java-in-30-years/", "Java Timeline",
+                "/answers/", "FAQs", "/buzzwords/", "Buzzwords", "/jeps/", "JEPs",
+                "/java-8-to-25/", "Upgrade guide", "/notes/", "Notes", "/author/", "Author").entrySet()) {
+            assertThat(notFound).contains("<a href=\"" + link.getKey() + "\">" + link.getValue() + "</a>");
+            assertThat(Files.exists(Path.of("dist", link.getKey().substring(1), "index.html"))).isTrue();
+        }
+        assertThat(sitemap).doesNotContain("404.html");
+    }
+
+    @Test
     void everyInternalAnchorInExportedPagesResolves() throws Exception {
         Map<String, String> pages = new HashMap<>();
         Path output = Path.of("dist");
@@ -442,7 +462,7 @@ class StaticSiteExporterTests {
                 Path relative = output.relativize(htmlPath);
                 Path parent = relative.getParent();
                 String route = parent == null
-                    ? "/"
+                    ? (relative.toString().equals("index.html") ? "/" : "/" + relative)
                     : "/" + parent.toString().replace('\\', '/') + "/";
                 pages.put(route, Files.readString(htmlPath));
             }

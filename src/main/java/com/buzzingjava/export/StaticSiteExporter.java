@@ -75,7 +75,14 @@ public class StaticSiteExporter implements CommandLineRunner {
             model.addAttribute("articleJson", PageModel.articleJson(site, previewCanonicalUrl, previewHeadline, previewDescription));
             Files.createDirectories(output.resolve("book-preview"));
             Files.writeString(output.resolve("book-preview/index.html"), process("book-preview", model));
+        } else {
+            copyResource("static/page-moved.html", output.resolve("book-preview/index.html"));
         }
+        copyResource("static/page-moved.html", output.resolve("book-preview/change-is-the-only-constant/index.html"));
+        copyResource("static/page-moved.html", output.resolve("sample-chapter-2/index.html"));
+        copyResource("static/page-moved.html", output.resolve("privacy-policy/index.html"));
+        copyResource("static/page-moved.html", output.resolve("terms-of-service/index.html"));
+        copyResource("static/404.html", output.resolve("404.html"));
         Files.createDirectories(output.resolve("privacypolicy"));
         PageModel.addLastModified(model, site, "privacy-policy", exportLastModified.get("privacy-policy"));
         model.addAttribute("pageTitle", "Privacy Policy | BuzzingJava");
