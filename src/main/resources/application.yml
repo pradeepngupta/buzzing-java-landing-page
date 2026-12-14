@@ -148,9 +148,9 @@ buzzing-java:
     location: ""
   author:
     name: "Pradeep Gupta"
-    bio: "Pradeep Gupta has worked with Java from Java 1.3 (2000) through Java 25 (2025) and writes about Java in production."
+    bio: "Pradeep Gupta is a Java architect whose work spans Java 1.3 (2000) through Java 25 (2025)."
     full-bio: >-
-      Pradeep Gupta has worked with Java since Java 1.3, and his experience spans releases through Java 25. He works in financial services, where he focuses on Java in production. He writes the Beyond the Stack Now newsletter about Java and production systems. In 2026, he spoke at Beyond the Code: Performance, Quality & Smarter Solutions, hosted by Andersen IT Community with Bangalore Java User Group, with a talk titled “Every Java Object Pays a Tax.” He is the author of the ebook Breakpoints of a Career. His credentials include Sun Certified Java Programmer for Java 5, AWS Certified Cloud Practitioner, and HashiCorp Certified: Terraform Associate. He also writes on LinkedIn, where his page lists 3,800+ followers.
+      He works in financial services and focuses on Java in production. That perspective shapes an interest in software that remains understandable and adaptable through change. On this site, release history, compatibility, security defaults, and upgrade guidance are treated as engineering questions rather than isolated language features. The book in progress extends that focus to the judgment involved in building trusted, long-lived systems. These topics offer context for decisions that continue after a new JDK is installed.
     photo: "images/author-photo.jpg"
     social:
       linkedin: "https://linkedin.com/in/pradgupt"

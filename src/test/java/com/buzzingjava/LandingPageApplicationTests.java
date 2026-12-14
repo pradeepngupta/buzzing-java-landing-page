@@ -210,11 +210,12 @@ class LandingPageApplicationTests {
                 "https://substack.com/@pradgupt")
             .doesNotContain("VERIFY:", "worksFor", "Elsewhere", "Godrej Capital");
         int bioWordCount = site.author().fullBio().trim().split("\\s+").length;
-        assertThat(bioWordCount).isBetween(100, 130);
+        assertThat(bioWordCount).isBetween(60, 80);
         assertThat(author.indexOf("<h3 id=\"employers-title\">Professional experience</h3>"))
             .isLessThan(author.indexOf("<p class=\"author-views\">"));
         assertThat(author.indexOf("<p class=\"author-views\">"))
-            .isLessThan(author.indexOf("<ul><li>IBM</li>"));
+            .isLessThan(author.indexOf("<p class=\"employer-list\">"));
+        assertThat(author).doesNotContain("<ul><li>IBM</li>");
         assertThat(author.split("href=\"https://substack.com/@pradgupt\"", -1)).hasSize(2);
         assertThat(structuredData(author))
             .filteredOn(node -> node.path("@type").asText().equals("Person"))

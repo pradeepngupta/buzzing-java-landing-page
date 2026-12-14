@@ -350,15 +350,17 @@ class StaticSiteExporterTests {
         assertThat(privacy)
             .contains("how it is used and shared, how long it is retained",
                 "https://analytics.buzzingjava.com/script.js",
-                lastUpdatedMarkup(latestGitDate("privacy-policy")));
+                lastUpdatedMarkup(site.pageLastModified().get("privacy-policy")));
         assertThat(terms)
             .contains("including email consent, site content",
                 "https://analytics.buzzingjava.com/script.js",
-                lastUpdatedMarkup(latestGitDate("terms-of-service")));
+                lastUpdatedMarkup(site.pageLastModified().get("terms-of-service")));
         assertThat(Files.readString(Path.of("dist/css/site.css")))
             .contains(".timeline-page{width:min(1440px,calc(100% - 2.5rem))}")
             .contains("h1{margin:.8rem 0 1.25rem;font-size:clamp(3rem,7vw,6.5rem)}",
-                ".author-experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))")
+                ".author-experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))",
+                ".author-photo{display:block;width:min(180px,100%);height:220px",
+                "@media (min-width:700px){.author-intro{grid-template-columns:180px minmax(0,1fr)")
             .doesNotContain("max-width:12ch", ".author-page h1{max-width:")
             .contains("grid-template-rows:auto minmax(0,1fr) auto",
                 "body>main{min-height:0;overflow-y:auto;overscroll-behavior:contain}",

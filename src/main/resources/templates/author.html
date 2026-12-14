@@ -13,9 +13,13 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">Author</span></nav>
     <p class="section-index">Author</p>
     <h1>Pradeep Gupta</h1>
-    <p class="page-lede" th:text="${site.author.bio}">A Java architect and author working on high-stakes systems in financial services.</p>
-    <p class="author-bio" th:text="${site.author.fullBio}">Pradeep Gupta has worked with Java since Java 1.3 and writes about Java in production.</p>
-    <img class="author-photo" th:src="|${assetBasePath}${site.author.photo}|" alt="Portrait of Pradeep Gupta" width="683" height="911">
+    <div class="author-intro">
+        <img class="author-photo" th:src="|${assetBasePath}${site.author.photo}|" alt="Portrait of Pradeep Gupta" width="180" height="240">
+        <div class="author-intro-copy">
+            <p class="page-lede" th:text="${site.author.bio}">Pradeep Gupta is a Java architect whose work spans Java 1.3 through Java 25.</p>
+            <p class="author-bio" th:text="${site.author.fullBio}">He works in financial services and focuses on Java in production.</p>
+        </div>
+    </div>
 
     <section class="author-section author-credibility" aria-labelledby="credibility-title">
         <h2 id="credibility-title">Credibility</h2>
@@ -30,7 +34,7 @@
         <section class="employer-credibility" th:if="${site.credibility.showEmployers}" aria-labelledby="employers-title">
             <h3 id="employers-title">Professional experience</h3>
             <p class="author-views">Views expressed are the author's own.</p>
-            <ul><li th:each="employer : ${site.credibility.employers}" th:text="${employer}">Employer</li></ul>
+            <p class="employer-list" th:text="${#strings.listJoin(site.credibility.employers, ', ')}">IBM, Cisco, JPMorgan Chase</p>
         </section>
     </section>
 
