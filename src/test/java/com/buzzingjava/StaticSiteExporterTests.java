@@ -431,17 +431,26 @@ class StaticSiteExporterTests {
     @Test
     void exportsRetiredRoutesAndNotFoundPage() throws Exception {
         String sitemap = Files.readString(Path.of("dist/sitemap.xml"));
+        String homepage = Files.readString(Path.of("dist/index.html"));
         for (String route : List.of("book-preview", "book-preview/change-is-the-only-constant",
-                "sample-chapter-2", "privacy-policy", "terms-of-service")) {
+                "sample-chapter-2")) {
             String redirect = Files.readString(Path.of("dist", route, "index.html"));
             assertThat(redirect)
                 .contains("<meta http-equiv=\"refresh\" content=\"0; url=/book/\">",
                     "<link rel=\"canonical\" href=\"https://buzzingjava.com/book/\">",
                     "<a href=\"/book/\">This page has moved")
-                .doesNotContain("SAMPLE CHAPTER /");
+                .doesNotContain("SAMPLE CHAPTER /", "<meta name=\"robots\"");
+            assertFallbackSiteChrome(redirect, homepage);
             assertThat(sitemap).doesNotContain("https://buzzingjava.com/" + route + "/");
         }
+        assertThat(Files.exists(Path.of("dist/privacy-policy/index.html"))).isFalse();
+        assertThat(Files.exists(Path.of("dist/terms-of-service/index.html"))).isFalse();
+        assertThat(Files.exists(Path.of("dist/privacypolicy/index.html"))).isTrue();
+        assertThat(Files.exists(Path.of("dist/termsofservice/index.html"))).isTrue();
         String notFound = Files.readString(Path.of("dist/404.html"));
+        assertThat(notFound).contains("<meta name=\"robots\" content=\"noindex\">")
+            .doesNotContain("http-equiv=\"refresh\"", "rel=\"canonical\"");
+        assertFallbackSiteChrome(notFound, homepage);
         for (Map.Entry<String, String> link : Map.of(
                 "/book/", "Book", "/java-in-30-years/", "Java Timeline",
                 "/answers/", "FAQs", "/buzzwords/", "Buzzwords", "/jeps/", "JEPs",
@@ -450,6 +459,33 @@ class StaticSiteExporterTests {
             assertThat(Files.exists(Path.of("dist", link.getKey().substring(1), "index.html"))).isTrue();
         }
         assertThat(sitemap).doesNotContain("404.html");
+    }
+
+    private void assertFallbackSiteChrome(String html, String homepage) {
+        assertThat(html).contains("<link rel=\"stylesheet\" href=\"/css/site.css\">",
+            "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/favicon.svg\">",
+            "<script src=\"/js/fallback-theme.js\" defer></script>",
+            "<header class=\"masthead\">", "<footer class=\"footer wrap\">",
+            "data-theme-toggle", "aria-label=\"Primary navigation\"", "aria-label=\"Footer navigation\"");
+        assertThat(Files.exists(Path.of("dist/js/fallback-theme.js"))).isTrue();
+        for (String element : List.of("header", "footer")) {
+            assertThat(navigationLinks(html, element)).isEqualTo(navigationLinks(homepage, element));
+        }
+        Matcher assets = Pattern.compile("(?:href|src)=\"([^\"]+)\"").matcher(html);
+        while (assets.find()) {
+            assertThat(assets.group(1)).as("root-relative or external link/asset")
+                .matches("^(?:/[^/]|/$|#|https://).*");
+        }
+    }
+
+    private Set<URI> navigationLinks(String html, String element) {
+        Matcher section = Pattern.compile("(?s)<" + element + "\\b[^>]*>.*?</" + element + ">")
+            .matcher(html);
+        assertThat(section.find()).as("%s is present", element).isTrue();
+        Matcher hrefs = Pattern.compile("href=\"([^\"]+)\"").matcher(section.group());
+        Set<URI> links = new HashSet<>();
+        while (hrefs.find()) links.add(URI.create("https://buzzingjava.com/").resolve(hrefs.group(1)));
+        return links;
     }
 
     @Test
@@ -585,7 +621,7 @@ class StaticSiteExporterTests {
             if (!"buzzingjava.com".equals(target.getHost()) || target.getFragment() == null) continue;
             String targetPath = target.getPath().replaceAll("^/(?:\\.\\./)+", "/");
             if (targetPath.isEmpty()) targetPath = "/";
-            if (!targetPath.endsWith("/")) targetPath += "/";
+            if (!pages.containsKey(targetPath) && !targetPath.endsWith("/")) targetPath += "/";
             String targetHtml = pages.get(targetPath);
             assertThat(targetHtml)
                 .as("internal link %s on %s resolves to exported route %s", hrefMatcher.group(1), route, targetPath)

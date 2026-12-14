@@ -40,7 +40,7 @@ The only allowed form-related change is the `buzzing-java.cta.label` value in `s
 
 `StaticSiteExporter` runs under the `export` Spring profile. It writes named Thymeleaf pages to `dist/`, copies classpath assets, and generates `feed.xml` from the same note entries used by `/notes/`.
 
-The export also writes `404.html` and redirects the retired `/book-preview/`, `/book-preview/change-is-the-only-constant/`, `/sample-chapter-2/`, `/privacy-policy/`, and `/terms-of-service/` URLs to `/book/`. The preview route retains its existing feature gate if sample content is restored. Redirects and the 404 page are excluded from the sitemap.
+The export also writes `404.html` and redirects the retired `/book-preview/`, `/book-preview/change-is-the-only-constant/`, and `/sample-chapter-2/` URLs to `/book/`. The preview route retains its existing feature gate if sample content is restored. Redirects and the 404 page are excluded from the sitemap. Their standalone header and footer mirror the shared site fragments and use root-relative links and assets.
 
 The `/java-editions/` page has its own controller route, template, exporter write, sitemap entry, `llms.txt` entry, breadcrumb, and TechArticle JSON-LD. It contains the Java EE, Jakarta EE, and Java ME release-history tables moved from the timeline.
 

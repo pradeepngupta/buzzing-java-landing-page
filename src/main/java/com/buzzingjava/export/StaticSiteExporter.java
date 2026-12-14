@@ -80,8 +80,6 @@ public class StaticSiteExporter implements CommandLineRunner {
         }
         copyResource("static/page-moved.html", output.resolve("book-preview/change-is-the-only-constant/index.html"));
         copyResource("static/page-moved.html", output.resolve("sample-chapter-2/index.html"));
-        copyResource("static/page-moved.html", output.resolve("privacy-policy/index.html"));
-        copyResource("static/page-moved.html", output.resolve("terms-of-service/index.html"));
         copyResource("static/404.html", output.resolve("404.html"));
         Files.createDirectories(output.resolve("privacypolicy"));
         PageModel.addLastModified(model, site, "privacy-policy", exportLastModified.get("privacy-policy"));
@@ -176,6 +174,7 @@ public class StaticSiteExporter implements CommandLineRunner {
         Files.writeString(output.resolve("notes/index.html"), process("notes", model));
         copyResource("static/css/site.css", output.resolve("css/site.css"));
         copyResource("static/js/site.js", output.resolve("js/site.js"));
+        copyResource("static/js/fallback-theme.js", output.resolve("js/fallback-theme.js"));
         copyResource("static/images/og-image.jpg", output.resolve("images/og-image.jpg"));
         copyResource("static/images/author-photo.jpg", output.resolve("images/author-photo.jpg"));
         copyResource("static/images/author-photo-192.webp", output.resolve("images/author-photo-192.webp"));
